@@ -1,0 +1,413 @@
+id,datum,nalaz,foto,takson,kod,potpis,sirina,visina,sha256
+PS-0048,2026-12-21,58401593,93239255,Coturnix coturnix,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1365,d0601449aa057dc8320076d4ad8e3cbe0401353da9f53f8d4b5cdba47afec19e
+PS-0049,2026-12-21,175196593,304447517,Alectoris graeca,cc-by,"(c) Ben Costamagna, some rights reserved (CC BY)",2048,1536,ac0d1ba89ef09575558b17451a72717961c11420343f0166b2f32fb28d15df51
+PS-0047,2026-12-21,77794790,127255695,Phasianus colchicus,cc-by,"(c) John Krampl, some rights reserved (CC BY)",2048,1365,832fb03ea1088e3795c3340a7a3fac5cc8b9139a32cf99bde69ec8afa64a3878
+PS-0046,2026-12-21,69253535,112336977,Perdix perdix,cc0,no rights reserved,2048,1536,c3ea6eaf26a669bd4c5dc13d2032184e2f633b8f63c083aa137f360f0f3c8771
+PS-0043,2026-12-21,290907695,523366816,Tetrastes bonasia,cc-by,"(c) Griha Hasanov, some rights reserved (CC BY)",1700,1203,408be1b066d696348f42365232a40393f78020ee887eea3801222518aa1557de
+PS-0044,2026-12-21,75559133,123631549,Tetrao urogallus,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1281,b4f325d2463ea100d2ab4702f92c04ecd17cf2a88c31966b43b162e7a82e5294
+PS-0045,2026-12-21,5750423,7137220,Lyrurus tetrix,cc-by,"(c) Nigel Voaden, some rights reserved (CC BY)",2048,1365,832d2b65bb760c6851a13764cfdb349629e332f8474cfd365584bffacc14297c
+PS-0042,2026-12-21,68488192,110909902,Oxyura leucocephala,cc0,no rights reserved,1620,1080,5db5a7a886ba7e4212920bd279fec8641383c904cdda83f74a152f65477d7f27
+PS-0012,2026-12-21,10064753,13855998,Cygnus olor,cc-by,"(c) carnifex, some rights reserved (CC BY)",2006,1596,9f04fcfbf77ddfc1901fa7159afea840cc718078c35857a47294612c5a306719
+PS-0014,2026-12-21,9600979,13096818,Cygnus cygnus,cc-by,"(c) Austin 0201, some rights reserved (CC BY)",2048,1365,5c6ef2424d4c03f7554779681f1a1bf736360afcd108bb200865028f2401879c
+PS-0013,2026-12-21,108773180,183205026,Cygnus columbianus,cc0,no rights reserved,2048,1366,07eaba6fca310e4e88c827ae4d6b623b3a14d039748651c721796606b6b238c4
+PS-0008,2026-12-21,124866348,211693103,Branta bernicla,cc-by,"(c) Алексей Логинов, some rights reserved (CC BY)",1550,726,8d644aa53559cf9a2b537457da94c23eade31a1b558ec9c5cb15f838877607de
+PS-0009,2026-12-21,13357794,19580320,Branta leucopsis,cc-by,"(c) Karen (with occasional help from Mike), some rights reserved (CC BY)",2048,1365,9457336e914b7805642f1e66e513de50538f7eb773925276af0719b354fe85df
+PS-0011,2026-12-21,72026378,117363353,Branta ruficollis,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1400,933,5f2106caf59212e7569608ed83c3771b166361f6431a706fd882e3a232c5f1d3
+PS-0010,2026-12-21,75718382,123908815,Branta canadensis,cc0,no rights reserved,1457,828,cbb535a194db2bdf216bd57e1a711b55af6a8df8e4528fea2ebcb2e591e6af44
+PS-0001,2026-12-21,127173859,215872657,Anser caerulescens,cc-by,"(c) Tom Field, some rights reserved (CC BY)",1200,800,b0744e544fab8e57bcc1dd9dad63b3ae19cf0aeb655c6be05a17aa392fc906cd
+PS-0002,2026-12-21,281640151,505938650,Anser anser,cc-by,"(c) olmagon, some rights reserved (CC BY)",1152,2048,9e42180c818bda81ded1635584e427bb9dd0491cfe16fc8f2c7e4345e31ffb98
+PS-0005,2026-12-21,45470051,72104714,Anser fabalis,cc-by,"(c) София Хохлачёва, some rights reserved (CC BY)",2048,1361,90eb0dff6c4780c7472060fe1bebf26a6a3b5ac2badcf9479827dcf017055144
+PS-0007,2026-12-21,68862607,111608178,Anser brachyrhynchus,cc-by,"(c) Steve Lawson, some rights reserved (CC BY)",1920,1080,aad44ea49e1c2b49cfa4f84183769af7283e9cce0f3fc40aa69093d972a33931
+PS-0003,2026-12-21,97884436,162867233,Anser albifrons,cc-by,"(c) Bill Levine, some rights reserved (CC BY)",2048,1439,f084adefa06d25e4432b4e080f37db066f84225d501977aec8b968e99eb9b6b3
+PS-0004,2026-12-21,115423424,194796542,Anser erythropus,cc-by,"(c) Михаил Малышев, some rights reserved (CC BY)",959,711,b4b4e75c5b6c36e908f5615d5f5d7891148f048631c5f02d321df1f5e3a553a4
+PS-0037,2026-12-21,143113921,245418085,Clangula hyemalis,cc-by,"(c) carbenoid, some rights reserved (CC BY)",1933,1293,2a8697e13e49abb1414bb3d5951b57a1a35940ed96184dc6d097ecc2a323ec85
+PS-0034,2026-12-21,63178156,101349350,Somateria mollissima,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1282,2f56a560a91b61b66d458c923332f7a53293b043688bc05c4b250b2a364c2cdb
+PS-0035,2026-12-21,103983144,174165521,Melanitta fusca,cc0,no rights reserved,1876,1408,f08bafd15a0659bd5d34d40c52e21e291dd0ba1a84c4876759630bff6ba8f898
+PS-0036,2026-12-21,19402428,29841840,Melanitta nigra,cc-by,"(c) Vsevolod Rudyi, some rights reserved (CC BY)",2048,1365,4044471ec8633e3293dc328dcd083561539dbfc4e2f97fe00aa855bc21b49c92
+PS-0038,2026-12-21,82638435,135650806,Bucephala clangula,cc-by,"(c) Pam Hardy, some rights reserved (CC BY)",2048,1462,889bcf485947485b06bbb6ffebb88ceb75d8e85944f9982a4c5992c88b89468b
+PS-0039,2026-12-21,123802797,209774306,Mergellus albellus,cc-by,"(c) Griha Hasanov, some rights reserved (CC BY)",2048,1428,5b5294abe012a0dcd3b525c042a17e0d180585370202620a25c03ed429ad90b9
+PS-0040,2026-12-21,148702807,518251633,Mergus merganser,cc-by,"(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",2048,2048,63a8ccf50fcda60f618ef7f3e6c3268622e5b19958fad6de8efb759f552b6b96
+PS-0041,2026-12-21,262413010,471422652,Mergus serrator,cc-by,"(c) Thomas Galewski, some rights reserved (CC BY)",2048,1365,057b017e665f057c1337d41383a453d59e5bc13eda7d369149a1a14c238b1ef9
+PS-0015,2026-12-21,284549464,511397861,Alopochen aegyptiaca,cc-by,"(c) cello caruso-turiello, some rights reserved (CC BY)",1365,2048,56da596c0c9a8e28d5c1eb9da79c425b5ad04a7a9401b9ab7235fcd2d12f4b19
+PS-0017,2026-12-21,122077710,206649903,Tadorna tadorna,cc-by,"(c) Daniel Seth Jackson, some rights reserved (CC BY)",2048,1447,4a2176f700a9853acd99e4fd3c87f5aed80eb7cb53c1d7d14ba2506114b44a5e
+PS-0016,2026-12-21,72753388,118676181,Tadorna ferruginea,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1400,933,ec628ceb3a5c16239c7d10d5bc59511d461c78ac108aebe2304ff78ecd2b334e
+PS-0018,2026-12-21,47883634,75956702,Aix sponsa,cc-by,"(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",1186,865,1cf34baca55e0a8215710b81531c13434fa71d221e2219ceca6b1d7810001217
+PS-0019,2026-12-21,102309745,170995013,Aix galericulata,cc-by,"(c) Blake Ross, some rights reserved (CC BY)",2048,1539,c2ffd593df4c81444286bcc42382f5194f40cebbdff54255c4ee323d861b88b6
+PS-0028,2026-12-21,106081060,178132143,Netta rufina,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1365,55d9d0535511c0aff3d20f8cb2073cf54e626fde292384c5d3ebe9bb836479f9
+PS-0029,2026-12-21,188912656,330781096,Aythya ferina,cc-by,"(c) Andrew Bazdyrev, some rights reserved (CC BY)",2048,1365,e06dc997967565e5669073216e84b121228259ee614181e000edf471472e253e
+PS-0031,2026-12-21,108042198,181828706,Aythya nyroca,cc-by,"(c) Alexis Lours, some rights reserved (CC BY)",2048,1315,48436c9a22f92acc3167c475bd8b986db71273e09113cb2e1a5e41c01a09411b
+PS-0032,2026-12-21,217055622,383940968,Aythya fuligula,cc-by,"(c) Adi Peter, some rights reserved (CC BY)",858,483,0f9f7709be170c5d7d840c5f6875641458c0755ccb7817befceeeaa97781baf0
+PS-0033,2026-12-21,193980619,340856970,Aythya marila,cc-by,"(c) Gavin Slater, some rights reserved (CC BY)",1152,1152,00c3a6df7eb76903c2a305511ee21201619e10f1a1b0353429c7a7a0ab023fbe
+PS-0020,2026-12-21,369420909,674793253,Spatula querquedula,cc-by,"(c) Audrey Whitlock, some rights reserved (CC BY)",1536,2048,7e015b62121734bc77f89537c8c58d5bc2ecc15419c885ce55c462b768626504
+PS-0021,2026-12-21,143500108,246109527,Spatula clypeata,cc-by,"(c) Daniel Benák, some rights reserved (CC BY)",2048,1365,cdbd0758c99db3851f846ff8fcaac16e43afce75dfe6d0eb3f3a47e1347f4211
+PS-0022,2026-12-21,64789751,104221698,Mareca strepera,cc0,no rights reserved,2048,1381,1219d7d77788f0e8af51b8248b0ac977653d6d5437a84076253fc7789df8eee9
+PS-0023,2026-12-21,2491393,2795088,Mareca penelope,cc-by,"(c) Kim, Hyun-tae, some rights reserved (CC BY)",1000,563,71201f620cf299e11289b83c0fdd8f11b983e9572c1a7d590da2cc9c0b885604
+PS-0024,2026-12-21,159942431,276357350,Anas platyrhynchos,cc-by,"(c) John Brew, some rights reserved (CC BY)",2048,1137,b2f84f2f1278dc7fc7c04c710ab13764f643c2c39a744b2527503d412e426909
+PS-0025,2026-12-21,200474404,353707135,Anas acuta,cc-by,"(c) Matt Felperin, some rights reserved (CC BY)",2048,1366,29c4f804c670a24f6d96f3defc33b87e439b822151f1fe8bcff5f1d64e30b794
+PS-0026,2026-12-21,206341523,364941358,Anas crecca,cc-by,"(c) Daniel Pineda Vera, some rights reserved (CC BY)",2048,1152,06f0bcef98bbf9f14a247c192db0899c9f95c03001c9548191dcf54128790dcc
+PS-0147,2026-12-21,65912619,106166321,Tachybaptus ruficollis,cc-by,"(c) rober025, some rights reserved (CC BY)",1280,874,2a5ffee14da0abc7f8e0b4b62307c9da92dedfa5d09c2b941a546dd14b605a9e
+PS-0149,2026-12-21,168358108,291759703,Podiceps grisegena,cc-by,"(c) Roman Titov, some rights reserved (CC BY)",832,826,640b6cd652592ed2a8a0dd8dec89b2b0657102f75301d7595f08882c96b37c9d
+PS-0150,2026-12-21,341909121,622528848,Podiceps cristatus,cc0,no rights reserved,1536,2048,3311733e00871270579360a9e4b86de67468f813b9372f35db9e3747c6f30424
+PS-0148,2026-12-21,283857048,510085429,Podiceps auritus,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1920,1280,be8fb0d494399a4aae341a7fffc905726a1f20722873fe411a61247ff92d4920
+PS-0151,2026-12-21,117823996,199021119,Podiceps nigricollis,cc-by,"(c) Kalvin Chan, some rights reserved (CC BY)",2048,1366,dfdaf11757c4a8f14750119d4c81315752d5c7f6fb07e246d44bfafe4b3260a8
+PS-0146,2026-12-21,313297928,565765124,Phoenicopterus roseus,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,18c8525497a7b987861bee856d73928e8833657e9506b7ca0657e4978f2e882d
+PS-0050,2026-12-21,157668843,272575736,Columba livia,cc-by,"(c) Alexis Williams, some rights reserved (CC BY)",956,2048,344594fefa00fd4cc8bc8396f18168ef1f9fd72e93d73c7a8258e244b63c3ffa
+PS-0051,2026-12-21,201155231,355035727,Columba oenas,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",1407,938,46f1244ba231d9bae1bdac43013df2024bee68d6da03bf372ada6a41d997dd29
+PS-0052,2026-12-21,399079615,732150944,Columba palumbus,cc-by,"(c) Juan Rodríguez, some rights reserved (CC BY)",2048,1536,87f026e25b4b1d1e890eb06049ef9b76b6fcfdacf450d9fbf1b07f18558f6e3e
+PS-0053,2026-12-21,386688420,708019536,Streptopelia turtur,cc-by,"(c) Barry Stewart, some rights reserved (CC BY)",1024,682,18ee35d1b03a86560fc8db6541d4720e7f47c3b0de23b58c6ee73076c5439075
+PS-0055,2026-12-21,337930388,614430450,Streptopelia decaocto,cc-by,"(c) Radu Teodoreanu, some rights reserved (CC BY)",2048,1365,86b5da5f1c7ae2a1c730c1e8222c27e9a6999e7b9ffa91325a4944c45efb396a
+PS-0056,2026-12-21,47518404,75367491,Syrrhaptes paradoxus,cc-by,"(c) Pavel Komkov, some rights reserved (CC BY)",2048,1394,ad80d2ced48447666e4bd4727316a07aca18275b425993e86f11884695efb7cd
+PS-0061,2026-12-21,97243486,161683140,Caprimulgus europaeus,cc-by,"(c) Andrew Bazdyrev, some rights reserved (CC BY)",1024,768,08b37de03464612c6f37fe4bc3cbdcfd1e7991bad13563850576c4f768cdc1da
+PS-0062,2026-12-21,112188135,189480813,Tachymarptis melba,cc0,no rights reserved,1110,1110,933bab00057600c4a723292639a9dcd2c36ef34f2bd4c090c7cdb561b068d843
+PS-0064,2026-12-21,122321204,207089136,Apus pallidus,cc-by,"(c) Janne Teivonen, some rights reserved (CC BY)",1461,1826,48502870e4cc50aa70bf48d173d3084c54c2a837dbbbb3f974cb4ecca3195e42
+PS-0063,2026-12-21,163450373,282703050,Apus apus,cc-by,"(c) Константин Селивёрстов, some rights reserved (CC BY)",1444,963,f297a3564478e05f40b631e4910aa8626b739a1dd1333061ad87785b8ad7488c
+PS-0059,2026-12-21,264799353,475532090,Clamator glandarius,cc-by,"(c) Jordi Casanovas, some rights reserved (CC BY)",1665,1665,995a972cc2fad39ceabd4869eb69bfa4af831cf75d8ddd4cd29e5722ade0725d
+PS-0060,2026-12-21,85476479,140638774,Cuculus canorus,cc-by,"(c) Ramnarayan K, some rights reserved (CC BY)",1955,1955,082bafbc5e8bf3257496c3d6c8dca40168643a30e87e6087c6c934ac78b37fed
+PS-0065,2026-12-21,72754211,118677610,Rallus aquaticus,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1400,933,3733e05915a71e6b8f9188a463ac11f9b67a732aa2dc15134ed539f95722fcfa
+PS-0066,2026-12-21,36059934,56952384,Crex crex,cc-by,"(c) Константин Селивёрстов, some rights reserved (CC BY)",2048,1365,4d64130e63549139e9d79853f7699f4da90c34bb5fb82788d7d088922d6139d1
+PS-0067,2026-12-21,191177978,335319926,Porzana porzana,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1500,1500,899c2f29b5f0050abf885b06dd72697881da1d602f81543d1a1e95a7cd2b3f28
+PS-0070,2026-12-21,73829482,120590626,Zapornia parva,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1500,1052,2f91bd2038a2c7274fa1f7fa70198fa94593997b15592b8a00c6f03723c483be
+PS-0068,2026-12-21,340812069,620282104,Gallinula chloropus,cc-by,"(c) Radu Teodoreanu, some rights reserved (CC BY)",2048,1365,2ff09aefe868be644f0b455e21c3f1e15e2053455e9290e68244a3683f073ea5
+PS-0069,2026-12-21,291316043,524130502,Fulica atra,cc-by,"(c) Alexis Lours, some rights reserved (CC BY)",2048,1365,a6d387e9a555ae5c710cba8b6e76b8d77d316bd8cc5f6518aa5dbe772ab45f8d
+PS-0073,2026-12-21,75571966,123649648,Grus grus,cc-by,"(c) Andrew Bazdyrev, some rights reserved (CC BY)",1024,768,f447e9c2e36b5df5b0b051261739be26e0815c614d23876f30b3645de591aac5
+PS-0058,2026-12-21,367748550,671608590,Tetrax tetrax,cc-by,"(c) Настя Бухвалова, some rights reserved (CC BY)",2048,1367,03a3e6aabdceb73b068a7eac63bdfc59c4efd1238a318d636a2e5e6dd05a76e6
+PS-0057,2026-12-21,136894212,233707424,Otis tarda,cc-by,"(c) Javier Sánchez Álvarez, some rights reserved (CC BY)",1536,2048,1522a8e938d30229e535f261a4b6a95b9d86a035c1950cc52e0af8d2c61671e5
+PS-0152,2026-12-21,291123766,523772630,Gavia stellata,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1920,1280,285c819da92273a0df10e28beb978596616517db5ed66bbb2cfdd826b7e50557
+PS-0153,2026-12-21,239886838,427306548,Gavia arctica,cc-by,"(c) Олеся, some rights reserved (CC BY)",1292,727,acbf6a3a0dbd86c048779f609415afa0707edfbae3644309f086350f2ab9846a
+PS-0156,2026-12-21,332569359,603583229,Ciconia nigra,cc0,no rights reserved,2000,1504,a37bf283fad069128a56c39fd1e12026e2d6e80a2e6cd222746c730971c4d404
+PS-0157,2026-12-21,152829548,263877440,Ciconia ciconia,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,7fa9dca88324cf3bbd4eba104cc7115d7c3aeb2d2a998f8124f5423382c7f8a7
+PS-0161,2026-12-21,363753578,663994723,Platalea leucorodia,cc-by,"(c) Alin, some rights reserved (CC BY)",1518,1012,224864ef7bdaaae33dad2152babdecf1f71f89ab4c19acbfa176462b5d8e6288
+PS-0160,2026-12-21,151928396,262217814,Plegadis falcinellus,cc-by,"(c) Alexis Williams, some rights reserved (CC BY)",956,2048,6043776c5a955f85d99a64b5d066cb646ed9fa52e47be5dcaacab2674a922a88
+PS-0162,2026-12-21,197893270,348661356,Botaurus stellaris,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",1280,2048,8d715d963c658e0e74b808493bc49f0a395a7844f4e0ed745f8d58b20eedb8ea
+PS-0163,2026-12-21,175961908,305859943,Botaurus minutus,cc-by,"(c) София Хохлачёва, some rights reserved (CC BY)",2048,2048,cd687de5a32b0817f7031231aa9e1341d335c34139561d71159bcab048291af3
+PS-0164,2026-12-21,250141902,447299277,Nycticorax nycticorax,cc-by,"(c) Joshua Chen 陳是語, some rights reserved (CC BY)",2048,1365,cb1126da56bd53de8e3295303847f7cf61a8a751dd5b95ecdd0cdfe2fc8ce1ad
+PS-0166,2026-12-21,145176091,249337680,Ardeola ralloides,cc-by,"(c) Mourad Harzallah, some rights reserved (CC BY)",2048,1455,c4071633e0e87e166afc65bdc3bd55f46bb3f0f4d81959040510ec7819b52bfb
+PS-0167,2026-12-21,38998088,61907549,Ardea ibis,cc-by,"(c) Lyndsey, some rights reserved (CC BY)",2048,1445,83944490ee3298ce4e2a3a90d853413540096221ac08d06fd7b169ca077d1212
+PS-0169,2026-12-21,116898174,197362536,Ardea cinerea,cc-by,"(c) pmcabinet, some rights reserved (CC BY)",1250,1667,afe6886fa8be46b9b4040b24284d52713025899553ea2ae08d9faa73f791a6ea
+PS-0170,2026-12-21,40073818,63646830,Ardea purpurea,cc-by,"(c) William Stephens, some rights reserved (CC BY)",2048,1638,e7279ec64a42fb88a6aaa979e5677dbb48374b2e7ed72e3b6735c88a021a8c41
+PS-0168,2026-12-21,75313436,123196245,Ardea alba,cc-by,"(c) Shiva Shenoy, some rights reserved (CC BY)",1725,1380,b54cc0f7b098752315ea48684f0f9e55a3fc91db1872cad0c071850a35f6be52
+PS-0165,2026-12-21,263057515,472509175,Egretta garzetta,cc-by,"(c) Afsar Nayakkan, some rights reserved (CC BY)",1580,1370,4ae083c0fbe527aa4dd2097850e894a16006606cca5a63d74e660712c61c81c5
+PS-0172,2026-12-21,39940031,63418380,Pelecanus crispus,cc-by,"(c) Gergely Nigg, some rights reserved (CC BY)",2048,1154,be7df99d953beaf9f5f2ab3f4c38101577bf659bd0d6e435a325bd419d839cd7
+PS-0171,2026-12-21,223582865,396164372,Pelecanus onocrotalus,cc0,no rights reserved,2048,1579,004a8ae225e19542769981c0923012d42433191e9ad56b0f727eeabf5703f946
+PS-0158,2026-12-21,244740114,436605660,Microcarbo pygmaeus,cc-by,"(c) Kostas Zontanos, some rights reserved (CC BY)",2048,1586,670850898aa6279ca19bfdbb0a23d03102000a4154af5550c03dd72e54a37efe
+PS-0159,2026-12-21,178891179,311361326,Phalacrocorax carbo,cc-by,"(c) Bartosz Czołczyński, some rights reserved (CC BY)",2048,1365,80ba78f724fb830f24d30711062229fbf675f0a268e83cba21855ffbddc1fd05
+PS-0074,2026-12-21,144241622,247524057,Burhinus oedicnemus,cc-by,"(c) Julia Moning, some rights reserved (CC BY)",1278,2048,a48e4e91f17f6925b09646762539980e4902df28b2a8cd7bb7b3beab637f177c
+PS-0077,2026-12-21,371927806,679603745,Haematopus ostralegus,cc-by,"(c) Олеся, some rights reserved (CC BY)",2033,1355,695233a10756f61dfabdf042319163a4b29227d6defbe68d2e8b481748a98fc9
+PS-0076,2026-12-21,32013073,60898454,Recurvirostra avosetta,cc0,no rights reserved,1280,853,b832b6de75c7e4e2005ea5e1a03a995e47e9ce2ce0403401f44177eec71c07b1
+PS-0075,2026-12-21,143343973,245820875,Himantopus himantopus,cc-by,"(c) Parth Kansara, some rights reserved (CC BY)",2048,1365,22dbd1cc508b44094e5c42654fa7aac2e7f356406d1dc05364b5602c4c725883
+PS-0078,2026-12-21,251328747,449678785,Pluvialis squatarola,cc0,no rights reserved,2048,1366,a6fc881012123c4eee0cac4efc2a5f7935341f3e828a11b4d8d3c667854e3c0c
+PS-0079,2026-12-21,75065271,122760919,Pluvialis apricaria,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",2048,1536,7336c9185a4fed68107eeafef81a4cdec6fd1c76dee4da2f4b90e83fa70203d0
+PS-0082,2026-12-21,18372222,28080777,Eudromias morinellus,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1365,6bb6999d69247b5eb0628e4f7e8d2d26937a0655aa3e22a7ce9ce371440b47cc
+PS-0083,2026-12-21,332310106,603049957,Charadrius hiaticula,cc-by,"(c) Joeb, some rights reserved (CC BY)",1365,2048,1f8f4d99c9442c96899aa61f9cea8aa2e5d9655ddeb0c8776259f355e59d2c2b
+PS-0084,2026-12-21,2390245,2662158,Thinornis dubius,cc-by,"(c) Kim, Hyun-tae, some rights reserved (CC BY)",400,300,9fae4e14151b18fa37fd9a23d878026f6a889ed4312e44831a6d86f610c1b86d
+PS-0088,2026-12-21,2391330,2663635,Anarhynchus alexandrinus,cc-by,"(c) Kim, Hyun-tae, some rights reserved (CC BY)",849,375,89468836b0345b4febfefc3159536f97fbd46019a8e4d1346ba4c8c296803851
+PS-0085,2026-12-21,162303213,280624188,Vanellus vanellus,cc0,no rights reserved,448,297,595806c99b069e5e4bf0edc494a77a15eb804b5b66b9a1c2d5ce8cd8956fe5f4
+PS-0089,2026-12-21,332310192,603050134,Numenius phaeopus,cc-by,"(c) Joeb, some rights reserved (CC BY)",1365,2048,5ec20bb33308498b70144b2220a3600c4d0cb77e415e33c3f113cb5a6b8711c5
+PS-0091,2026-12-21,146110053,251126595,Numenius arquata,cc-by,"(c) Jamie O'Neill, some rights reserved (CC BY)",1481,1111,f8d13d4a08106a27eb5682a70704bc11a77c919629375514f064a8ecc6c10dd9
+PS-0092,2026-12-21,291555207,524571563,Limosa lapponica,cc0,no rights reserved,1909,1273,804f7308eda3d2eec09b528eb9e4b38d30f088cc41a797f8269fa02239e321a8
+PS-0093,2026-12-21,140813776,241092062,Limosa limosa,cc-by,"(c) Andrew Bazdyrev, some rights reserved (CC BY)",1024,768,ef77351c3b7ff733ee1871c0aa4fc4994cea7f5a2246eb1e92b6ee4622ef9555
+PS-0109,2026-12-21,266747490,479284103,Arenaria interpres,cc-by,"(c) dphone, some rights reserved (CC BY)",1806,1375,c621dd1458eaf2e662a1f929c9c4442dd2279d0fa94cec2cf4533800859bd3d5
+PS-0110,2026-12-21,270060850,485629203,Calidris canutus,cc-by,"(c) Forest Botial-Jarvis, some rights reserved (CC BY)",2048,1384,b9214bfa26bedf55987c6e615b857e4fe09ba516791492ab08592894e360684f
+PS-0111,2026-12-21,5981564,7477459,Calidris pugnax,cc-by,"(c) Laura Gaudette, some rights reserved (CC BY)",1366,2048,717ad44dbb859e8dc8dd90c1f1bba9b699be8716c092a48dc7c489466bc95bec
+PS-0112,2026-12-21,167233402,289677881,Calidris falcinellus,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",1410,917,16f74648cb566d15cfca331ad3979650fd2a8cbf7c0a2d03136acb9e0ecdefa8
+PS-0113,2026-12-21,1658034,2029308,Calidris ferruginea,cc-by,"(c) Nigel Voaden, some rights reserved (CC BY)",2048,1365,487fb534cb7028da38f6e9f1f53fd5188ac386db4ce84f400dab1d4fbc24ef14
+PS-0114,2026-12-21,203615764,359773228,Calidris temminckii,cc-by,"(c) Michael Bakker Paiva, some rights reserved (CC BY)",2048,1536,4b872a701f08c351c28a10de9de2b866cd1dab03849001926da75dd8a32c9f5a
+PS-0115,2026-12-21,136126887,232281217,Calidris alba,cc-by,"(c) Marco Chan, some rights reserved (CC BY)",2048,1770,e1a1002e0a9047e5eaac9045d6302ac9f6d1060a49941a2b0ecf2857b717191a
+PS-0116,2026-12-21,353085606,644294844,Calidris alpina,cc-by,"(c) Brent Cox, some rights reserved (CC BY)",2048,1152,d6228420ce28346b4345425e10e0e3eca3dfdde844aebc65ddeb3f76ed2abc62
+PS-0117,2026-12-21,313290111,565748942,Calidris minuta,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",1756,2048,411b493898b3151fc21d1809aca052cf4b7373ef3b08f71e6d48580ac7f91953
+PS-0118,2026-12-21,141039526,241524041,Calidris melanotos,cc0,no rights reserved,2048,1365,515f8adcf37c043029e043cda81cc4d15e5754248d38436c34f43305ee0f05b9
+PS-0095,2026-12-21,223451195,395929048,Scolopax rusticola,cc-by,"(c) Guy Babineau, some rights reserved (CC BY)",2048,1463,0341c9f32e3af69c41642f4f26aca91328523a2954b70591064cd4ea74787bee
+PS-0096,2026-12-21,177328906,308401790,Gallinago media,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1282,15c85c5ead35504ebd8648cfd38a2ef9a9fba4dba1ac557ceaa24ceef42b16e3
+PS-0097,2026-12-21,63556762,102020340,Gallinago gallinago,cc-by,"(c) Nigel Voaden, some rights reserved (CC BY)",2048,1536,91b616fa2b4de2b140774200a08ee7e4389efc0bf949bd372c8816487caa6653
+PS-0094,2026-12-21,40597209,64344530,Lymnocryptes minimus,cc-by,"(c) Mark Wilkinson, some rights reserved (CC BY)",2048,1536,097e576e790fb6939462ca8cc8e15c6ffa85901c193ad5ff8381250ea9730168
+PS-0100,2026-12-21,176409831,306699438,Phalaropus lobatus,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1281,f62e73fac83531651ba000a6e0362c52c0fa91bce2ecf945f0138c1dee67c1da
+PS-0099,2026-12-21,2629862,2946644,Phalaropus fulicarius,cc-by,"(c) Nigel Voaden, some rights reserved (CC BY)",2048,1365,f12e45bca86d3080ee1b744e34dc319aac30f7bb5ad918a1f0cdab24cf9b5ed1
+PS-0101,2026-12-21,192649069,338239993,Xenus cinereus,cc-by,"(c) William Stephens, some rights reserved (CC BY)",1518,2024,0e2aa74ad90dca6a56428272a95c85ed7e1a1a901d0149c6e5e94baa1c8c16e9
+PS-0102,2026-12-21,257745919,611391587,Actitis hypoleucos,cc-by,"(c) Saryu Mae 前 朝琉, some rights reserved (CC BY)",1859,1239,d2881f85af6b772e458737e906328f996d1511789059a45ff26f99d5a0531a05
+PS-0103,2026-12-21,109166201,183940094,Tringa ochropus,cc-by,"(c) tomas_kay, some rights reserved (CC BY)",1793,1184,855a70f8849be4a855ffd5e5ea17c25877276b152f9580f459c8ad4f5b89bde1
+PS-0107,2026-12-21,159354077,275318305,Tringa erythropus,cc-by,"(c) Adam J. Searcy, some rights reserved (CC BY)",1536,2048,953e471650ce5b65c1e4d67db7406043bb8b12c2f25c04105556a3d9c4d450e7
+PS-0108,2026-12-21,188963083,330884461,Tringa nebularia,cc0,no rights reserved,2019,2048,f524deea1f278cc2d04a754c6224f936bc3ca426f7c22301a837270dcf6b3dfa
+PS-0106,2026-12-21,78323731,128167815,Tringa totanus,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1281,afe65ada6f4ec2e23015347cc5eafc23fc6598d6cfe0cf30dbe570c6f5c1c304
+PS-0105,2026-12-21,182683228,318562792,Tringa glareola,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,1e295a081d29c5e89c97a04ba51737c293fa980db65a7d866c0c1b6050cae684
+PS-0104,2026-12-21,64292081,103339289,Tringa stagnatilis,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1366,21c7b822ee29260bedcef45d9c7ae8938e80fa071e63bc15052e6a76b3a5c29f
+PS-0119,2026-12-21,102117150,170641310,Cursorius cursor,cc-by,"(c) djkelly, some rights reserved (CC BY)",598,900,3f7c52c5f03bd1cd54d67ae80c58f2dd9f70a6b90bfe5df19cfcb24ae60e5a6a
+PS-0120,2026-12-21,190299465,333562983,Glareola pratincola,cc-by,"(c) pimelea, some rights reserved (CC BY)",2048,2048,b6097f9cf353279108cc0c04b38db3660b8e36ca453ecba5830cbfcdd7d4c3b2
+PS-0121,2026-12-21,382656950,700288805,Glareola nordmanni,cc-by,"(c) Matthew Bruce, some rights reserved (CC BY)",1306,1599,47202ced29f1299fc8d6bc12065c92ba9398a1bd29dbacbdc8146967213e5374
+PS-0126,2026-12-21,141981620,243345844,Hydrocoloeus minutus,cc-by,"(c) scaup, some rights reserved (CC BY)",2048,1366,ad5fb98a816b0564f391b63bc2a38727040b5198e42d6ccb51be68b2a3e71272
+PS-0127,2026-12-21,72712997,118596187,Rissa tridactyla,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1153,0a9fc246f2cba65cef027803d6adb8f6003b49ef5765fb91d6b518dedb8e963b
+PS-0128,2026-12-21,369715830,675350279,Chroicocephalus ridibundus,cc-by,"(c) Diego González Dopico, some rights reserved (CC BY)",2048,1280,b99f1386b3d46e0e378c4c9c4b1f493692f5690dcac984dce350b2dd2f119f26
+PS-0129,2026-12-21,225176442,399194107,Ichthyaetus ichthyaetus,cc-by,"(c) Ульяна Лалак, some rights reserved (CC BY)",1369,2048,dbfcdaf94b78a386e623f9eb0995f4df4fa8821b46cb8f809ee9d056f2b2c05f
+PS-0130,2026-12-21,84324654,138579974,Ichthyaetus melanocephalus,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1365,ec92ba8cb7661d2e0f9a0fa119ba3c341fab6776233fc8936da58e54ab20c393
+PS-0132,2026-12-21,145571242,250071843,Larus canus,cc0,no rights reserved,2048,1360,30d86d9148bdf38de48d6246d3acedcebc8a1f25de34e67602c1887cdb2da422
+PS-0137,2026-12-21,252013201,451039697,Larus fuscus,cc0,no rights reserved,2048,1365,2857b825623851fb2c3e3fb36468ff29f2cd8f60ebd11ca27a138098187b5991
+PS-0135,2026-12-21,5096566,6262888,Larus michahellis,cc-by,"(c) Katya, some rights reserved (CC BY)",2048,1462,a74e86f145dacb9cc2c79b99e83050b3edcefe4cb8ccdce9d67dbf33b50082b9
+PS-0133,2026-12-21,251553829,450127325,Larus cachinnans,cc-by,"(c) Julien Fougeroux, some rights reserved (CC BY)",1225,766,f4840ef4c39e3a544ec1b478e4c3d6458d800062254fe10ab19fdfe8dbed8df9
+PS-0136,2026-12-21,141136089,241713648,Larus marinus,cc0,no rights reserved,1839,910,be7b1cf308466d63051078da40b4c00c0ab47b431a3d073c1e0e94248b776875
+PS-0138,2026-12-21,325288200,588925446,Sternula albifrons,cc-by,"(c) Tom, some rights reserved (CC BY)",2000,1500,4fa45df8d0707cd6bcf3699c3dfcf79e3aa825f80e583b98a3137a0e7bdd5e02
+PS-0139,2026-12-21,364029434,664529298,Gelochelidon nilotica,cc-by,"(c) Alin, some rights reserved (CC BY)",1456,970,c3b20076c59892785273b8ddc3a271860d57c82d072d58c421e8405726ba1757
+PS-0140,2026-12-21,339849886,618322674,Hydroprogne caspia,cc-by,"(c) Laura Gaudette, some rights reserved (CC BY)",1282,1282,5f929963ed7eb1a57d8db4e2d8d21dcd06b8ea4b40c1465bfad3aafc7023a39f
+PS-0141,2026-12-21,18890789,28965901,Chlidonias hybrida,cc-by,"(c) Lek Khauv, some rights reserved (CC BY)",2000,1333,7a4127860c26771e9e5f8020d8b213b45617aaf320b15cad730d97d4974f354b
+PS-0143,2026-12-21,406953026,747765396,Chlidonias leucopterus,cc-by,"(c) William Harland, some rights reserved (CC BY)",2048,1068,db92f538aa50547a61da31117a2ded05912c858b8582be7555dbeb655a9773fc
+PS-0142,2026-12-21,350890177,640269987,Chlidonias niger,cc-by,"(c) Becca, some rights reserved (CC BY)",2048,1639,a49b138fe6896e28ecdde0f2d31e7dc49fb620208081616de2165f0fa3adb7b9
+PS-0144,2026-12-21,14902467,22243644,Sterna hirundo,cc-by,"(c) Jonathan Layman, some rights reserved (CC BY)",2048,2048,c9c1697999ef24a73f50a718db8568a0f8ceece20076fa33180775131422318e
+PS-0122,2026-12-21,227073383,402790689,Stercorarius longicaudus,cc0,no rights reserved,1620,1080,37790130ac7064127d5362c0b09995e31a683e4d2f4191e8e65e19a42e643bc0
+PS-0123,2026-12-21,138458044,236657364,Stercorarius parasiticus,cc0,no rights reserved,2048,1329,df99351cda249afedb18fcdd24cd3a42303f39e019f3c9c182b4702e1ff6ef66
+PS-0124,2026-12-21,191211191,335385027,Stercorarius pomarinus,cc-by,"(c) Owen Strickland, some rights reserved (CC BY)",2048,1365,d84c58f7025823d5fc292c0626018bbb65d7138f0e5098113cabfa41b19b9c2a
+PS-0200,2026-12-21,41933118,66539287,Tyto alba,cc-by,"(c) Andrew Bazdyrev, some rights reserved (CC BY)",1024,768,fe50ae1fd86bf8b718ca2fc3e299f8d777f3a5f18bdfad0ffb618d77783ce2b6
+PS-0206,2026-12-21,323469080,585282600,Glaucidium passerinum,cc-by,"(c) Andrew Bazdyrev, some rights reserved (CC BY)",2048,1365,5b30a31d1dcc856ee395cd4ffbc05fcfa2a44b66c34bdf98723d1d14c3244904
+PS-0207,2026-12-21,257463592,461863876,Athene noctua,cc-by,"(c) Javier Sánchez Álvarez, some rights reserved (CC BY)",698,465,b6debe1307324b15d24d62d906e9633e48a254ce064d5e1a63b4b1d9ad1a2cc0
+PS-0212,2026-12-21,66000803,106307392,Aegolius funereus,cc-by,"(c) Julia Moning, some rights reserved (CC BY)",2048,1536,11f60eae2e56c70f427e7433fdd6bcf0d71b56d851395419d23da185a5321a99
+PS-0202,2026-12-21,26331652,40880329,Otus scops,cc-by,"(c) Karim Haddad, some rights reserved (CC BY)",711,573,1ecb9987312fa9b179ba29673a3b76337e0e304288f350a002f59cbe2e1a21c9
+PS-0210,2026-12-21,35819512,56530053,Asio otus,cc-by,"(c) Dean Hester, some rights reserved (CC BY)",2048,1346,10dd8048066d38da0adc68a82c1aa698695b9ff2532c0c05411a66b0453e7784
+PS-0211,2026-12-21,209181889,370171323,Asio flammeus,cc0,no rights reserved,2048,1365,1cea978becd2914ef35e7f6d45e51385c75861ea1266d85901e9b66b1d1cb7bc
+PS-0208,2026-12-21,22988157,35636269,Strix aluco,cc-by,"(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",2048,1536,5bc8ac16c261674567891f0f41fec88f376dcb9b020a0da575ea6d58f0ec988d
+PS-0209,2026-12-21,49843999,79137685,Strix uralensis,cc-by,"(c) Jacek Pietruszewski, some rights reserved (CC BY)",1536,2048,49f6f515af5bcd954ad1a5ebe8eab4958f1c753a87dccbb766c5150253d3ecdd
+PS-0204,2026-12-21,97347230,161884457,Bubo bubo,cc-by,"(c) Andrey Gulivanov, some rights reserved (CC BY)",2048,1365,46e8a905cc7327f85f0d75a9c64ab43c15acc1c34718a253de56c2e00096fb2e
+PS-0173,2026-12-21,144114174,247280869,Pandion haliaetus,cc-by,"(c) Alina Martin, some rights reserved (CC BY)",2048,1536,6eb964a81d18b30e9bcbaa1487cfbf9d5ad2f6ce9f785c2473804f3b6d622ef0
+PS-0176,2026-12-21,228802574,406058672,Pernis apivorus,cc-by,"(c) Tom Heijnen, some rights reserved (CC BY)",2048,1365,366eb9adc39952a60b26c1353a212ee4b134f0f07629dd34bf33d9e51c1d533d
+PS-0174,2026-12-21,417224042,768501713,Gypaetus barbatus,cc-by,"(c) Настя Бухвалова, some rights reserved (CC BY)",2048,1332,b04138a94292b71aea36572a81ecb925df2c3cb6c91ff809eaf88828dc374111
+PS-0175,2026-12-21,101196558,168974107,Neophron percnopterus,cc0,no rights reserved,2048,1365,05adeec651d32ac1e99701cf543997875f5b3ad2474d25fdd0baab9d3f235214
+PS-0179,2026-12-21,177014992,307814578,Circaetus gallicus,cc-by,"(c) Марина Садыкова, some rights reserved (CC BY)",1730,1558,93219433b9ae35129c4df44a9b0a0658e953b11cc4e07dbf3798a09ab1ccde9b
+PS-0178,2026-12-21,65080571,104723069,Gyps fulvus,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1282,b25ed97636415481b98264aaa036da359d4244c606f3629a453d7ae8ea6fdfed
+PS-0177,2026-12-21,252947270,452846429,Aegypius monachus,cc-by,"(c) Diego González Dopico, some rights reserved (CC BY)",1715,1143,bf827027dfc01be96590501908e7b87eb46fb94867ed397931fbad88bb466d7b
+PS-0180,2026-12-21,362800271,662187641,Clanga pomarina,cc-by,"(c) Tom Heijnen, some rights reserved (CC BY)",2048,1365,24744f9ba0b088bcbd8e67f720b935fec7dd81af9c7f75985766722a05b1e30d
+PS-0181,2026-12-21,345556913,630171977,Clanga clanga,cc-by,"(c) Олеся, some rights reserved (CC BY)",1999,1333,f13a9f72dceb49ed61ccd6f4a18f839f4ef26d1ddc1431a949ede8a2bc13f228
+PS-0184,2026-12-21,36779430,58193563,Aquila heliaca,cc0,no rights reserved,768,768,a6bbdffc8a90808d869c78e831d57a0647151aa6deebacfbdc5794751683f14d
+PS-0185,2026-12-21,73963285,120823804,Aquila chrysaetos,cc-by,"(c) Morten Ross, some rights reserved (CC BY)",2048,1363,08d877aefd8c028b6a9d52d1a6717d6af6e852b4f6fc32ace21b3adb8d76e5e7
+PS-0186,2026-12-21,306191054,552151492,Aquila fasciata,cc-by,"(c) Aditya Rao, some rights reserved (CC BY)",2048,1367,ba5a28f4648dc6e1569aac2ae2521d4bac9562ffb5445037af04cfa55faa412b
+PS-0182,2026-12-21,332849432,604151228,Hieraaetus pennatus,cc-by,"(c) Ajay, some rights reserved (CC BY)",2048,1357,10ec8747cc4a93916a421b6d6e64d76e9b223f1f10cfe30da3b3b9f6906e943a
+PS-0190,2026-12-21,9241452,12509634,Circus aeruginosus,cc-by,"(c) Paolo Zucca, some rights reserved (CC BY)",1500,1000,0a96cd25a9aa752bd2ead276cd377dcc430608041750d6866dea19a3b0d6474f
+PS-0191,2026-12-21,42568045,67594805,Circus cyaneus,cc-by,"(c) Vsevolod Rudyi, some rights reserved (CC BY)",2048,1399,c4244b91cafdcf844949d12a87424670d61cbf7d3064d176b9f3c0cd8b35c0fb
+PS-0192,2026-12-21,41989769,66640272,Circus macrourus,cc-by,"(c) Vsevolod Rudyi, some rights reserved (CC BY)",2048,1365,fcfc95e0072acd27865846bb70ba7ce07c083c5d6110573e6219c5665ef239e6
+PS-0193,2026-12-21,18372885,28081389,Circus pygargus,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1365,9288e1e1a7724527054791ef9df084274abac1697f8e88e91ed4d4f6f4f4d5a5
+PS-0187,2026-12-21,78346116,128206880,Tachyspiza brevipes,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1500,1500,2aa5a75dcc5f58044d4a896b3523398cdbd5c387b5c8c2de3f59e0b22822e746
+PS-0188,2026-12-21,256365307,459632427,Accipiter nisus,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,344bd134d0769ba29f63142bfc94197c0e095dc9d924a4858a58130313c8ec58
+PS-0189,2026-12-21,18522341,28332867,Astur gentilis,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1152,77f7dbb3b9a895941ea8d69e69b73ba167dfc5c6adffd4edcf97892050013e77
+PS-0196,2026-12-21,194303221,341507041,Haliaeetus albicilla,cc-by,"(c) موسی مزینانیان Mousa Mazinanian, some rights reserved (CC BY)",1984,1488,431e273e7cdbd25aed98b373f9be50a637c64c493d8590ba931e3f3eb04ad65b
+PS-0194,2026-12-21,38980950,61895301,Milvus milvus,cc-by,"(c) Charlotte Kirchner, some rights reserved (CC BY)",2048,1638,f6bfd9cc7188ee51855dead578e575f29aad60613c8bba471dc0917fcee6ebe9
+PS-0195,2026-12-21,182027143,317299349,Milvus migrans,cc-by,"(c) Laura Sewell, some rights reserved (CC BY)",1756,2042,e52ac87ce4b77f16ae695b9aa00424f8b3ea0954fa47ca9208db0e8f02e5b8f7
+PS-0197,2026-12-21,35751522,56411257,Buteo lagopus,cc0,no rights reserved,2048,1366,441daca798104b32feff630caff1a413ae80dd9f70f74e76fde89eecc524506d
+PS-0198,2026-12-21,149490364,257605018,Buteo buteo,cc-by,"(c) Alexis Williams, some rights reserved (CC BY)",1080,1080,6ebe13494f386c1f14a5ca88818541d6e3c95635a3269493b62ea29e6570ba31
+PS-0199,2026-12-21,203326041,359224284,Buteo rufinus,cc-by,"(c) Константин Шатилов, some rights reserved (CC BY)",2048,1365,48815f5d31e6be1d3e0ec49e52f0b401ed129134a8013df26f5d366eea19735d
+PS-0213,2026-12-21,299928082,540368634,Upupa epops,cc-by,"(c) Dmitry Ivanov, some rights reserved (CC BY)",2048,1365,ee460048f5c8361b8086f5db0bdd5079c0529ecfe41546b072a18aa1ff7f58c3
+PS-0214,2026-12-21,120488175,203794391,Merops apiaster,cc-by,"(c) Sem Khatov, some rights reserved (CC BY)",2048,1152,8b08e939a89d5fecd85eebba91d5164a3fa44dabf6baeb43432382ef4b14ed68
+PS-0216,2026-12-21,86316481,142177927,Coracias garrulus,cc-by,"(c) Mourad Harzallah, some rights reserved (CC BY)",1474,1118,8b31c9bacb22098fad7dc88b369e68ecd3443a486c4c2d4029cf34e8dc111ae6
+PS-0215,2026-12-21,98375354,163772236,Alcedo atthis,cc-by,"(c) Alexis Lours, some rights reserved (CC BY)",2048,1366,fa6f47401e3e6e3be322a028d2d1a2cd6a58b1c9ce7f4ca007e39ecb6794bf72
+PS-0217,2026-12-21,93021419,154107285,Jynx torquilla,cc-by,"(c) Николай Гнездилов, some rights reserved (CC BY)",2048,1365,24744cb65e9c3116071e0361b98d9a9de5b48680a43321cc54fd27b6f5cd04d1
+PS-0224,2026-12-21,243757451,434704891,Picus canus,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,5495580476a703c1568c94f59e1563410b2c7f9afc2eaad16c36cb3885fcfa25
+PS-0225,2026-12-21,141624066,242668015,Picus viridis,cc-by,"(c) Andrea Poggi, some rights reserved (CC BY)",1639,2048,4ecf8287cbd8dde973b718ac09493bad059911cbbcfc9355c2e0681f01630035
+PS-0226,2026-12-21,329464126,597219593,Dryocopus martius,cc-by,"(c) Ирина Хохрякова, some rights reserved (CC BY)",2048,1365,253f1dbf6440b649923e12ca2407b0a93677ec954e5cbb8033c8cbd00bf92e25
+PS-0218,2026-12-21,57542912,91785010,Picoides tridactylus,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1364,7ad402138c8664287872fa6d3555af8bf22f72179b20e9a999f9ed5ce07e63fe
+PS-0219,2026-12-21,108503679,182695461,Dendrocoptes medius,cc-by,"(c) Fyodor Pudovikov, some rights reserved (CC BY)",242,364,37a7dd64ba4ade0c7f240d10f7d591b693567fe6a7147144c7abd80ca1a0f2bf
+PS-0223,2026-12-21,334695575,607860032,Dryobates minor,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1349,1920,4f661fa0a98539be60369b77afbaa9aad21d51d515744d513cc974f0bc623518
+PS-0220,2026-12-21,397779583,729609830,Dendrocopos leucotos,cc-by,"(c) Павел Кунгуров, some rights reserved (CC BY)",2048,2048,d7e137dc012ad687abe072e76da6f625af1ba37a01c6803eb7509248985ee695
+PS-0222,2026-12-21,105787806,177577697,Dendrocopos syriacus,cc-by,"(c) Андрей Суравенков, some rights reserved (CC BY)",2048,1536,c20710488a70d32cc6aea5a60b1ea1730a130d6666e63e34f1e21f6ae9430aa8
+PS-0221,2026-12-21,18530920,28347741,Dendrocopos major,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1215,e0bea3a20e7741c1e3738ccfd0ac6ddb9b67dd6dc64aded28abb6dd591c9446d
+PS-0227,2026-12-21,121567264,205729184,Falco naumanni,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1500,1500,fdeecf9c74ff123620e122e7426783468c38eaccae03f33c5113bc73dba0cb41
+PS-0228,2026-12-21,349725257,638011679,Falco tinnunculus,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",2048,1536,2aafdbbc63b29c4e1cb0320f55c29a5f2553b9fb9e5f41f019c02744ca40df09
+PS-0229,2026-12-21,74718899,122154683,Falco vespertinus,cc-by,"(c) Mourad Harzallah, some rights reserved (CC BY)",1899,1679,7e82da7943a7786c955b41e13aea21005751ab44180dbc614a945697d3354179
+PS-0231,2026-12-21,97424010,162025300,Falco columbarius,cc-by,"(c) Cricket Raspet, some rights reserved (CC BY)",1536,2048,d969ad77f9553fce7e226fc33e15b1844cbc2287048bc7c422c418ad7f3879c7
+PS-0232,2026-12-21,119262366,201585454,Falco subbuteo,cc-by,"(c) Людмила Алимова, some rights reserved (CC BY)",1866,1243,a00a0184657ad0411c5d36aed5d395d678a3ddeede05ce204c728a0487c8f3cc
+PS-0233,2026-12-21,102884343,172078377,Falco biarmicus,cc-by,"(c) Paapi, some rights reserved (CC BY)",826,677,3b143f4759a9706796577c0cd1d4a59fe43c33cf0dcf2cc56d2fd45bf04d65b4
+PS-0234,2026-12-21,58239042,92961407,Falco cherrug,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1365,5ac6da2f4b923240fe8a0138923aecb4fd216b90dcea7b5d2305f3c748458b12
+PS-0235,2026-12-21,142247285,243839915,Falco peregrinus,cc-by,"(c) Andrea Poggi, some rights reserved (CC BY)",1639,2048,2e8d5c716c39bcd96c9281c8952eb6738271d071bb1cb67c86682aca7b72c31d
+PS-0238,2026-12-21,238212871,424066109,Lanius collurio,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,5d8cf2df13d38296450ecce2ffe8fbe094f6bad825796a1ffbcd3e95d42c2952
+PS-0240,2026-12-21,299016091,538640562,Lanius minor,cc-by,"(c) Jakub Šidlík, some rights reserved (CC BY)",2048,1536,b59633454b53644e09ea4e1fdabbd64755a8de9cc5d267c8b50f6b830064d485
+PS-0239,2026-12-21,18630045,28515514,Lanius excubitor,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1152,ce81d0761dce8b4bfb38602689abf8b21bec4a772e735b5acee08e82bcf6fcc6
+PS-0242,2026-12-21,349242099,637056438,Lanius senator,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",1536,2048,f7754d7389c069a943aa70ebc433fd7ca1e4fcb6cb4f082c1a58d2a899878eca
+PS-0237,2026-12-21,127233810,215981381,Oriolus oriolus,cc-by,"(c) Andrey Gulivanov, some rights reserved (CC BY)",1536,2048,231dd8e7ecb80c559f6ed7003cd5335bf7ba31ec63a1fcb9ee383348731f8b77
+PS-0243,2026-12-21,273999502,492663943,Garrulus glandarius,cc-by,"(c) Helen Bovill, some rights reserved (CC BY)",1804,1804,0d7a1e5bf07b962e4e8449a9e91798e496e2646867419572d018a55aaf879d2c
+PS-0244,2026-12-21,118281033,199815492,Pica pica,cc-by,"(c) bitsnbirds, some rights reserved (CC BY)",2048,1536,61cdd4b51d37f87af61a5a9d8048becf4bd3b51ad2e3cc41189478168d6a2767
+PS-0245,2026-12-21,59435767,94966688,Nucifraga caryocatactes,cc-by,"(c) Gergely Nigg, some rights reserved (CC BY)",2048,1365,517e1f3206bce079d488f88aa13f38fc0a19e18a98cc1ad5165a60d1626771ae
+PS-0246,2026-12-21,39179406,62122583,Pyrrhocorax pyrrhocorax,cc-by,"(c) Syd Cannings, some rights reserved (CC BY)",1952,1301,4396f559d2cd8926733d7c059a14c4952230e345bf7750b6e95bfdf4757c4f63
+PS-0247,2026-12-21,89076536,147054199,Pyrrhocorax graculus,cc0,no rights reserved,2048,1365,519a6a34093f7b524b53fff4529daec7fda90214460a6ce484b3c4c554f54737
+PS-0248,2026-12-21,121937015,206395413,Coloeus monedula,cc0,no rights reserved,2048,1365,522c6a683b4f70be03695f8832246b9410b70e629683ddd04e6e0941d928b8d1
+PS-0249,2026-12-21,365641723,667596093,Corvus frugilegus,cc-by,"(c) M Rutherford, some rights reserved (CC BY)",2048,1362,907aa0876160f774d4dbedf622330b2a3bb9d08c472084dee8a22a1597677866
+PS-0251,2026-12-21,257775413,462471314,Corvus corax,cc-by,"(c) cello caruso-turiello, some rights reserved (CC BY)",2048,1365,c1ec4b7e225c30340cef9376f2e10570772c7cf5b4ee87b7b3d3177cd144e25f
+PS-0250,2026-12-21,192539585,338022114,Corvus cornix,cc-by,"(c) Полина Полежанкина, some rights reserved (CC BY)",2048,1536,33644f2d2f240be3dd6b39230f96be18efae3261aa57fdc3086da7136521aff8
+PS-0344,2026-12-21,106691654,179283618,Bombycilla garrulus,cc0,no rights reserved,1793,1195,a4a42b702108b2d83963431c5b4a8372c190370ad63db72e8ff8d6c25f3e3a9a
+PS-0255,2026-12-21,75666780,123815774,Poecile palustris,cc-by,"(c) Gergely Nigg, some rights reserved (CC BY)",2048,1365,673e1c469acd89e06462972d7210e1d0b0107f156349ca7378987f06e3473b48
+PS-0254,2026-12-21,4576277,5525820,Poecile lugubris,cc-by,"(c) katunchik, some rights reserved (CC BY)",1552,1156,ae9a3c1c89e1919288d46d8dd4b3f750800b5872ce5ccc32ea240766d55df503
+PS-0256,2026-12-21,61245827,97980997,Poecile montanus,cc-by,"(c) Gergely Nigg, some rights reserved (CC BY)",1410,826,f8c5aef46e2665059ce64e0c322b19aed1e82e8f575fb8b6d681f4c6f20a20e9
+PS-0252,2026-12-21,102653424,171647034,Periparus ater,cc0,no rights reserved,2048,1532,c8d8512067ee855e266c7f9f522cb107b3bfc8b2f1bbcc3372b69e03848778fb
+PS-0253,2026-12-21,18084316,27650205,Lophophanes cristatus,cc-by,"(c) Paolo Zucca, some rights reserved (CC BY)",2048,1365,1f46daf0991e5a587103d3fa8b2db67be5f128dfca11f71f3fbc5966011bcbfb
+PS-0258,2026-12-21,258365796,463532688,Parus major,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,acb7df4ff757e7b628a85dcead89f4e0b8c6c9a945e909d7044c626cbec49721
+PS-0257,2026-12-21,153819994,265718104,Cyanistes caeruleus,cc-by,"(c) Thorsten Hackbarth, some rights reserved (CC BY)",1968,2048,24e3d2595fe49945e9ab7c33ad4b22ccc40fb9d321acf0e3525aa67ee45c769c
+PS-0259,2026-12-21,272015562,489348366,Remiz pendulinus,cc-by,"(c) Daniel Benák, some rights reserved (CC BY)",2048,1365,bbda64255c84962d2e3467122868709f40d00c65262e98be4c2af7697431a434
+PS-0280,2026-12-21,68276263,110513139,Riparia riparia,cc-by,"(c) Andrew Bazdyrev, some rights reserved (CC BY)",1024,768,5c413cfc442bfaed9d9da7a953abb0d1067fdaa9a23de0cbf6fe0e080353ccbb
+PS-0281,2026-12-21,197297080,347458688,Ptyonoprogne rupestris,cc-by,"(c) Andrea Battisti, some rights reserved (CC BY)",2048,1365,f9239a0397f582ddf129a8b50455438d506d8eb000f34d591b47f24a4287cfe8
+PS-0282,2026-12-21,239048645,575999585,Hirundo rustica,cc-by,"(c) Diego González Dopico, some rights reserved (CC BY)",2048,1366,960a5e231e8fcab272e48c7318f2f6b093badf71836f0cdd85a5a2f6f9361bee
+PS-0284,2026-12-21,74049479,120979442,Cecropis rufula,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1500,1000,9a9e6e5a9fb90ce95617f93031e4f30141f9c73d8a0dd234237969ad9dd94283
+PS-0283,2026-12-21,73845733,120619248,Delichon urbicum,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1500,1000,f62b00532a65dcffcf4a9fc4112b98497a1997e1a25aaeec6369641743ff8b46
+PS-0294,2026-12-21,137142102,234168731,Aegithalos caudatus,cc-by,"(c) Leonardo Ancillotto, some rights reserved (CC BY)",995,2048,df08ecddddc6bce8aa6a28425dd498d816461a7907f94a00aebbbf7463eb9a0e
+PS-0265,2026-12-21,197693228,348255334,Melanocorypha calandra,cc-by,"(c) Jiro Iguchi, some rights reserved (CC BY)",2048,1365,a04bb52a1e9f92b113b17c8bcce3a5475730d8a335ed5519e8e709009f7a89ff
+PS-0395,2026-12-21,202313291,357288655,Alauda leucoptera,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1366,2b337a3ff480d5d56a9ef3302fbcf6e4565a469ca7092346e916e6e171c52672
+PS-0264,2026-12-21,3118978,3606716,Calandrella brachydactyla,cc-by,"(c) Ani Sarkisyan, some rights reserved (CC BY)",1600,1200,724fb75673b12b2f7c7cfe7b3db18d8311e6b8ad556a82bdf992dab6f1b78083
+PS-0401,2026-12-21,258680864,464176982,Alaudala rufescens,cc-by,"(c) Donald Davesne, some rights reserved (CC BY)",1835,1223,292d6c96adcab22035a45fe392d27cd6b16d65981087657f6302863d9c82a79f
+PS-0262,2026-12-21,262933710,472262056,Galerida cristata,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",2048,1536,4abddcf861f1395546ab317b61cd4fab6e933751dadc9d8ee4501de4845bda6e
+PS-0260,2026-12-21,71055471,115623982,Lullula arborea,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1400,987,f25f4df03f5c51db188b3e550c6c7c8c376481710f0ca41837d46a942c4c48dc
+PS-0261,2026-12-21,362044963,660765050,Alauda arvensis,cc-by,"(c) John Ashburner, some rights reserved (CC BY)",809,1213,ddd01105e482431b7191d4db3445be13ba499234fed2fdc505f0ba0addb4a33d
+PS-0263,2026-12-21,108919432,183478476,Eremophila alpestris,cc-by,"(c) Pat Farris, some rights reserved (CC BY)",864,735,de871a6c99b0c412a8b1853b2295d89d01febe37746d5fbe684da8245354c29d
+PS-0267,2026-12-21,33155499,52049983,Cisticola juncidis,cc-by,"(c) Karim Haddad, some rights reserved (CC BY)",698,459,989dbde309807a3a959708ed61f622f9d26773b2d16b684b445256defe67d1b1
+PS-0293,2026-12-21,111453735,188145370,Cettia cetti,cc-by,"(c) Donald Davesne, some rights reserved (CC BY)",1473,979,304a16203fa66cf7c4d0328e18d20827d9f71bc4dd93d0e4a7ba3b9e56211e47
+PS-0279,2026-12-21,266208019,478278936,Locustella naevia,cc-by,"(c) Demian Hiß, some rights reserved (CC BY)",1937,1291,cde563b1e3a3c2226d4d1a9d95454a23fc05c662a25e6531fe6315b5a268fc66
+PS-0277,2026-12-21,178736138,311066356,Locustella fluviatilis,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",2048,1536,3317251252ae61827362741ebc3af6d2699980e2234f48d94d5357eebb747dba
+PS-0278,2026-12-21,290230130,522082090,Locustella luscinioides,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",2048,1536,de4555e623abf1acdf554c5ab9a1d73d065237787c87466f43d6faa8e6b350fb
+PS-0272,2026-12-21,71616070,116622335,Acrocephalus melanopogon,cc-by,"(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",1372,913,5d12895c521b47c1feaa5560d0baf60082c1e11ecee3a738c4e48e796379c6f5
+PS-0271,2026-12-21,373057430,681745233,Acrocephalus paludicola,cc-by,"(c) prmtl, some rights reserved (CC BY)",2048,1366,def47d42d3e37ab887584c930ac9e041797fa6f75a6f31a568764e9e8a0821c5
+PS-0273,2026-12-21,150048006,258657953,Acrocephalus schoenobaenus,cc-by,"(c) Afsar Nayakkan, some rights reserved (CC BY)",2048,1578,d629f2fa96b0ff062f6afe816d33945957e143271c3b87f048d0f52a6bf7531b
+PS-0275,2026-12-21,215112179,380279697,Acrocephalus scirpaceus,cc-by,"(c) Viktor, some rights reserved (CC BY)",2048,1536,5b569cb9d149f14520fdec6d43f78fcd06d3c74f4c78154b9bbeac9a2c9b7e05
+PS-0274,2026-12-21,84086427,138165188,Acrocephalus palustris,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1200,800,62632e99a500ab3ddb1d0cf57a4290b1da69e82fc0c329a916907cf61a8d2b48
+PS-0276,2026-12-21,282471934,507493044,Acrocephalus arundinaceus,cc-by,"(c) Марина Тарасова, some rights reserved (CC BY)",853,1280,40303b0739272929dfb2c5caa0e69eaad7b7aeeb0fb0229dad998587a979915b
+PS-0268,2026-12-21,366285465,668822541,Iduna pallida,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",1290,1673,f4f13af68a0c8bbb2d306f807b0cacecb9e9cfdc45c0cf45871821a1a6737b97
+PS-0270,2026-12-21,416206165,766468180,Hippolais icterina,cc-by,"(c) James Heal, some rights reserved (CC BY)",2048,1366,984e8c68718d1772804c338da1a08fc016061216914ead17142f5d9767ec9106
+PS-0291,2026-12-21,251021793,449068379,Phylloscopus trochilus,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,0e4f891bcf64c8fe718650fa4fa3989ff411cfe1180b3499575d02a8fab9de42
+PS-0292,2026-12-21,353438691,644887054,Phylloscopus collybita,cc-by,"(c) Tomas Broucek, some rights reserved (CC BY)",2048,1365,045bafef3c34b3ae982854aeab248391105988b31d1b03d54e5222e51587023f
+PS-0286,2026-12-21,205267767,362924859,Phylloscopus orientalis,cc-by,"(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",447,620,39414e25d66389b41b69e9de0d8ee9da30eade84530a35293faf1167d0309c64
+PS-0285,2026-12-21,117103568,197733321,Phylloscopus sibilatrix,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1282,f0725dddc520e2221ef944a5f7464f2c6eafa2370cbe8cc0e08230381ab27322
+PS-0289,2026-12-21,57106526,91060531,Phylloscopus proregulus,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1467,75562b998e151364b9e8b090b9c2495ce3fe0286f7875df602f3f12abb79e41c
+PS-0287,2026-12-21,301158360,542662167,Phylloscopus inornatus,cc-by,"(c) Rejoice Gassah, some rights reserved (CC BY)",2048,1572,a06ede3171e8b83c6eb8fbebbc1cf482710bf12bde69b43574698c031ca2568a
+PS-0295,2026-12-21,317740320,574185830,Sylvia atricapilla,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",2048,1536,363410f0370c653ab6850a66bef04ba42019d73d2f36179b824b925b6ae0f927
+PS-0296,2026-12-21,18576313,28423561,Sylvia borin,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1152,5760c77d103e06fbdcf9d0a5bff6602d9bcc78bf014cce8dc8966bb0adc17783
+PS-0304,2026-12-21,237931443,423517406,Curruca communis,cc-by,"(c) euqirneto, some rights reserved (CC BY)",1707,1707,ee208123c72151e0e6f454ad2ec19c5a7dd057b00cc6e3887de3bb0b6934d428
+PS-0298,2026-12-21,211628017,374104083,Curruca curruca,cc-by,"(c) Helen Bovill, some rights reserved (CC BY)",2048,1549,c92e7cf1d66b978ccefba60c25a17c90a722d5d910fed6b42b4494fff0e86f40
+PS-0297,2026-12-21,67964391,109941552,Curruca nisoria,cc-by,"(c) bigayon, some rights reserved (CC BY)",2048,1413,b7a8b570073ed55015144c8b0a7d0b21e81399914e445e32daeea78bd921e233
+PS-0300,2026-12-21,29715468,46387389,Curruca crassirostris,cc-by,"(c) Ani Sarkisyan, some rights reserved (CC BY)",1000,750,29eb571bc7846d99c9c7686f472e3816aacbabfd58148494a28e5c97e4f5019e
+PS-0302,2026-12-21,218118511,385941367,Curruca melanocephala,cc-by,"(c) Naturalista, some rights reserved (CC BY)",1536,2048,1bae7e69bb2a87d6f360ece19391dba5ecb64af41f24dd56f8cf347d57e2ac07
+PS-0303,2026-12-21,8546374,11417915,Curruca cantillans,cc0,no rights reserved,2048,1536,3424735acf83872ae900dc343ff129c071e81f609898bfa10e884c80aa0de2c9
+PS-0266,2026-12-21,197146722,347155032,Panurus biarmicus,cc-by,"(c) Tomas Broucek, some rights reserved (CC BY)",2048,1365,0afa8cab6572e72732ba4444cd6b6a6ac6f402a92e84b5ee1b1ddfa1f9dbc8a5
+PS-0305,2026-12-21,67995777,110000029,Regulus regulus,cc-by,"(c) Frank Sengpiel, some rights reserved (CC BY)",1997,1997,73b0be7145f0fa0efcba58ecd032131689923c88aaa43fad40002b4decc4e177
+PS-0306,2026-12-21,70740501,115055321,Regulus ignicapilla,cc-by,"(c) Nathan Mesnildrey, some rights reserved (CC BY)",2048,1364,eeffa629802940e5a53eff54d0ad618eb49c5d426630b2ccf987388fb004c8a8
+PS-0312,2026-12-21,75531686,123587450,Nannus troglodytes,cc-by,"(c) William Stephens, some rights reserved (CC BY)",2016,1512,0bd5a3b3000bd497b6ba97890f617b9b8f840a0f27dca1070040af88867b9088
+PS-0309,2026-12-21,18627217,28510014,Sitta europaea,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1152,cad9e82a2c38357ff6e5eded12cfa326f502a28eb95eb81ddbdfa7bd6249e3d7
+PS-0308,2026-12-21,1614163,1983668,Sitta neumayer,cc-by,"(c) Ani Sarkisyan, some rights reserved (CC BY)",1024,768,d99d057a4ff3ac3959ee3cbaab43905cfb2c5b4713ed3fe70a6f36b8fcaefe17
+PS-0307,2026-12-21,57814718,92252498,Tichodroma muraria,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1365,8d011066da4b392c17cdbe72fd1f72b9b70f57c034d618f176c7a60f487af1b3
+PS-0310,2026-12-21,100408901,167576789,Certhia familiaris,cc-by,"(c) Сергей Неклюдов, some rights reserved (CC BY)",2000,2000,0fa419b3400892b8758c0aed15c4aca88bf76573a6b920cb1299a108ca46cb82
+PS-0311,2026-12-21,76083942,124484656,Certhia brachydactyla,cc-by,"(c) Cristian, some rights reserved (CC BY)",1200,900,e4e96b7465cc750ed823af5e33b63bd1179d50b7f05c0dbba40e03af22d305c0
+PS-0315,2026-12-21,83489156,137124372,Pastor roseus,cc-by,"(c) Andrew Bazdyrev, some rights reserved (CC BY)",1024,768,ce4efafe66f4b9d529c7aa800312e3fba04c9dccca61c72608324d4011c5d770
+PS-0314,2026-12-21,78896148,129167575,Sturnus vulgaris,cc-by,"(c) Whitney Mattila, some rights reserved (CC BY)",1810,1697,8d220a86d0415e65e234a8876dc5bb32e4dcf14091282d4142b7552f0236af6a
+PS-0322,2026-12-21,65080496,104720816,Turdus torquatus,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1282,d1660da3f7d644723221e39022f820bfcf31977e5b4dc4483a0a1149c0bb2987
+PS-0320,2026-12-21,20490738,31623386,Turdus merula,cc-by,"(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",2048,1538,bf79c67268208d38735903cc1bcd611f2a992e1ce06fa378390d5da370493314
+PS-0321,2026-12-21,317049465,572855981,Turdus pilaris,cc0,no rights reserved,1387,2048,c5061b35483743003a4615d52e2728617fa966e240caaba2174c3f87266ae1e0
+PS-0319,2026-12-21,196662979,346172943,Turdus iliacus,cc-by,"(c) Andrew Skotnicki, some rights reserved (CC BY)",2048,1365,ab3e230a33f729fb6a7480e8176d78ef1fa563fd00ef63037985b7e700132810
+PS-0318,2026-12-21,35764954,56435639,Turdus philomelos,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1536,e1618f9f57f0691ef9cb1b83fdf3075906c02c77103be1617d5f23f8d3e9cd55
+PS-0317,2026-12-21,254899610,456680749,Turdus viscivorus,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",2048,1536,57676df0166d25ca6dddd6d87760253fdbed898a9c5ce55ac2ce5e0264cab261
+PS-0324,2026-12-21,19776476,30476100,Erithacus rubecula,cc-by,"(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",2048,1538,7339fc4a2b495e6f1b3700dd321f2cfeeb3a69cdc41213cc77da72c96180024f
+PS-0325,2026-12-21,66206309,106672264,Luscinia luscinia,cc-by,"(c) Julia Moning, some rights reserved (CC BY)",2048,1536,d13e25e209b8ee6ba48819a8f43c78ea634676e06d644d965152f45ef441805a
+PS-0326,2026-12-21,368473438,673268089,Luscinia megarhynchos,cc-by,"(c) Олеся, some rights reserved (CC BY)",1509,2035,ee7375f77b875f031067eea7497ddf0be3de0f3e1b381f71b5e294b8d4a63e49
+PS-0327,2026-12-21,151767844,261911777,Luscinia svecica,cc0,no rights reserved,2048,1642,00505353696c5023dfb6466015fe58b8c83722f4dfd6a5fc94a6f902123e8bf7
+PS-0334,2026-12-21,345090569,628848727,Phoenicurus ochruros,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,3f5d059a130701c3a41b62b562c2789dd46de17188d4a5f96c9e98f58af28638
+PS-0333,2026-12-21,125291563,212464778,Phoenicurus phoenicurus,cc-by,"(c) Donald Davesne, some rights reserved (CC BY)",2048,1362,1d3eb808fdd2f24f13dcecbb539a4b9ddc0dfece457bd052adfc916784760f88
+PS-0337,2026-12-21,191487598,335939499,Saxicola rubetra,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",1817,1211,40cdb5b5626cd56caed9b7eaee4eba4811debbe447dbdb33612601e9e2914a8e
+PS-0338,2026-12-21,70526018,114669325,Saxicola rubicola,cc-by,"(c) Donald Davesne, some rights reserved (CC BY)",1151,880,805346a80d8c9383a8c7489e0e1f1eefcff5eb658e8d489d0753534e776cb165
+PS-0340,2026-12-21,144554829,248124183,Oenanthe oenanthe,cc-by,"(c) Mario Bassini, some rights reserved (CC BY)",1023,769,5ea4e51594be58b942f14163cc55c1ae5945745b6869e5069a1955e214bb9a10
+PS-0343,2026-12-21,111121652,187547577,Oenanthe melanoleuca,cc-by,"(c) Vsevolod Rudyi, some rights reserved (CC BY)",2048,1365,4b5912326be5b32d2609fb8cf53ab7bc28dee2658b523ca65125d1e60aac3ab9
+PS-0335,2026-12-21,57734428,92119054,Monticola saxatilis,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1367,a2795ca336ae0692af7bcb42e951cdf3776d008f045381899ad89f5de4d2c841
+PS-0336,2026-12-21,78968776,129296516,Monticola solitarius,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1500,1500,9105ab8bb0abda12d64c7e820b2b608499b62b77552289389650eacb093ebdc2
+PS-0323,2026-12-21,290472779,522548096,Muscicapa striata,cc-by,"(c) Phil James, some rights reserved (CC BY)",2048,1536,6dd2e1b7a5fdb65de34863a4707027116d8100d6c6f7886c219c4e85dfb59bca
+PS-0331,2026-12-21,75530242,123585098,Ficedula hypoleuca,cc0,no rights reserved,2048,1536,097777d7abe8f29070037cadba24ecee920c133d211d62db277300f724886c9d
+PS-0332,2026-12-21,366073942,668411113,Ficedula albicollis,cc0,no rights reserved,2048,1711,10b7431f5ca0dcd6047963e62694d933f6a4a9344a1bc3e0e0a5ac97a56e5645
+PS-0330,2026-12-21,74259261,121345832,Ficedula semitorquata,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1500,1500,7927a84b516ebbaa9080caface80ac2764f9268065743ba71c1df8c13e689efa
+PS-0329,2026-12-21,57725794,92104631,Ficedula parva,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1367,22df87fd6ae66efe8acf664c830225d7ff470027e03b08a6593eb59b5aa00475
+PS-0313,2026-12-21,45783324,72611599,Cinclus cinclus,cc-by,"(c) Frank Sengpiel, some rights reserved (CC BY)",2048,1639,92d4a9315dbf5d5355f2aac3ef9769c4ce7b42bb381c735810f26d45ecee64e3
+PS-0347,2026-12-21,125500734,212832926,Passer domesticus,cc-by,"(c) carnifex, some rights reserved (CC BY)",893,1074,194124aecaa6c600b5be58b610454caa81391298938533c19b26e34d35ad8413
+PS-0348,2026-12-21,54712930,87074416,Passer hispaniolensis,cc-by,"(c) Manuel Schwarz, some rights reserved (CC BY)",2048,1366,c694d25e0fdf0951931d8a3f218c64fb0bb7b56efc2118426fce9c319c9324e5
+PS-0349,2026-12-21,334819518,608112754,Passer montanus,cc-by,"(c) Radu Teodoreanu, some rights reserved (CC BY)",2048,1365,a946753f85aa0cdd0ae99fa723f07b663914b210c723958f878f798bd64e211a
+PS-0350,2026-12-21,365637587,667588828,Petronia petronia,cc-by,"(c) Mohammad Khatibi Bayqi, some rights reserved (CC BY)",2048,2048,6e2e758d22278e5481d4cfb16388e347b5ffb89fe34b007c5ac9ba32b58feb6e
+PS-0351,2026-12-21,89329956,147504737,Montifringilla nivalis,cc0,no rights reserved,2048,1365,676fa2f497f8f7ce5d59265b48c9bcbf8c8bdb842305989f0685fec64f8a599a
+PS-0345,2026-12-21,94251819,156320850,Prunella collaris,cc-by,"(c) Gergely Nigg, some rights reserved (CC BY)",2048,1152,6468a4d71ac2f4977c1b513c554a27f6250306d18531289201c3f89cabf05f92
+PS-0346,2026-12-21,307170673,554009396,Prunella modularis,cc0,no rights reserved,1303,869,394c8057f9eceeacbd77f58e3f4134fdca84bfa2cd1b95fde1963664679f127a
+PS-0355,2026-12-21,236388435,420541227,Motacilla alba,cc0,no rights reserved,2048,1063,fb2ec87a32031ff33a1d71eb05338c73fac393e5f35ccd97ef4e3f650bbe1d72
+PS-0354,2026-12-21,241469307,430361379,Motacilla citreola,cc0,no rights reserved,439,586,191135345f9ceb2cc18e31eb0e66f348d8688f187493321629306496d7f930f1
+PS-0353,2026-12-21,166215511,287813516,Motacilla flava,cc0,no rights reserved,2048,1365,ed5b6d008321cde0987c67ad577671d56fbbd2fe1b42206547ff0310d18e43a8
+PS-0352,2026-12-21,246771836,440608513,Motacilla cinerea,cc-by,"(c) Sylvain Montagner, some rights reserved (CC BY)",891,594,6bd607caa283bcb38ae80701b6c2cbbeb8de1251c2869a523c96b4fc3aa57928
+PS-0357,2026-12-21,3118967,3606706,Anthus campestris,cc-by,"(c) Ani Sarkisyan, some rights reserved (CC BY)",1024,768,cfbe3156bef8b15099c8c28df4696917a4dcd44a2db472e7c7d2ae240e8a282c
+PS-0359,2026-12-21,211133494,373312260,Anthus trivialis,cc-by,"(c) Viktor, some rights reserved (CC BY)",2048,1536,34fe3be4dc8f8839e38fe554891919abf2bb1ade46738b0f8fd7930c731c253d
+PS-0358,2026-12-21,199819173,352434661,Anthus pratensis,cc-by,"(c) Paul Lewis, some rights reserved (CC BY)",2048,1326,e8b143f6a74d9bc512ee99629d9f73edacb87d23dcb688ef8cd117cb7159e2a4
+PS-0360,2026-12-21,53202568,84604622,Anthus cervinus,cc-by,"(c) Karim Haddad, some rights reserved (CC BY)",1697,1153,c59537a90f0c5daf8631c29bd438df017dd7c29cde6a048256b82fa19293ac9c
+PS-0361,2026-12-21,59435776,94966800,Anthus spinoletta,cc-by,"(c) Gergely Nigg, some rights reserved (CC BY)",1155,644,d60abce0283510281e3f03f7f8b399fb6574080e951f80687c2e07e5ab15dd72
+PS-0362,2026-12-21,200000000,352779229,Fringilla coelebs,cc-by,"(c) Saskia Kollegger, some rights reserved (CC BY)",2048,1365,397cfd439540bffd02ff9f9b809d262b1986556959c8cec24809a4e6c80a28be
+PS-0363,2026-12-21,333963055,606372190,Fringilla montifringilla,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",2048,1536,011d824e19e004c24aeaf66f86d3fcb27dff77c29cd708d1538ba7202d8d1a17
+PS-0375,2026-12-21,290950232,523442364,Serinus serinus,cc-by,"(c) Елена Смирнова, some rights reserved (CC BY)",2048,1536,a9a0ceb128c7781b8591891d23ef3a16453f04ac3035eb30345ebff9aa2ce455
+PS-0368,2026-12-21,57657970,91990840,Chloris chloris,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1365,d3723c2595da214087a7d58cb38bacfb8cc9281bec36665775887c9a7fe6aeaf
+PS-0376,2026-12-21,144803267,248610060,Spinus spinus,cc-by,"(c) Andrew Simon, some rights reserved (CC BY)",1600,1200,31bca77aca343a5876fd101d3a3669178b23f4027f505a4a90a099ff3217604f
+PS-0374,2026-12-21,106499018,178913176,Carduelis carduelis,cc-by,"(c) Susan Marley, some rights reserved (CC BY)",2048,1536,25dd6e12a7ccbdf79da315ba315cc1c0da8a3bee57798dc85a4acca3a42295e4
+PS-0371,2026-12-21,69131230,112107662,Acanthis flammea,cc-by,"(c) Vladimir Kharuk, some rights reserved (CC BY)",2048,1279,befd674aeb98d3a1d32806ec64f4540d85686d4453054d61768b27abd7b16f95
+PS-0369,2026-12-21,134062691,228452768,Linaria flavirostris,cc-by,"(c) Марина, some rights reserved (CC BY)",1074,1074,3cec6e7741a7eadd000c29d329ade45bd97de45a81527ae3ff325a0e44d65932
+PS-0370,2026-12-21,340025055,618681348,Linaria cannabina,cc-by,"(c) Дмитрий Кошелев, some rights reserved (CC BY)",2048,1536,d158a6e0e3dc650d575ef0f17c6a264f099610395244a35a7108c1f5e2c9bbbb
+PS-0365,2026-12-21,49253323,78182968,Carpodacus erythrinus,cc0,no rights reserved,899,600,82845414e1cea368a59e989063cae26df44c0ddc95790409e5bfde0121918cf2
+PS-0372,2026-12-21,149210873,257080568,Loxia curvirostra,cc-by,"(c) Jason Alexander, some rights reserved (CC BY)",2048,1536,9e07f2566d755d62404bffd98856c2f1a025ff27bb0bf2596752a4444dfeeb9e
+PS-0373,2026-12-21,42586853,67624690,Loxia leucoptera,cc-by,"(c) Aleksey Shumkov, some rights reserved (CC BY)",2048,1536,4ef08479f5240a836e7a3b93a0c5b6328e39c37aa5bd50a300752992c0b4a182
+PS-0367,2026-12-21,333441894,605362605,Pyrrhula pyrrhula,cc-by,"(c) Ксения Волянская, some rights reserved (CC BY)",2048,1536,22716e23a940aa2508ba8942d4d50d9003e1d46c69bb02661dbe752e9426c571
+PS-0364,2026-12-21,419306056,772716955,Coccothraustes coccothraustes,cc-by,"(c) Edoardo Nardelli, some rights reserved (CC BY)",2048,1536,54f5a3adb9cd9f0807bcf8f55d20141312bb53d9bb49c98db270dabba8856def
+PS-0380,2026-12-21,10707364,14954488,Emberiza calandra,cc-by,"(c) Ani Sarkisyan, some rights reserved (CC BY)",2048,1536,55d9aff52b1538f5357397b825ddfb2126fd8f73197cfd6a7d6c83e794405a99
+PS-0383,2026-12-21,78888615,129150871,Emberiza citrinella,cc-by,"(c) joba102, some rights reserved (CC BY)",2048,1536,390de7c0427409704f287f884ab1a4b6ca8e4da2d72d5e80e3c5a0c71ba69374
+PS-0382,2026-12-21,403204185,740278530,Emberiza cirlus,cc-by,"(c) William Harland, some rights reserved (CC BY)",2048,993,f0e01268e075d90a978accbebced1dcd651c76afbe36428fdb71d3877d40ee44
+PS-0381,2026-12-21,33193287,52111444,Emberiza cia,cc-by,"(c) bigayon, some rights reserved (CC BY)",2048,1365,c82d982bdd75f9edbdbe332cbc9d4a04252d90e195be61a478377bedeb41dbb2
+PS-0384,2026-12-21,120640022,204069050,Emberiza hortulana,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1500,1003,2b0b3114d713aae89edd43b3fc051e9c8d9e2d353a9d6c00b9eba0e35822c26c
+PS-0386,2026-12-21,415587366,765272801,Schoeniclus pusillus,cc-by,"(c) 雲一百香果, some rights reserved (CC BY)",2048,1536,29790c1ad52906e4f277d03466c3991e8a97fb9539464f864fc2abb069e0cf50
+PS-0379,2026-12-21,366285178,668821721,Melophus melanocephalus,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",1122,2046,1de1d0f3e69ead4af6f4812aa11bfb7c9ef009c605a971515a112791e6f23e0f
+PS-0385,2026-12-21,346550877,631730685,Schoeniclus schoeniclus,cc-by,"(c) Ксения Волянская, some rights reserved (CC BY)",2048,1536,8182b34b416038c0d805ffe78ae35e92be1a87f3684611598831519a52c49afd
+PS-0377,2026-12-21,201155233,355035748,Calcarius lapponicus,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",1527,1018,e4ce8ff0b34c4e13b4fb8515ba04a5a679742ba15285f24a40653b503021a553
+PS-0378,2026-12-21,201274186,355271868,Plectrophenax nivalis,cc-by,"(c) Михаил Малышев, some rights reserved (CC BY)",1987,1280,13c4b9ef7a6618ba356ca45540cc2dcb555220e3e4ee51bf27e16ce2ca053d11
+PS-0030,2026-12-21,68941798,111757286,Aythya collaris,cc0,no rights reserved,2048,1367,f31ac0fe4e6fded38922e28dffde01f4b36292f9846a41ee9cec5889a0228fc4
+PS-0071,2026-12-21,78506479,128485051,Zapornia pusilla,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1365,dd46bd6e25825b6ad505c6a3f381ea74d8b4fc34d48175c9099b97556ff2872f
+PS-0086,2026-12-21,71485157,116394279,Vanellus gregarius,cc-by,"(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",197,149,90d6bee95f578c44710bc037309f55751e57126366e29d86cf8ca083d3d8c3f6
+PS-0098,2026-12-21,235361643,418561768,Phalaropus tricolor,cc0,no rights reserved,2048,1366,e72dcb8ace2614e8686eaabd01957ec5b78b1c3bb3c17205740d756fe71fc430
+PS-0134,2026-12-21,387948002,710455581,Larus argentatus,cc-by,"(c) Rhys, some rights reserved (CC BY)",2048,1536,0347e4617d733713b96ed97007e9ecfc51a8dfc040cfddc5c60d596be64d3043
+PS-0145,2026-12-21,241258921,429954607,Thalasseus sandvicensis,cc-by,"(c) Diego González Dopico, some rights reserved (CC BY)",2048,1366,1bd190e0499fe96045f6ae3d0b784126bbdc2d235dc1f12f17798ad9a0da2ad0
+PS-0154,2026-12-21,123770073,209710844,Gavia immer,cc-by,"(c) Andrew Hrycyna, some rights reserved (CC BY)",2048,1365,de87f54061b4bdf1326c2925c65dcce9869027cb06eeb348d7d010b6bb7d3d81
+PS-0230,2026-12-21,162093188,280245562,Falco eleonorae,cc0,no rights reserved,1011,993,fbce90817d0b6c5ccf325a8a2618404477733d6057a435aca87234fdaeddac64
+PS-0241,2026-12-21,220224399,389883918,Lanius nubicus,cc-by,"(c) SteveM4560, some rights reserved (CC BY)",2048,1536,f3be44e5d89f9fa76615e9ae29fede38c6acbdb1f417a24f95f4da6e50ba3419
+PS-0269,2026-12-21,308524287,556623032,Hippolais olivetorum,cc-by,"(c) gwynmwilliams, some rights reserved (CC BY)",2048,1507,9ae0ca9b13a668c0ced89c899b956184d0893d186bfc2977458ad6db6b3e7e96
+PS-0290,2026-12-21,65474886,105391735,Phylloscopus fuscatus,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1281,e2191b11927d9d084391621c8778e3ca0ecf3342d24999cc6b890b3381dde807
+PS-0301,2026-12-21,38121974,60543602,Curruca nana,cc-by,"(c) William Stephens, some rights reserved (CC BY)",1035,1377,194603cf2acfb2caa5df67da36e54f2270da1df2d2269351b4988e89971e013e
+PS-0328,2026-12-21,415702640,766293183,Tarsiger cyanurus,cc-by,"(c) Matt Felperin, some rights reserved (CC BY)",1305,870,1fc40918a01a23329f8afa68287bbe705fed87d2a7d256f68140ef0ca63b6435
+PS-0341,2026-12-21,141358842,242151015,Oenanthe isabellina,cc-by,"(c) Julien Renoult, some rights reserved (CC BY)",2048,1365,1e8fded8c22056036b8aaac113cd93faa1e333b1110d3a539774cd1c10dab4c1
+PS-0006,2026-12-21,68080351,110151375,Anser serrirostris,cc-by,"(c) Troy B, some rights reserved (CC BY)",2048,1366,0811962f7125836b0e5f5256586559360a439642ea89eb67e9bedc399029a0d1
+PS-0027,2026-12-21,57814501,92252197,Marmaronetta angustirostris,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1280,1bc61d50f5e15d64e53d1ea7b763453832fdf13208691488bb85070029a9b6c0
+PS-0054,2026-12-21,87511281,144293490,Streptopelia orientalis,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1200,1200,e4d1f99b1beed79f586b2da23ed72893d606b2760bfd5e0df7b206ea7a10d7a5
+PS-0072,2026-12-21,83227861,136673617,Grus virgo,cc-by,"(c) egorbirder, some rights reserved (CC BY)",1200,1200,611cf5c2bf4477f2ba11ee698c1f3104e355244660a231a02693c66018ded351
+PS-0080,2026-12-21,135881732,231830137,Pluvialis dominica,cc-by,"(c) Owen Strickland, some rights reserved (CC BY)",2048,1364,ae44e150239617b51f754b283fd41c086b0089088daaba84296054710b782ea4
+PS-0081,2026-12-21,335301226,609092185,Pluvialis fulva,cc-by,"(c) Millie Basden, some rights reserved (CC BY)",1689,1128,05b850a5b3e73622b4cc4d88641b6c8e5be18913575d50fb9133402f9e83cbf3
+PS-0087,2026-12-21,40059163,63621299,Vanellus leucurus,cc-by,"(c) John Brew, some rights reserved (CC BY)",2048,1536,e43b82bcb6218f2cb9231df5cc2b9c4c433bdd344f201f10f0707358ab8fd7d5
+PS-0125,2026-12-21,146142545,251189336,Stercorarius skua,cc-by,"(c) Bob, some rights reserved (CC BY)",2048,1336,29b2b00481565918e27b65c622682b8b9946c01d322998efe6c39824bc0961b4
+PS-0131,2026-12-21,337835665,614231435,Ichthyaetus leucophthalmus,cc-by,"(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",518,420,c1171d63f7959d707c5ae90153c9aa244c76aee7c17da15bba687a67cbee1af6
+PS-0155,2026-12-21,37558874,59564673,Gavia adamsii,cc-by,"(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",1828,1371,87b64b38e835ec4182c14354b8e8fdf5f5ee88ff7c627804a70e0734f6d3c781
+PS-0183,2026-12-21,117882613,199120526,Aquila nipalensis,cc-by,"(c) موسی مزینانیان Mousa Mazinanian, some rights reserved (CC BY)",1984,1488,04406613fb9f28bf11cefdf6c3890e3cfaac7097a3f4b9748caa8c7fc25189fa
+PS-0201,2026-12-21,232277167,412645018,Tyto javanica,cc-by,"(c) Chandu Bandi, some rights reserved (CC BY)",1581,1636,4f77cc519510f8c751a6a935c8ab1cd707d1789b0660cc07e7d33d977a2120c7
+PS-0203,2026-12-21,104681391,175457284,Bubo scandiacus,cc-by,"(c) Matt Felperin, some rights reserved (CC BY)",2048,1366,20e8c53531ff6a16255893d3de81693ca8d72645ac941472093ca840e4ab4781
+PS-0205,2026-12-21,105838044,177689606,Surnia ulula,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2000,1355,8c515b7d3c176e294b3a88528811a6ffeef1d5c73dd72722b60f7e1de7fc89aa
+PS-0236,2026-12-21,65363712,105189664,Psittacula krameri,cc-by,"(c) Ben Machado, some rights reserved (CC BY)",1536,2048,dd673c52cc5c3bba0e7e7184209509c7237cc18677ca2893b2dce9f58e40ef58
+PS-0288,2026-12-21,262106465,470952919,Phylloscopus humei,cc-by,"(c) Алина Урусова, some rights reserved (CC BY)",2048,1256,1593a4c71516c63c732c8cb96b60ccd9297b28c6d377f340b52192d56bf86a7c
+PS-0299,2026-12-21,63688449,102258169,Curruca hortensis,cc-by,"(c) Nigel Voaden, some rights reserved (CC BY)",2048,1365,3a211e098b592de5981eaf3ea00af99a1b7d60e819d3c5648703bb548c3f5dfa
+PS-0316,2026-12-21,236437397,420638550,Acridotheres tristis,cc-by,"(c) Brodie Cass Talbott, some rights reserved (CC BY)",2048,1968,25070bbb7b02b187f91d294333b959d7564215dbda544728fbae4f39e8b3d725
+PS-0339,2026-12-21,36556300,57800736,Saxicola maurus,cc-by,"(c) Константин Селивёрстов, some rights reserved (CC BY)",2048,1365,0fd286a55faf95f1a344fb5f5618ded95d1bc15938e8d1f63c304bef97f9070f
+PS-0342,2026-12-21,200398114,353556027,Oenanthe hispanica,cc0,no rights reserved,1575,1674,d00996befc07af650b5178cebf3a556bcf518e571fec5a54511a737a8a59c53e
+PS-0356,2026-12-21,183128672,319436700,Anthus richardi,cc-by,"(c) Вячеслав Юсупов, some rights reserved (CC BY)",2048,1365,d800143dc9978480e68921fbabeda04117df5a3492ad4d85f411ae7e847327c4
+PS-0366,2026-12-21,278549902,500146789,Pinicola enucleator,cc-by,"(c) Diego González Dopico, some rights reserved (CC BY)",2048,1365,369dfd5b1f353d36b3aa5daffb2b5b60efdb028d5b8e471d9e6f76d26ea7d4cb
+PS-0387,2026-12-21,152368082,263023473,Schoeniclus rusticus,cc-by,"(c) Людмила Алимова, some rights reserved (CC BY)",2048,1366,1774558f0accb6e17ff0516872049c346d712e59a6e9ab8e48909ede84c8468e
+PS-0388,2026-12-21,25025590,38722327,Vanellus spinosus,cc-by,"(c) anasacuta, some rights reserved (CC BY)",1524,1070,0dd160dc6bfa12ed577b4cc04d2806ff2d4b1f49abb43e7d70fbb635ed336666
+PS-0389,2026-12-21,59806172,95584553,Chroicocephalus genei,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1282,3354cb72a91cb3f6e8300864da9cbadcd97ef0d74eab705ed668061aeccfd229
+PS-0390,2026-12-21,251696439,450409049,Calonectris diomedea,cc-by,"(c) Falk Viczian Solarboot-Projekte gGmbH, some rights reserved (CC BY)",1971,1109,09c41c85d5a19767fa770d104a4ff34cb1c8f140f7da68b856772ba548810e02
+PS-0391,2026-12-21,277865514,498921316,Gulosus aristotelis,cc-by,"(c) Diego González Dopico, some rights reserved (CC BY)",1638,2048,da34904d76109e178ef9f480689517f9d4be0d53bca86b9dd29e49c2120ca3a2
+PS-0392,2026-12-21,192923852,338790148,Egretta gularis,cc0,no rights reserved,2048,1365,18e11b06b1548cfb66d0523aef6d441eac9f6f26c539b8a5ad06f38163428583
+PS-0393,2026-12-21,189746908,332484123,Elanus caeruleus,cc0,no rights reserved,2048,1525,bf26d90bd3be4688e8a5fd987d8495064331ec6fe6a0b09934ab4d4667f459a2
+PS-0394,2026-12-21,339187840,616972728,Corvus corone,cc-by,"(c) Rhys, some rights reserved (CC BY)",2048,1536,5bd74d6349abe237a9856ac974b7cd82b227c335b60573799dfa3bd99c7f94a6
+PS-0396,2026-12-21,78287971,128099214,Hippolais polyglotta,cc-by,"(c) Donald Davesne, some rights reserved (CC BY)",2048,1362,4e9ad851bc7fb2eacf11d94820fa65520471c540a2428a7f332b657f4e9fe4d3
+PS-0397,2026-12-21,83384439,136942817,Phylloscopus bonelli,cc-by,"(c) Christoph Moning, some rights reserved (CC BY)",2048,1282,827dba14798548f7ac6938c35e8eabe63fb0242c95a1d448972137a73230d1be
+PS-0398,2026-12-21,192728715,338400325,Cercotrichas galactotes,cc0,no rights reserved,960,640,8b8342d6bee1348c17e3c56412cbc0e804fb7b8be45d1a87176e51addc8fd575
+PS-0399,2026-12-21,202233193,357130515,Oenanthe pleschanka,cc-by,"(c) Sam Kieschnick, some rights reserved (CC BY)",1024,768,e8ed5bcc8806cff72cc17ea2f302b7bd1fcd71f86ac28cf15e76be0027309245
+PS-0400,2026-12-21,270399041,486288558,Loxia pytyopsittacus,cc-by,"(c) Andrejus Gaidamavičius, some rights reserved (CC BY)",1060,983,4abba4905f5d8b02342591057e6a6f8c2cc3775da6d9b811946d12aa07c03a9f
+PS-0402,2026-12-21,142235980,243821460,Lophodytes cucullatus,cc-by,"(c) Justin Flint, some rights reserved (CC BY)",2048,1536,78878277b03e6d96e2005784b5aad9e7c0ea468b9de1421613ad90aa48db476b
+PS-0403,2026-12-21,34090406,53608302,Histrionicus histrionicus,cc-by,"(c) Dmitry Kulakov, some rights reserved (CC BY)",2048,1369,7408cbf23c8d0a20be2bcec93eb6762f3e4af23d4156ed8e243b6a1e5dcae96c
+PS-0404,2026-12-21,81302631,133342663,Acrocephalus dumetorum,cc-by,"(c) Andrey Gulivanov, some rights reserved (CC BY)",2048,1366,de91124e9234535bc7e24c49c653211edd0ce017da7c4a832e18a8b33383f9b4
+PS-0405,2026-12-21,152044613,262425351,Acridotheres fuscus,cc-by,"(c) Daniel Cahen, some rights reserved (CC BY)",927,1236,2fc8402f5a63b5d582cfbe8c186b69e882972becc72114954e8e4c9bee1135cf
+PS-0406,2026-12-21,271355915,488072381,Alectoris chukar,cc-by,"(c) Nathan, some rights reserved (CC BY)",2048,1365,629fe97f4ffd306ea51bfe9fa3e79613b4cca93af513e9780d74f24552bc261e
+PS-0407,2026-12-21,378896616,693017158,Anser cygnoides,cc0,no rights reserved,2048,1536,74eae86bcf100aad0351adb163490dbb29ef530ad099e4c9af5a0345057d00b2
+PS-0408,2026-12-21,66068221,106422807,Anser indicus,cc-by,"(c) Andrew Bazdyrev, some rights reserved (CC BY)",1024,768,42786902db4519dbce9a76a7bf597fd50dbe41f7dd0393ecfe701707ec7d4275
+PS-0409,2026-12-21,60175026,96194594,Cygnus atratus,cc-by,"(c) Nils, some rights reserved (CC BY)",480,640,20b0e3cc7c79bd31dd6a8986e42a2b8775eb944cdc5896f83cffede05e0e6656
+PS-0410,2026-12-21,142817912,244920658,Cairina moschata,cc0,no rights reserved,1738,1363,254961f2632b350284b57dca1abc763734f762fbb24d86849bfb09224d23b0af
+PS-0411,2026-12-21,211300703,373601096,Dendrocygna bicolor,cc-by,"(c) Ricardo Betancourt Sánchez, some rights reserved (CC BY)",1036,691,ee261d950a2e631ed19dc29add3d8a2f56ee820f9ed655c020f29ccf3bbe06e7
+PS-0412,2026-12-21,186255283,325458086,Dendrocygna javanica,cc-by,"(c) Afsar Nayakkan, some rights reserved (CC BY)",1766,1700,1d52f73f08b063ae61bc59cd661d35081342532930f3277bb4c881ba90a65b44
+PS-0413,2026-12-21,240776354,429020337,Mareca sibilatrix,cc-by,"(c) Álvaro Parra Valdivia, some rights reserved (CC BY)",1536,2048,1a47bc39929b43d5237013edd0c284683eedbb2db9a3ba36973bbea75939bc1a

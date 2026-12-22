@@ -1,0 +1,21 @@
+{
+  "10.5441/001/1.hg1v55ct": {"senzor":"gps","visina":"elipsoid","move":1332,"poreklo":"drugde"},
+  "10.5441/001/1.352qf1cv": {"senzor":"gps","move":1310,"poreklo":"drugde"},
+  "10.5441/001/1.4bt7365c": {"senzor":"svetlost","move":1136,"null_lat":0.001,"poreklo":"drugde"},
+  "10.5441/001/1.j71640kh": {"senzor":"svetlost","move":932,"null_lat":0.001,"poreklo":"drugde"},
+  "10.5441/001/1.s367rd3k": {"senzor":"gps","visina":"elipsoid","move":1339,"poreklo":"kim"},
+  "10.5441/001/1.v8d24552": {"senzor":"gps","visina":"elipsoid","move":791,"poreklo":"drugde"},
+  "10.5441/001/1.hn1bd23k": {"senzor":"gps","visina":"elipsoid","move":530,"poreklo":"drugde"},
+  "10.5441/001/1.k29d81dh": {"senzor":"mesovito","move":743,"jedinke":{"93411A":"gps","54983B":"gps","14548D":"argos","14553A":"argos"},"poreklo":"drugde"},
+  "10.5441/001/1.v1cs4nn0_2": {"senzor":"gps","visina":"elipsoid","move":1686,"poreklo":"drugde"},
+  "10.5441/001/1.335": {"senzor":"gps","move":3162,"poreklo":"drugde"},
+  "10.5441/001/1.46b0mq21": {"senzor":"gps","visina":"more","move":851,"poreklo":"drugde"},
+  "10.5441/001/1.ct72m82n": {"senzor":"gps","visina":"more","move":848,"poreklo":"drugde"},
+  "10.5441/001/1.250": {"senzor":"argos","move":1604,"poreklo":"drugde"},
+  "10.5441/001/1.300": {"senzor":"gps","move":1672,"poreklo":"drugde"},
+  "10.5441/001/1.735": {"senzor":"svetlost","move":3700,"poreklo":"drugde"},
+  "10.5441/001/1.vk36vq82": {"senzor":"mesovito","move":1073,"jedinke":{"PB143376":"gps","PB143227":"argos","PB143327":"argos","PB143373":"argos","PB143370":"argos","PB143375":"argos"},"poreklo":"drugde"},
+  "10.5441/001/1.604": {"senzor":"gps","visina":"more","move":3268,"poreklo":"drugde"},
+  "10.5441/001/1.tb272jc1": {"senzor":"argos","move":354,"poreklo":"drugde"},
+  "10.15468/uarkf5": {"senzor":"gps","uprosceno":true,"poreklo":"nepoznato"}
+}

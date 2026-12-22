@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas ptica Srbije · Globus</title>
+    <link rel="stylesheet" crossorigin="anonymous" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css" />
+    <link rel="stylesheet" href="globus.css" />
+    <link rel="stylesheet" href="slojevi-spisak.css" />
+  </head>
+  <body class="loading">
+    <section id="fallback" aria-live="polite">
+      <svg id="slaganje" viewBox="0 0 225 225" aria-hidden="true"></svg>
+      <h1>Atlas ptica Srbije</h1>
+      <p id="load-message">Učitavanje globusa…</p>
+      <p id="summary"></p>
+      <a id="flat" href="Atlas.html">Otvori 2D mapu</a> · <a id="profile" href="Ptice-Srbije.html">Tekstualni profil</a>
+    </section>
+    <a class="skip" href="#legend">Pređi na opis mape</a>
+    <main aria-label="Atlas ptica Srbije">
+    <h1 class="sr-only">Atlas ptica Srbije · interaktivni globus</h1>
+    <div id="globe" role="region" aria-label="Globus sa podacima o pticama"></div>
+
+    <!-- Ptica: izbor, prethodna i sledeća -->
+    <section id="bird" class="glass" aria-label="Izabrana ptica">
+      <header class="bird-nav">
+        <a class="home" href="Ptice-Srbije.html">← Baza ptica</a>
+        <button id="rich-view" aria-pressed="false">Bogatstvo vrsta ↗</button>
+      </header>
+      <div id="all-heading" hidden><b>Bogatstvo vrsta</b><span>Svi dokumentovani profili</span></div>
+      <div class="head">
+        <button id="photo" title="Uvećaj fotografiju" aria-label="Uvećaj fotografiju"><img id="pic" alt="" /><span aria-hidden="true">⤢</span></button>
+        <button id="pick" aria-expanded="false" aria-controls="browser" title="Izaberi pticu">
+          <span><b id="name"></b><i id="latin"></i></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div class="steps">
+        <button id="prev" aria-label="Prethodna ptica" title="Prethodna ptica (←)">‹</button>
+        <span id="where"></span>
+        <button id="next" aria-label="Sledeća ptica" title="Sledeća ptica (→)">›</button>
+      </div>
+    </section>
+
+    <section id="browser" class="glass" hidden aria-label="Spisak ptica">
+      <button id="close-list">Zatvori spisak ×</button>
+      <input id="search" type="search" autocomplete="off" placeholder="Pronađi pticu po imenu…" aria-label="Pretraga" />
+      <div class="filters">
+        <select id="group" aria-label="Grupa ptica"></select>
+        <label class="working"><input type="checkbox" id="working"> Uključi radne profile</label>
+        <div id="kinds" role="group" aria-label="Ima na mapi"></div>
+      </div>
+      <div id="list" role="listbox" aria-label="Ptice"></div>
+    </section>
+
+    <!-- Šta mapa prikazuje -->
+    <nav id="tabs" class="glass" aria-label="Šta prikazuje mapa"></nav>
+    <div id="seasons" class="glass" role="group" aria-label="Doba godine"></div>
+
+    <!-- Objašnjenje i legenda -->
+    <section id="legend" class="glass" tabindex="-1" aria-live="polite" aria-label="Opis mape i legenda"></section>
+
+    <!-- Detalji o kliknutom mestu -->
+    <section id="card" class="glass" hidden aria-live="polite"></section>
+
+    <!-- Upravljanje mapom -->
+    <div id="tools" class="glass" role="group" aria-label="Upravljanje mapom">
+      <button id="dim" title="Prebaci 2D / 3D" aria-label="Prebaci 2D ili 3D">2D</button>
+      <button id="layers" title="Podloga i slojevi" aria-label="Podloga i slojevi" aria-controls="panel" aria-expanded="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+        </svg><span>Slojevi</span>
+      </button>
+      <button id="compass" aria-label="Kompas i nagib" aria-controls="nav" aria-expanded="false">✥</button>
+      <button id="homebtn" title="Srbija" aria-label="Prikaži Srbiju">⌂</button>
+      <button id="zin" aria-label="Približi">+</button>
+      <button id="zout" aria-label="Udalji">−</button>
+    </div>
+    <section id="panel" class="glass" hidden aria-label="Podloga i slojevi">
+      <button id="close-layers" aria-label="Zatvori slojeve">×</button>
+      <h4>Podloga</h4>
+      <div class="maps" role="group" aria-label="Izbor podloge">
+        <button data-base="karta">Mapa</button>
+        <button data-base="satelit">Satelit</button>
+        <button data-base="noc">Noć</button>
+      </div>
+      <label class="ruler">Prigušenost podloge <output id="mute-percent"></output>
+        <input id="mute" type="range" min="0" max="100" step="5" aria-label="Prigušenost podloge">
+      </label>
+      <label><input type="checkbox" id="nazivi"> Nazivi mesta i granice</label>
+      <h4>Slojevi</h4>
+      <p>Uključi više slojeva odjednom i podesi koliko se svaki vidi.</p>
+      <p id="status-note" hidden>Status boji celu Srbiju, pa se ne preklapa sa podacima o ptici.</p>
+      <div id="layer-list" class="ls"></div>
+      <div id="iba-info" hidden>
+        <p>79 važnih područja za ptice. Oznake su približne, bez granica. IBA ne znači automatski zakonsku zaštitu.</p>
+        <select id="iba-list" aria-label="Pronađi IBA područje"><option value="">Pronađi područje…</option></select>
+        <a href="https://pticesrbije.rs/wp-content/uploads/Detlic-18.pdf#page=13" rel="noopener" target="_blank">DZPPS · mapa IBA mreže 2020 ↗</a>
+      </div>
+      <p id="park-note" hidden>Protected Planet · dodirni područje za naziv i vrstu zaštite.</p>
+      <button id="layers-reset" class="ls-reset" type="button">Vrati početne slojeve</button>
+      <p id="layers-state" role="status"></p>
+      <details><summary>Izvori i ograničenja</summary>
+      <p>Globus · <a target="_blank" rel="noopener" href="https://cesium.com/cesiumjs/">CesiumJS</a></p>
+      <p>Rezervna podloga Natural Earth II i okvir Srbije 1:10m ·
+        <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a>.
+        Granice oblasti su orijentacione.</p>
+      <p>EOX Terrain Light i nazivi · <a href="https://maps.eox.at/" target="_blank" rel="noopener">EOX</a> i <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Satelit 2025 · <a href="https://cloudless.eox.at/license-non-commercial" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Noćna svetla · NASA Black Marble 2016.</p>
+      <p>Vode · <a href="https://global-surface-water.appspot.com/" target="_blank" rel="noopener">JRC Global Surface Water</a>, 1984–2021. Zaštita · UNEP-WCMC i IUCN, <a href="https://www.protectedplanet.net/en/legal" target="_blank" rel="noopener">Protected Planet, WDPCA</a>, prikaz uživo bez preuzimanja. IBA oznake prema U. Pantović, Detlić 18, str. 24–25.</p>
+      <p>NASA Earth Observatory · Joshua Stevens, Suomi NPP VIIRS, Miguel Román (NASA GSFC). Vode · <a href="https://doi.org/10.1038/nature20584" target="_blank" rel="noopener">Pekel i sar. 2016</a>.</p>
+      <p>Svetski sloj prikazuje živu GBIF mapu sa različitim periodima i licencama, uključujući nekomercijalne. Izvore možete pregledati preko veze na mapi. Podloge i slojevi se učitavaju sa interneta za prikazani deo mape.</p>
+      <p>Prijave · <a target="_blank" rel="noopener" href="https://www.gbif.org/">GBIF</a> (CC0 i CC BY na nivou zapisa).
+        Licence skupova proveravaju se zasebno.</p>
+      </details>
+      <a id="map-link" href="Atlas.html">Otvori 2D mapu</a>
+    </section>
+
+    <div id="timeline" class="glass" hidden aria-label="Vremenska traka"></div>
+    </main>
+
+    <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Fotografija ptice">
+      <figure>
+        <img id="bigpic" alt="" />
+        <figcaption><b id="bigname"></b> <i id="biglatin"></i><small id="bigcredit"></small></figcaption>
+      </figure>
+      <button id="lbclose" aria-label="Zatvori">✕</button>
+    </div>
+
+    <!-- Orijentacija: kompas (klik = sever, prevlačenje = okretanje), strelice za pomeranje, nagib za 3D -->
+    <div id="nav" class="glass" role="group" aria-label="Orijentacija mape">
+      <div class="dial">
+        <button class="pan up" data-pan="0" aria-label="Pomeri mapu gore">▲</button>
+        <button class="pan right" data-pan="90" aria-label="Pomeri mapu desno">▶</button>
+        <button class="pan down" data-pan="180" aria-label="Pomeri mapu dole">▼</button>
+        <button class="pan left" data-pan="270" aria-label="Pomeri mapu levo">◀</button>
+        <button id="north" title="Klik: sever gore · prevuci u krug: okreni mapu" aria-label="Okreni mapu ka severu">
+          <span class="needle"><b>S</b><i></i></span>
+        </button>
+      </div>
+      <div class="spin">
+        <button data-spin="-1" title="Okreni levo" aria-label="Okreni mapu levo">⟲</button>
+        <button id="tilt3d" title="Nagni mapu za 3D pogled ili je vrati ravno" aria-pressed="false">3D</button>
+        <button data-spin="1" title="Okreni desno" aria-label="Okreni mapu desno">⟳</button>
+      </div>
+      <label class="tilt" title="Nagib mape">
+        <span>Nagib</span>
+        <input id="tilt" type="range" min="0" max="75" step="1" value="0" aria-label="Nagib mape" />
+      </label>
+    </div>
+    <p id="hint">Levi taster pomera · točkić zumira · <b>Ctrl + levi taster</b> ili srednji taster naginje · kompas dole desno</p>
+
+    <script>
+      // Otvoren kao fajl (file://): Chrome ne pokreće Cesium-ove modul-workere iz blob:null adrese,
+      // pa globus ostane prazan. Ovde se takav worker pretvara u običan koji modul učita sa import().
+      if (location.protocol === 'file:') {
+        const NativeWorker = window.Worker
+        window.Worker = function (url, opts) {
+          if (opts && opts.type === 'module' && String(url).startsWith('blob:')) {
+            const x = new XMLHttpRequest()
+            x.open('GET', url, false)
+            x.send()
+            const m = /import\s+["']([^"']+)["']/.exec(x.responseText)
+            if (m) {
+              const code =
+                'const q=[],keep=e=>q.push(e);self.onmessage=keep;import(' + JSON.stringify(m[1]) + ').then(()=>{const h=self.onmessage;if(h&&h!==keep)q.forEach(e=>h.call(self,e))})'
+              return new NativeWorker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })))
+            }
+          }
+          return new NativeWorker(url, opts)
+        }
+      }
+    </script>
+    <script src="geo-podaci.js"></script>
+    <script src="iba.js"></script>
+    <script src="slojevi-spisak.js"></script>
+    <script src="slojevi.js"></script>
+    <script src="seobe.js"></script>
+    <script src="atlas-spisak.js"></script>
+    <script src="geo-fino.js"></script>
+    <script src="status-vrsta.js"></script>
+    <script>
+      // Razlog se prikazuje posetiocu: bez njega se ne zna da li je kriv pregledač, veza ili stranica.
+      const REASONS = {
+        webgl: 'Pregledač trenutno ne dozvoljava 3D grafiku (WebGL). Osveži stranicu. Ako ne pomogne, ponovo pokreni pregledač ili u podešavanjima uključi hardversko ubrzanje.',
+        cdn: 'Biblioteka za 3D prikaz (CesiumJS) nije stigla sa interneta. Proveri vezu ili blokator sadržaja, pa osveži stranicu.',
+        app: 'Program globusa se nije učitao. Osveži stranicu.',
+        slow: 'Globus se učitava sporije nego obično. Sačekaj ili osveži stranicu.',
+      }
+      const hasWebGL = () => {
+        try {
+          const c = document.createElement('canvas')
+          return !!(c.getContext('webgl2') || c.getContext('webgl'))
+        } catch (e) {
+          return false
+        }
+      }
+      // Vodomar od polja stiže u tri dela: podaci, biblioteka za 3D i program globusa. Raspored je isti kao u alati/znak.py.
+      const loader = document.getElementById('slaganje')
+      const PLAN = ['.kkk.....', 'kkkkk....', 'kkk.kcccc', '.kcoc....', 'kkkooo...', 'kkkooo...', 'kkk?o....', '.kko.....', '.kk......']
+      const pieces = PLAN.flatMap((row, y) => [...row].map((kind, x) => ({ x, y, kind })).filter((s) => s.kind !== '.')).reverse()
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+      // Krug od 42 polja, za prelaz u globus.
+      const ring = [4, 6, 7, 8, 7, 6, 4].flatMap((n, y) => Array.from({ length: n }, (_, x) => [(x - n / 2) * 27 + 114, y * 27 + 18])).reverse()
+      pieces.forEach((s, i) => {
+        s.node = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
+        const color = { k: '#3f9f97', o: '#e2954f', c: '#f7f1e0', '?': 'none' }[s.kind]
+        for (const [k, v] of Object.entries({ x: s.x * 25 + 1, y: s.y * 25 + 1, width: 22, height: 22, rx: 3, fill: color, stroke: s.kind === '?' ? '#f4d895' : 'none', 'stroke-width': 3 }))
+          s.node.setAttribute(k, v)
+        s.node.style.setProperty('--gx', ring[i][0] - s.x * 25 - 1 + 'px')
+        s.node.style.setProperty('--gy', ring[i][1] - s.y * 25 - 1 + 'px')
+        s.node.style.transitionDelay = (i % 14) * 45 + 'ms'
+        loader.append(s.node)
+      })
+      function arrived(part) {
+        pieces.forEach((s, i) => {
+          s.node.classList.toggle('tu', i < part * 14)
+          s.node.classList.toggle('sledi', i === part * 14)
+        })
+      }
+      // Kada je globus spreman, polja se skupe u krug i nestanu nad njim.
+      function finish() {
+        if (still) return
+        const over = document.createElement('div')
+        over.id = 'prelaz'
+        over.setAttribute('aria-hidden', 'true')
+        over.append(loader)
+        // Odmah iza globusa u dokumentu, pa kartice ostaju iznad polja.
+        document.getElementById('globe').after(over)
+        arrived(3)
+        loader.getBoundingClientRect()
+        over.className = 'krug'
+        setTimeout(() => over.remove(), 1700)
+      }
+      requestAnimationFrame(() => arrived(1))
+      let startError = ''
+      window.addEventListener('error', (e) => { if (!window.atlas && !startError) startError = e.message || '' })
+      function showFallback(reason) {
+        if (window.atlas) return
+        if (typeof reason !== 'string') reason = 'slow'
+        if (reason !== 'slow' && !hasWebGL()) reason = 'webgl'
+        document.body.className = 'loading'
+        if (reason !== 'slow') loader.remove()
+        document.getElementById('load-message').textContent = '3D prikaz nije dostupan. ' + REASONS[reason] +
+          (reason === 'app' && startError ? ' (' + startError + ')' : '') + ' Do tada probaj 2D mapu ili pročitaj profil.'
+        const k = /^PS-\d{4}$/.test(location.hash.slice(1)) ? location.hash.slice(1) : 'PS-0164'
+        if (typeof GEO === 'undefined' || !GEO.birds[k]) return
+        const bird = GEO.birds[k]
+        const documented = typeof SPISAK !== 'undefined' && SPISAK.profiles?.[k]?.documented
+        document.getElementById('summary').textContent = bird.n[0] + ' · ' + bird.n[1] +
+          (documented ? ' · ' + (bird.n[3] || 'Status nepoznat') : ' · Radni profil, van zbirnih prikaza') +
+          '. Regionalni navodi o gnežđenju u ovoj mapi (uključujući moguće i istorijske) · ' + (bird.g?.length || 0)
+        document.getElementById('flat').href = 'Atlas.html#' + k
+        document.getElementById('profile').href = 'Ptice-Srbije.html#' + k
+      }
+      const timeout3d = setTimeout(() => showFallback('slow'), 20000)
+      const engine = document.createElement('script')
+      engine.crossOrigin = 'anonymous'
+      engine.integrity = 'sha384-NjnfFmgGsZtIySUfjWCAj8vyIDsmBcVTfQir26MMRe9pYb7nAJQbnclZdJ0QaMSp'
+      engine.src = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js'
+      engine.onerror = () => showFallback('cdn')
+      engine.onload = () => {
+        arrived(2)
+        const app = document.createElement('script')
+        app.src = 'globus.js'
+        app.onerror = () => showFallback('app')
+        app.onload = () => {
+          clearTimeout(timeout3d)
+          if (!window.atlas) showFallback(hasWebGL() ? 'app' : 'webgl')
+          else finish()
+        }
+        document.body.append(app)
+      }
+      if (!hasWebGL()) {
+        clearTimeout(timeout3d)
+        showFallback('webgl')
+      } else document.body.append(engine)
+    </script>
+  </body>
+</html>

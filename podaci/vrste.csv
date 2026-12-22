@@ -1,0 +1,414 @@
+id,naziv_sr,naziv_lat
+PS-0048,Prepelica,Coturnix coturnix
+PS-0049,Kamenjarka,Alectoris graeca
+PS-0047,Fazan,Phasianus colchicus
+PS-0046,Jarebica,Perdix perdix
+PS-0043,Leštarka,Tetrastes bonasia
+PS-0044,Veliki tetreb,Tetrao urogallus
+PS-0045,Ruševac,Lyrurus tetrix
+PS-0042,Beloglava patka,Oxyura leucocephala
+PS-0012,Labud grbac,Cygnus olor
+PS-0014,Veliki labud,Cygnus cygnus
+PS-0013,Mali labud,Cygnus columbianus
+PS-0008,Grivasta guska,Branta bernicla
+PS-0009,Belolika guska,Branta leucopsis
+PS-0011,Guska crvenovoljka,Branta ruficollis
+PS-0010,Kanadska guska,Branta canadensis
+PS-0001,Snežna guska,Anser caerulescens
+PS-0002,Divlja guska,Anser anser
+PS-0005,Guska glogovnjača,Anser fabalis
+PS-0007,Kratkokljuna guska,Anser brachyrhynchus
+PS-0003,Lisasta guska,Anser albifrons
+PS-0004,Mala lisasta guska,Anser erythropus
+PS-0037,Ledenjarka,Clangula hyemalis
+PS-0034,Gavka,Somateria mollissima
+PS-0035,Baršunasti turpan,Melanitta fusca
+PS-0036,Crni turpan,Melanitta nigra
+PS-0038,Patka dupljašica,Bucephala clangula
+PS-0039,Mali ronac,Mergellus albellus
+PS-0040,Veliki ronac,Mergus merganser
+PS-0041,Srednji ronac,Mergus serrator
+PS-0015,Nilska guska,Alopochen aegyptiaca
+PS-0017,Šarena utva,Tadorna tadorna
+PS-0016,Utva zlatokrila,Tadorna ferruginea
+PS-0018,Karolinka,Aix sponsa
+PS-0019,Mandarinka,Aix galericulata
+PS-0028,Prevez,Netta rufina
+PS-0029,Riđoglava patka,Aythya ferina
+PS-0031,Patka njorka,Aythya nyroca
+PS-0032,Ćubasta patka,Aythya fuligula
+PS-0033,Morska crnka,Aythya marila
+PS-0020,Grogotovac,Spatula querquedula
+PS-0021,Plovka kašikara,Spatula clypeata
+PS-0022,Čegrtuša,Mareca strepera
+PS-0023,Zviždara,Mareca penelope
+PS-0024,Gluvara,Anas platyrhynchos
+PS-0025,Šiljkan,Anas acuta
+PS-0026,Krdža,Anas crecca
+PS-0147,Mali gnjurac,Tachybaptus ruficollis
+PS-0149,Riđovrati gnjurac,Podiceps grisegena
+PS-0150,Ćubasti gnjurac,Podiceps cristatus
+PS-0148,Ušati gnjurac,Podiceps auritus
+PS-0151,Crnovrati gnjurac,Podiceps nigricollis
+PS-0146,Plamenac,Phoenicopterus roseus
+PS-0050,Divlji golub / gradski golub,Columba livia
+PS-0051,Golub dupljaš,Columba oenas
+PS-0052,Golub grivnaš,Columba palumbus
+PS-0053,Grlica,Streptopelia turtur
+PS-0055,Gugutka,Streptopelia decaocto
+PS-0056,Kirgijska sadža,Syrrhaptes paradoxus
+PS-0061,Leganj,Caprimulgus europaeus
+PS-0062,Bela čiopa,Tachymarptis melba
+PS-0064,Siva čiopa,Apus pallidus
+PS-0063,Crna čiopa,Apus apus
+PS-0059,Ćubasta kukavica,Clamator glandarius
+PS-0060,Kukavica,Cuculus canorus
+PS-0065,Barski petlovan,Rallus aquaticus
+PS-0066,Prdavac,Crex crex
+PS-0067,Barski petlić,Porzana porzana
+PS-0070,Sivi barski petlić,Zapornia parva
+PS-0068,Barska kokica,Gallinula chloropus
+PS-0069,Liska,Fulica atra
+PS-0073,Ždral,Grus grus
+PS-0058,Mala droplja,Tetrax tetrax
+PS-0057,Velika droplja,Otis tarda
+PS-0152,Riđogrli morski gnjurac,Gavia stellata
+PS-0153,Crnogrli morski gnjurac,Gavia arctica
+PS-0156,Crna roda,Ciconia nigra
+PS-0157,Bela roda,Ciconia ciconia
+PS-0161,Kašičar,Platalea leucorodia
+PS-0160,Ražanj,Plegadis falcinellus
+PS-0162,Vodeni bik,Botaurus stellaris
+PS-0163,Čapljica,Botaurus minutus
+PS-0164,Gak,Nycticorax nycticorax
+PS-0166,Žuta čaplja,Ardeola ralloides
+PS-0167,Čaplja govedarka,Ardea ibis
+PS-0169,Siva čaplja,Ardea cinerea
+PS-0170,Crvena čaplja,Ardea purpurea
+PS-0168,Velika bela čaplja,Ardea alba
+PS-0165,Mala bela čaplja,Egretta garzetta
+PS-0172,Kudravi nesit,Pelecanus crispus
+PS-0171,Ružičasti nesit,Pelecanus onocrotalus
+PS-0158,Mali vranac,Microcarbo pygmaeus
+PS-0159,Veliki vranac,Phalacrocorax carbo
+PS-0074,Ćurlikovac,Burhinus oedicnemus
+PS-0077,Ostrigar,Haematopus ostralegus
+PS-0076,Sabljarka,Recurvirostra avosetta
+PS-0075,Vlastelica,Himantopus himantopus
+PS-0078,Srebrni vivak,Pluvialis squatarola
+PS-0079,Zlatni vivak,Pluvialis apricaria
+PS-0082,Planinski zujavac,Eudromias morinellus
+PS-0083,Žalar blatarić,Charadrius hiaticula
+PS-0084,Žalar slepić,Thinornis dubius
+PS-0088,Morski žalar,Anarhynchus alexandrinus
+PS-0085,Vivak,Vanellus vanellus
+PS-0089,Mala carska šljuka,Numenius phaeopus
+PS-0090,Tankokljuna carska šljuka,Numenius tenuirostris
+PS-0091,Velika carska šljuka,Numenius arquata
+PS-0092,Laponska muljača,Limosa lapponica
+PS-0093,Muljača,Limosa limosa
+PS-0109,Šljuka kamenjarka,Arenaria interpres
+PS-0110,Velika sprutka,Calidris canutus
+PS-0111,Sprudnik ubojica,Calidris pugnax
+PS-0112,Pljosnokljuna sprutka,Calidris falcinellus
+PS-0113,Riđa sprutka,Calidris ferruginea
+PS-0114,Seda sprutka,Calidris temminckii
+PS-0115,Bela sprutka,Calidris alba
+PS-0116,Crnotrba sprutka,Calidris alpina
+PS-0117,Mala sprutka,Calidris minuta
+PS-0118,Crnogruda sprutka,Calidris melanotos
+PS-0095,Šumska šljuka,Scolopax rusticola
+PS-0096,Šljuka livadarka,Gallinago media
+PS-0097,Barska šljuka,Gallinago gallinago
+PS-0094,Mala šljuka,Lymnocryptes minimus
+PS-0100,Crvenovrata liskonoga,Phalaropus lobatus
+PS-0099,Siva liskonoga,Phalaropus fulicarius
+PS-0101,Dugokljuni sprudnik,Xenus cinereus
+PS-0102,Polojka,Actitis hypoleucos
+PS-0103,Sprudnik pijukavac,Tringa ochropus
+PS-0107,Crni sprudnik,Tringa erythropus
+PS-0108,Krivokljuni sprudnik,Tringa nebularia
+PS-0106,Crvenonogi sprudnik,Tringa totanus
+PS-0105,Šumski sprudnik,Tringa glareola
+PS-0104,Tankokljuni sprudnik,Tringa stagnatilis
+PS-0119,Plava trkalica,Cursorius cursor
+PS-0120,Zijavac,Glareola pratincola
+PS-0121,Crnokrili zijavac,Glareola nordmanni
+PS-0126,Mali galeb,Hydrocoloeus minutus
+PS-0127,Troprsti galeb,Rissa tridactyla
+PS-0128,Rečni galeb,Chroicocephalus ridibundus
+PS-0129,Veliki crnoglavi galeb,Ichthyaetus ichthyaetus
+PS-0130,Crnoglavi galeb,Ichthyaetus melanocephalus
+PS-0132,Sivi galeb,Larus canus
+PS-0137,Mrki galeb,Larus fuscus
+PS-0135,Morski galeb,Larus michahellis
+PS-0133,Sinji galeb,Larus cachinnans
+PS-0136,Crni galeb,Larus marinus
+PS-0138,Mala čigra,Sternula albifrons
+PS-0139,Debelokljuna čigra,Gelochelidon nilotica
+PS-0140,Velika čigra,Hydroprogne caspia
+PS-0141,Belobrka čigra,Chlidonias hybrida
+PS-0143,Belokrila čigra,Chlidonias leucopterus
+PS-0142,Crna čigra,Chlidonias niger
+PS-0144,Obična čigra,Sterna hirundo
+PS-0122,Dugorepi pomornik,Stercorarius longicaudus
+PS-0123,Kratkorepi pomornik,Stercorarius parasiticus
+PS-0124,Vitorepi pomornik,Stercorarius pomarinus
+PS-0200,Kukuvija,Tyto alba
+PS-0206,Mala sova,Glaucidium passerinum
+PS-0207,Kukumavka,Athene noctua
+PS-0212,Gaćasta kukumavka,Aegolius funereus
+PS-0202,Ćuk,Otus scops
+PS-0210,Utina,Asio otus
+PS-0211,Ritska sova,Asio flammeus
+PS-0208,Šumska sova,Strix aluco
+PS-0209,Dugorepa sova,Strix uralensis
+PS-0204,Buljina,Bubo bubo
+PS-0173,Ribar,Pandion haliaetus
+PS-0176,Osičar,Pernis apivorus
+PS-0174,Bradan,Gypaetus barbatus
+PS-0175,Bela kanja,Neophron percnopterus
+PS-0179,Zmijar,Circaetus gallicus
+PS-0178,Beloglavi sup,Gyps fulvus
+PS-0177,Crni strvinar,Aegypius monachus
+PS-0180,Orao kliktaš,Clanga pomarina
+PS-0181,Crni orao,Clanga clanga
+PS-0184,Orao krstaš,Aquila heliaca
+PS-0185,Suri orao,Aquila chrysaetos
+PS-0186,Prugasti orao,Aquila fasciata
+PS-0182,Patuljasti orao,Hieraaetus pennatus
+PS-0190,Eja močvarica,Circus aeruginosus
+PS-0191,Poljska eja,Circus cyaneus
+PS-0192,Stepska eja,Circus macrourus
+PS-0193,Eja livadarka,Circus pygargus
+PS-0187,Kratkoprsti kobac,Tachyspiza brevipes
+PS-0188,Kobac,Accipiter nisus
+PS-0189,Jastreb,Astur gentilis
+PS-0196,Belorepan,Haliaeetus albicilla
+PS-0194,Riđa lunja,Milvus milvus
+PS-0195,Crna lunja,Milvus migrans
+PS-0197,Gaćasti mišar,Buteo lagopus
+PS-0198,Mišar,Buteo buteo
+PS-0199,Riđi mišar,Buteo rufinus
+PS-0213,Pupavac,Upupa epops
+PS-0214,Pčelarica,Merops apiaster
+PS-0216,Modrovrana,Coracias garrulus
+PS-0215,Vodomar,Alcedo atthis
+PS-0217,Vijoglava,Jynx torquilla
+PS-0224,Siva žuna,Picus canus
+PS-0225,Zelena žuna,Picus viridis
+PS-0226,Crna žuna,Dryocopus martius
+PS-0218,Troprsti detlić,Picoides tridactylus
+PS-0219,Srednji detlić,Dendrocoptes medius
+PS-0223,Mali detlić,Dryobates minor
+PS-0220,Planinski detlić,Dendrocopos leucotos
+PS-0222,Seoski detlić,Dendrocopos syriacus
+PS-0221,Veliki detlić,Dendrocopos major
+PS-0227,Belonokta vetruška,Falco naumanni
+PS-0228,Vetruška,Falco tinnunculus
+PS-0229,Siva vetruška,Falco vespertinus
+PS-0231,Mali soko,Falco columbarius
+PS-0232,Lastavičar,Falco subbuteo
+PS-0233,Krški soko,Falco biarmicus
+PS-0234,Stepski soko,Falco cherrug
+PS-0235,Sivi soko,Falco peregrinus
+PS-0238,Rusi svračak,Lanius collurio
+PS-0240,Sivi svračak,Lanius minor
+PS-0239,Veliki svračak,Lanius excubitor
+PS-0242,Crvenoglavi svračak,Lanius senator
+PS-0237,Vuga,Oriolus oriolus
+PS-0243,Sojka,Garrulus glandarius
+PS-0244,Svraka,Pica pica
+PS-0245,Lešnjikara,Nucifraga caryocatactes
+PS-0246,Crvenokljuna galica,Pyrrhocorax pyrrhocorax
+PS-0247,Žutokljuna galica,Pyrrhocorax graculus
+PS-0248,Čavka,Coloeus monedula
+PS-0249,Gačac,Corvus frugilegus
+PS-0251,Gavran,Corvus corax
+PS-0250,Siva vrana,Corvus cornix
+PS-0344,Kugara,Bombycilla garrulus
+PS-0255,Siva senica,Poecile palustris
+PS-0254,Senica šljivarka,Poecile lugubris
+PS-0256,Planinska siva senica,Poecile montanus
+PS-0252,Jelova senica,Periparus ater
+PS-0253,Ćubasta senica,Lophophanes cristatus
+PS-0258,Velika senica,Parus major
+PS-0257,Plava senica,Cyanistes caeruleus
+PS-0259,Senica vuga,Remiz pendulinus
+PS-0280,Bregunica,Riparia riparia
+PS-0281,Gorska lasta,Ptyonoprogne rupestris
+PS-0282,Seoska lasta,Hirundo rustica
+PS-0284,Daurska lasta,Cecropis rufula
+PS-0283,Gradska lasta,Delichon urbicum
+PS-0294,Dugorepa senica,Aegithalos caudatus
+PS-0265,Velika ševa,Melanocorypha calandra
+PS-0395,Belokrila ševa,Alauda leucoptera
+PS-0264,Mala ševa,Calandrella brachydactyla
+PS-0401,Istočna mala ševa,Calandrella rufescens
+PS-0262,Ćubasta ševa,Galerida cristata
+PS-0260,Šumska ševa,Lullula arborea
+PS-0261,Poljska ševa,Alauda arvensis
+PS-0263,Planinska ušata ševa,Eremophila alpestris
+PS-0267,Šivačica,Cisticola juncidis
+PS-0293,Svilorepi cvrčić,Cettia cetti
+PS-0279,Cvrčić trščar,Locustella naevia
+PS-0277,Cvrčić potočar,Locustella fluviatilis
+PS-0278,Obični cvrčić,Locustella luscinioides
+PS-0272,Ševarski trstenjak,Acrocephalus melanopogon
+PS-0271,Istočni trstenjak,Acrocephalus paludicola
+PS-0273,Trstenjak rogožar,Acrocephalus schoenobaenus
+PS-0275,Trstenjak cvrkutić,Acrocephalus scirpaceus
+PS-0274,Trstenjak mlakar,Acrocephalus palustris
+PS-0276,Veliki trstenjak,Acrocephalus arundinaceus
+PS-0268,Sivi voljić,Iduna pallida
+PS-0270,Žuti voljić,Hippolais icterina
+PS-0291,Brezov zviždak,Phylloscopus trochilus
+PS-0292,Obični zviždak,Phylloscopus collybita
+PS-0286,Gorski zviždak,Phylloscopus orientalis
+PS-0285,Šumski zviždak,Phylloscopus sibilatrix
+PS-0289,Palasov zviždak,Phylloscopus proregulus
+PS-0287,Šarenokrili azijski zviždak,Phylloscopus inornatus
+PS-0295,Crnoglava grmuša,Sylvia atricapilla
+PS-0296,Siva grmuša,Sylvia borin
+PS-0304,Obična grmuša,Curruca communis
+PS-0298,Grmuša čavrljanka,Curruca curruca
+PS-0297,Pirgasta grmuša,Curruca nisoria
+PS-0300,Velika grmuša,Curruca crassirostris
+PS-0302,Sredozemna crnoglava grmuša,Curruca melanocephala
+PS-0303,Grmuša crvenovoljka,Curruca cantillans
+PS-0266,Brkata senica,Panurus biarmicus
+PS-0305,Kraljić,Regulus regulus
+PS-0306,Vatroglavi kraljić,Regulus ignicapilla
+PS-0312,Carić,Nannus troglodytes
+PS-0309,Brgljez,Sitta europaea
+PS-0308,Brgljez lončar,Sitta neumayer
+PS-0307,Puzgavac,Tichodroma muraria
+PS-0310,Kratkokljuni puzić,Certhia familiaris
+PS-0311,Dugokljuni puzić,Certhia brachydactyla
+PS-0315,Ružičasti čvorak,Pastor roseus
+PS-0314,Čvorak,Sturnus vulgaris
+PS-0322,Kos ogrličar,Turdus torquatus
+PS-0320,Kos,Turdus merula
+PS-0321,Drozd borovnjak,Turdus pilaris
+PS-0319,Mali drozd,Turdus iliacus
+PS-0318,Drozd pevač,Turdus philomelos
+PS-0317,Drozd imelaš,Turdus viscivorus
+PS-0324,Crvendać,Erithacus rubecula
+PS-0325,Veliki slavuj,Luscinia luscinia
+PS-0326,Mali slavuj,Luscinia megarhynchos
+PS-0327,Modrovoljka,Luscinia svecica
+PS-0334,Crna crvenrepka,Phoenicurus ochruros
+PS-0333,Obična crvenrepka,Phoenicurus phoenicurus
+PS-0337,Obična travarka,Saxicola rubetra
+PS-0338,Crnoglava travarka,Saxicola rubicola
+PS-0340,Obična beloguza,Oenanthe oenanthe
+PS-0343,Istočna sredozemna beloguza,Oenanthe melanoleuca
+PS-0335,Kos kamenjar,Monticola saxatilis
+PS-0336,Modrokos,Monticola solitarius
+PS-0323,Siva muharica,Muscicapa striata
+PS-0331,Crnovrata muharica,Ficedula hypoleuca
+PS-0332,Belovrata muharica,Ficedula albicollis
+PS-0330,Istočna šarena muharica,Ficedula semitorquata
+PS-0329,Mala muharica,Ficedula parva
+PS-0313,Vodenkos,Cinclus cinclus
+PS-0347,Vrabac pokućar,Passer domesticus
+PS-0348,Španski vrabac,Passer hispaniolensis
+PS-0349,Poljski vrabac,Passer montanus
+PS-0350,Vrabac kamenjarac,Petronia petronia
+PS-0351,Planinski vrabac,Montifringilla nivalis
+PS-0345,Planinski popić,Prunella collaris
+PS-0346,Popić,Prunella modularis
+PS-0355,Bela pliska,Motacilla alba
+PS-0354,Žutoglava pliska,Motacilla citreola
+PS-0353,Žuta pliska,Motacilla flava
+PS-0352,Potočna pliska,Motacilla cinerea
+PS-0357,Stepska trepteljka,Anthus campestris
+PS-0359,Šumska trepteljka,Anthus trivialis
+PS-0358,Livadska trepteljka,Anthus pratensis
+PS-0360,Riđogrla trepteljka,Anthus cervinus
+PS-0361,Planinska trepteljka,Anthus spinoletta
+PS-0362,Zeba,Fringilla coelebs
+PS-0363,Severna zeba,Fringilla montifringilla
+PS-0375,Žutarica,Serinus serinus
+PS-0368,Zelentarka,Chloris chloris
+PS-0376,Čižak,Spinus spinus
+PS-0374,Češljugar,Carduelis carduelis
+PS-0371,Juričica,Acanthis flammea
+PS-0369,Planinska juričica,Linaria flavirostris
+PS-0370,Konopljarka,Linaria cannabina
+PS-0365,Rumenka,Carpodacus erythrinus
+PS-0372,Krstokljun,Loxia curvirostra
+PS-0373,Belokrili krstokljun,Loxia leucoptera
+PS-0367,Zimovka,Pyrrhula pyrrhula
+PS-0364,Batokljun,Coccothraustes coccothraustes
+PS-0380,Velika strnadica,Emberiza calandra
+PS-0383,Strnadica žutovoljka,Emberiza citrinella
+PS-0382,Crnogrla strnadica,Emberiza cirlus
+PS-0381,Strnadica kamenjarka,Emberiza cia
+PS-0384,Vinogradska strnadica,Emberiza hortulana
+PS-0386,Mala strnadica,Schoeniclus pusillus
+PS-0379,Crnoglava strnadica,Melophus melanocephalus
+PS-0385,Barska strnadica,Schoeniclus schoeniclus
+PS-0377,Strnadica ostrugašica,Calcarius lapponicus
+PS-0378,Snežna strnadica,Plectrophenax nivalis
+PS-0030,Američka ćubasta patka,Aythya collaris
+PS-0071,Mali barski petlić,Zapornia pusilla
+PS-0086,Stepski vivak,Vanellus gregarius
+PS-0098,Trobojna liskonoga,Phalaropus tricolor
+PS-0134,Srebrnasti galeb,Larus argentatus
+PS-0145,Dugokljuna čigra,Thalasseus sandvicensis
+PS-0154,Veliki morski gnjurac,Gavia immer
+PS-0230,Morski soko,Falco eleonorae
+PS-0241,Dugorepi svračak,Lanius nubicus
+PS-0269,Voljić maslinar,Hippolais olivetorum
+PS-0290,Tamni zviždak,Phylloscopus fuscatus
+PS-0301,Azijska pustinjska grmuša,Curruca nana
+PS-0328,Sibirska plavorepka,Tarsiger cyanurus
+PS-0341,Stepska beloguza,Oenanthe isabellina
+PS-0006,Tundranska guska,Anser serrirostris
+PS-0027,Mramorka,Marmaronetta angustirostris
+PS-0054,Riđa grlica,Streptopelia orientalis
+PS-0072,Mali ždral,Grus virgo
+PS-0080,Američki zlatni vivak,Pluvialis dominica
+PS-0081,Tihookeanski zlatni vivak,Pluvialis fulva
+PS-0087,Belorepi vivak,Vanellus leucurus
+PS-0125,Veliki pomornik,Stercorarius skua
+PS-0131,Belooki galeb,Ichthyaetus leucophthalmus
+PS-0155,Žutokljuni morski gnjurac,Gavia adamsii
+PS-0183,Stepski orao,Aquila nipalensis
+PS-0201,Istočna kukuvija,Tyto javanica
+PS-0203,Snežna sova,Bubo scandiacus
+PS-0205,Jastrebača,Surnia ulula
+PS-0236,Mali aleksandar,Psittacula krameri
+PS-0288,Hjumov zviždak,Phylloscopus humei
+PS-0299,Zapadna velika grmuša,Curruca hortensis
+PS-0316,Smeđa majna,Acridotheres tristis
+PS-0339,Sibirska travarka,Saxicola maurus
+PS-0342,Zapadna sredozemna beloguza,Oenanthe hispanica
+PS-0356,Ričardova stepska trepteljka,Anthus richardi
+PS-0366,Borova crvenka,Pinicola enucleator
+PS-0387,Šumska strnadica,Schoeniclus rusticus
+PS-0388,Vivak ostrugaš,Vanellus spinosus
+PS-0389,Tankokljuni galeb,Chroicocephalus genei
+PS-0390,Golemi zovoj,Calonectris diomedea
+PS-0391,Morski vranac,Gulosus aristotelis
+PS-0392,Afrička crna čaplja,Egretta gularis
+PS-0393,Bela lunja,Elanus caeruleus
+PS-0394,Crna vrana,Corvus corone
+PS-0396,Kratkokrili voljić,Hippolais polyglotta
+PS-0397,Zapadni gorski zviždak,Phylloscopus bonelli
+PS-0398,Žbunjar,Cercotrichas galactotes
+PS-0399,Crno-bela beloguza,Oenanthe pleschanka
+PS-0400,Borov krstokljun,Loxia pytyopsittacus
+PS-0402,Ćubasti ronac,Lophodytes cucullatus
+PS-0403,Arlekinka,Histrionicus histrionicus
+PS-0404,Šumski trstenjak,Acrocephalus dumetorum
+PS-0405,Prašumska mina,Acridotheres fuscus
+PS-0406,Turska kamenjarka,Alectoris chukar
+PS-0407,Labudasta guska,Anser cygnoides
+PS-0408,Indijska guska,Anser indicus
+PS-0409,Crni labud,Cygnus atratus
+PS-0410,Mošusna patka,Cairina moschata
+PS-0411,Žuta patka pištalica,Dendrocygna bicolor
+PS-0412,Mala patka pištalica,Dendrocygna javanica
+PS-0413,Čileanska zviždara,Mareca sibilatrix

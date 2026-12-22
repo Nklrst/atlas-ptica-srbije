@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas ptica Srbije · 2D mapa</title>
+    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="slojevi-spisak.css" />
+  </head>
+  <body>
+    <script>
+      if (new URLSearchParams(location.search).has('profil')) document.body.classList.add('embedded')
+    </script>
+    <a class="skip" href="#canvas">Pređi na mapu</a>
+    <header>
+      <a class="brand" href="Ptice-Srbije.html"
+        ><svg
+          viewBox="0 0 46 33"
+          height="34"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M2 3Q13 4 25 15L35 10L44 11L37 14Q30 26 18 24L4 30L13 20L2 3Z M13 20L24 20L10 10"
+          /></svg
+        >Atlas ptica Srbije</a
+      ><a class="crumb" href="Ptice-Srbije.html">Baza ptica</a
+      ><span class="crumb">Atlas rasprostranjenosti</span>
+      <div class="spacer"></div>
+      <a id="globe" class="crumb" href="Globus.html" style="display:inline">3D globus</a><button id="gps" hidden>⌁ &nbsp; GPS letovi</button><button id="about">O podacima</button>
+    </header>
+    <main>
+      <aside>
+        <div class="picker">
+          <div class="search">
+            <input
+              id="search"
+              type="search"
+              autocomplete="off"
+              aria-label="Pretraga vrsta"
+              aria-controls="browser"
+              placeholder="Pronađi pticu…"
+            />
+          </div>
+          <button id="browse" aria-expanded="false" aria-controls="browser" title="Spisak svih vrsta po grupama">
+            <span class="bars" aria-hidden="true"></span><span class="lbl">Spisak</span>
+          </button>
+        </div>
+        <div id="stepper" role="group" aria-label="Promena vrste">
+          <button id="prev" aria-label="Prethodna vrsta" title="Prethodna vrsta (←)">‹</button>
+          <button id="where" title="Otvori spisak ove grupe"></button>
+          <button id="next" aria-label="Sledeća vrsta" title="Sledeća vrsta (→)">›</button>
+        </div>
+        <div id="browser" hidden>
+          <div class="filters">
+            <label class="grp-select"
+              ><span>Grupa</span><select id="chips" aria-label="Grupa ptica"></select
+            ></label>
+            <label class="working"><input type="checkbox" id="working"> Uključi radne profile</label>
+            <div id="kinds" role="group" aria-label="Samo vrste koje na mapi imaju"></div>
+          </div>
+          <div id="list" role="listbox" aria-label="Vrste"></div>
+        </div>
+        <div id="profile"></div>
+        <div class="descr" id="info" aria-live="polite"></div>
+        <div id="places"></div>
+        <a id="bird">Otvori profil u registru ↗</a>
+      </aside>
+      <section id="map" aria-label="Mapa Srbije sa sezonskim slojevima">
+        <div id="tabs" role="group" aria-label="Vrsta prikaza"></div>
+        <div id="timeline" role="group" aria-label="Period ili jedinka"></div>
+        <div id="sources" role="group" aria-label="Izvor prijava" hidden></div>
+        <div id="research" hidden>
+          <button id="coverage" aria-pressed="false">Pokrivenost</button>
+          <label>Uporedi <select id="compare" aria-label="Uporedi sa drugom vrstom"></select></label>
+        </div>
+        <div id="why" role="note" hidden></div>
+        <div id="viewport">
+          <div id="canvas" tabindex="0" role="group" aria-label="Mapa. Za zum koristi + i −, za pomeranje strelice."></div>
+          <div id="zoom">
+            <button id="home" title="Cela Srbija" aria-label="Cela Srbija">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15" />
+              </svg></button
+            ><button id="plus" aria-label="Približi">+</button
+            ><button id="minus" aria-label="Udalji">−</button
+            ><button id="names" aria-label="Nazivi oblasti" aria-pressed="true"><span class="aa">Aa</span></button
+            ><button id="expand" aria-label="Ceo ekran" title="Ceo ekran">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M3 21L21 3M12 3H21V12M12 21H3V12" />
+              </svg></button
+            ><button id="layers" aria-label="Slojevi" title="Slojevi" aria-expanded="false" aria-controls="panel">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5" /></svg
+              ><span>Slojevi</span>
+            </button>
+          </div>
+          <section id="panel" hidden aria-label="Slojevi">
+            <button id="close-layers" class="close" aria-label="Zatvori slojeve">×</button>
+            <h3>Slojevi</h3>
+            <p>Uključi više slojeva odjednom i podesi koliko se svaki vidi.</p>
+            <div id="layer-list" class="ls"></div>
+            <button id="layers-reset" class="ls-reset" type="button">Vrati početne slojeve</button>
+          </section>
+          <div id="tooltip" hidden></div>
+          <section id="popup" hidden></section>
+          <div id="scale"></div>
+          <span id="credit">Natural Earth · GBIF</span>
+        </div>
+        <div id="legend" aria-live="polite"></div>
+      </section>
+    </main>
+    <dialog id="modal">
+      <button class="close" aria-label="Zatvori">×</button>
+      <section id="content"></section>
+    </dialog>
+    <script src="geo-podaci.js"></script>
+    <script src="atlas-spisak.js"></script>
+    <script src="iba.js"></script>
+    <script src="slojevi-spisak.js"></script>
+    <script src="atlas.js"></script>
+  </body>
+</html>

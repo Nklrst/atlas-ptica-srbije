@@ -1,0 +1,32 @@
+/* Spisak slojeva, zajednički za Globus i 2D mapu. Boje dolaze od panela u kome stoji. */
+.ls h5 { margin: 12px 0 0; font: 600 14px/1.3 inherit; font-size: 14px; }
+.ls .ls-note { margin: 1px 0 4px; font-size: 12px; opacity: .85; }
+.ls-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.ls-list li { border-radius: 8px; padding: 0 4px; }
+.ls-list li + li { border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.ls-list li[hidden], .ls [hidden] { display: none !important; }
+.ls-head { display: flex; align-items: center; gap: 2px; }
+.ls-head label { flex: 1; min-width: 0; min-height: 36px; display: flex; align-items: center; gap: 8px; padding: 5px 0; line-height: 1.3; cursor: pointer; }
+.ls-list input[type='checkbox'] { flex: none; width: 17px; height: 17px; margin: 0; }
+.ls-off label { cursor: default; opacity: .6; }
+.ls-none { display: block; font-size: 11.5px; }
+.ls-grip { flex: none; width: 26px; height: 34px; margin-left: -6px; font-size: 16px; line-height: 1; cursor: grab; touch-action: none; opacity: .7; border-radius: 6px; }
+.ls-grip:hover, .ls-grip:focus-visible { opacity: 1; }
+.ls-drag { background: color-mix(in srgb, currentColor 13%, transparent); }
+.ls-drag .ls-grip { cursor: grabbing; opacity: 1; }
+.ls-tune { display: flex; align-items: center; gap: 8px; padding: 0 0 7px 25px; }
+.ls-tune input[type='range'] { flex: 1; min-width: 0; width: auto; height: 20px; margin: 0; }
+.ls-tune output { flex: none; width: 38px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ls-zoom { flex: none; width: 28px; height: 28px; font-size: 18px; line-height: 1; border-radius: 6px; }
+.ls-zoom:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
+.ls-swatch { flex: none; width: 13px; height: 13px; border: 1px solid #fff; border-radius: 3px; box-shadow: 0 0 0 1px #0002; }
+.ls-swatch.obs { background: linear-gradient(135deg, #f6dfae, #d0602d); }
+.ls-swatch.gn { background: repeating-linear-gradient(-45deg, #dcebd9 0 2px, #4f8a5b 2px 4px); }
+.ls-swatch.odm { background: #ffd166; border-radius: 50%; }
+.ls-swatch.seobe { background: linear-gradient(90deg, #5cc3ff 50%, #ff7a45 50%); border-radius: 50%; }
+.ls-swatch.prac { height: 4px; background: #ff7a45; border: 0; }
+.ls-swatch.iba { background: #6933a8; border-radius: 50%; }
+.ls-swatch.zastita { background: #49aa1f; }
+.ls-swatch.vode { background: linear-gradient(90deg, #d22, #939, #23d); }
+.ls-swatch.svet { background: linear-gradient(90deg, #fe0, #d60a00); }
+.ls-reset { font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }

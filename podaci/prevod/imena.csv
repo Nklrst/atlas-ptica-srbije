@@ -1,0 +1,414 @@
+id,naziv_lat,naziv_en
+PS-0001,Anser caerulescens,Snow Goose
+PS-0002,Anser anser,Greylag Goose
+PS-0003,Anser albifrons,Greater White-fronted Goose
+PS-0004,Anser erythropus,Lesser White-fronted Goose
+PS-0005,Anser fabalis,Taiga Bean Goose
+PS-0006,Anser serrirostris,Tundra Bean Goose
+PS-0007,Anser brachyrhynchus,Pink-footed Goose
+PS-0008,Branta bernicla,Brent Goose
+PS-0009,Branta leucopsis,Barnacle Goose
+PS-0010,Branta canadensis,Canada Goose
+PS-0011,Branta ruficollis,Red-breasted Goose
+PS-0012,Cygnus olor,Mute Swan
+PS-0013,Cygnus columbianus,Tundra Swan
+PS-0014,Cygnus cygnus,Whooper Swan
+PS-0015,Alopochen aegyptiaca,Egyptian Goose
+PS-0016,Tadorna ferruginea,Ruddy Shelduck
+PS-0017,Tadorna tadorna,Common Shelduck
+PS-0018,Aix sponsa,Wood Duck
+PS-0019,Aix galericulata,Mandarin Duck
+PS-0020,Spatula querquedula,Garganey
+PS-0021,Spatula clypeata,Northern Shoveler
+PS-0022,Mareca strepera,Gadwall
+PS-0023,Mareca penelope,Eurasian Wigeon
+PS-0024,Anas platyrhynchos,Mallard
+PS-0025,Anas acuta,Northern Pintail
+PS-0026,Anas crecca,Common Teal
+PS-0027,Marmaronetta angustirostris,Marbled Duck
+PS-0028,Netta rufina,Red-crested Pochard
+PS-0029,Aythya ferina,Common Pochard
+PS-0030,Aythya collaris,Ring-necked Duck
+PS-0031,Aythya nyroca,Ferruginous Duck
+PS-0032,Aythya fuligula,Tufted Duck
+PS-0033,Aythya marila,Greater Scaup
+PS-0034,Somateria mollissima,Common Eider
+PS-0035,Melanitta fusca,Velvet Scoter
+PS-0036,Melanitta nigra,Common Scoter
+PS-0037,Clangula hyemalis,Long-tailed Duck
+PS-0038,Bucephala clangula,Common Goldeneye
+PS-0039,Mergellus albellus,Smew
+PS-0040,Mergus merganser,Goosander
+PS-0041,Mergus serrator,Red-breasted Merganser
+PS-0042,Oxyura leucocephala,White-headed Duck
+PS-0043,Tetrastes bonasia,Hazel Grouse
+PS-0044,Tetrao urogallus,Western Capercaillie
+PS-0045,Lyrurus tetrix,Black Grouse
+PS-0046,Perdix perdix,Grey Partridge
+PS-0047,Phasianus colchicus,Common Pheasant
+PS-0048,Coturnix coturnix,Common Quail
+PS-0049,Alectoris graeca,Rock Partridge
+PS-0050,Columba livia,Rock Pigeon
+PS-0051,Columba oenas,Stock Dove
+PS-0052,Columba palumbus,Common Wood Pigeon
+PS-0053,Streptopelia turtur,European Turtle Dove
+PS-0054,Streptopelia orientalis,Oriental Turtle Dove
+PS-0055,Streptopelia decaocto,Eurasian Collared Dove
+PS-0056,Syrrhaptes paradoxus,Pallas's Sandgrouse
+PS-0057,Otis tarda,Great Bustard
+PS-0058,Tetrax tetrax,Little Bustard
+PS-0059,Clamator glandarius,Great Spotted Cuckoo
+PS-0060,Cuculus canorus,Common Cuckoo
+PS-0061,Caprimulgus europaeus,European Nightjar
+PS-0062,Tachymarptis melba,Alpine Swift
+PS-0063,Apus apus,Common Swift
+PS-0064,Apus pallidus,Pallid Swift
+PS-0065,Rallus aquaticus,Western Water Rail
+PS-0066,Crex crex,Corncrake
+PS-0067,Porzana porzana,Spotted Crake
+PS-0068,Gallinula chloropus,Common Moorhen
+PS-0069,Fulica atra,Eurasian Coot
+PS-0070,Zapornia parva,Little Crake
+PS-0071,Zapornia pusilla,Baillon's Crake
+PS-0072,Grus virgo,Demoiselle Crane
+PS-0073,Grus grus,Common Crane
+PS-0074,Burhinus oedicnemus,Eurasian Stone-curlew
+PS-0075,Himantopus himantopus,Black-winged Stilt
+PS-0076,Recurvirostra avosetta,Pied Avocet
+PS-0077,Haematopus ostralegus,Eurasian Oystercatcher
+PS-0078,Pluvialis squatarola,Grey Plover
+PS-0079,Pluvialis apricaria,Eurasian Golden Plover
+PS-0080,Pluvialis dominica,American Golden Plover
+PS-0081,Pluvialis fulva,Pacific Golden Plover
+PS-0082,Eudromias morinellus,Eurasian Dotterel
+PS-0083,Charadrius hiaticula,Common Ringed Plover
+PS-0084,Thinornis dubius,Little Ringed Plover
+PS-0085,Vanellus vanellus,Northern Lapwing
+PS-0086,Vanellus gregarius,Sociable Lapwing
+PS-0087,Vanellus leucurus,White-tailed Lapwing
+PS-0088,Anarhynchus alexandrinus,Kentish Plover
+PS-0089,Numenius phaeopus,Eurasian Whimbrel
+PS-0090,Numenius tenuirostris,Slender-billed Curlew
+PS-0091,Numenius arquata,Eurasian Curlew
+PS-0092,Limosa lapponica,Bar-tailed Godwit
+PS-0093,Limosa limosa,Black-tailed Godwit
+PS-0094,Lymnocryptes minimus,Jack Snipe
+PS-0095,Scolopax rusticola,Eurasian Woodcock
+PS-0096,Gallinago media,Great Snipe
+PS-0097,Gallinago gallinago,Common Snipe
+PS-0098,Phalaropus tricolor,Wilson's Phalarope
+PS-0099,Phalaropus fulicarius,Red Phalarope
+PS-0100,Phalaropus lobatus,Red-necked Phalarope
+PS-0101,Xenus cinereus,Terek Sandpiper
+PS-0102,Actitis hypoleucos,Common Sandpiper
+PS-0103,Tringa ochropus,Green Sandpiper
+PS-0104,Tringa stagnatilis,Marsh Sandpiper
+PS-0105,Tringa glareola,Wood Sandpiper
+PS-0106,Tringa totanus,Common Redshank
+PS-0107,Tringa erythropus,Spotted Redshank
+PS-0108,Tringa nebularia,Common Greenshank
+PS-0109,Arenaria interpres,Ruddy Turnstone
+PS-0110,Calidris canutus,Red Knot
+PS-0111,Calidris pugnax,Ruff
+PS-0112,Calidris falcinellus,Broad-billed Sandpiper
+PS-0113,Calidris ferruginea,Curlew Sandpiper
+PS-0114,Calidris temminckii,Temminck's Stint
+PS-0115,Calidris alba,Sanderling
+PS-0116,Calidris alpina,Dunlin
+PS-0117,Calidris minuta,Little Stint
+PS-0118,Calidris melanotos,Pectoral Sandpiper
+PS-0119,Cursorius cursor,Cream-coloured Courser
+PS-0120,Glareola pratincola,Collared Pratincole
+PS-0121,Glareola nordmanni,Black-winged Pratincole
+PS-0122,Stercorarius longicaudus,Long-tailed Jaeger
+PS-0123,Stercorarius parasiticus,Arctic Jaeger
+PS-0124,Stercorarius pomarinus,Pomarine Jaeger
+PS-0125,Stercorarius skua,Great Skua
+PS-0126,Hydrocoloeus minutus,Little Gull
+PS-0127,Rissa tridactyla,Black-legged Kittiwake
+PS-0128,Chroicocephalus ridibundus,Black-headed Gull
+PS-0129,Ichthyaetus ichthyaetus,Pallas's Gull
+PS-0130,Ichthyaetus melanocephalus,Mediterranean Gull
+PS-0131,Ichthyaetus leucophthalmus,White-eyed Gull
+PS-0132,Larus canus,Common Gull
+PS-0133,Larus cachinnans,Caspian Gull
+PS-0134,Larus argentatus,European Herring Gull
+PS-0135,Larus michahellis,Yellow-legged Gull
+PS-0136,Larus marinus,Great Black-backed Gull
+PS-0137,Larus fuscus,Lesser Black-backed Gull
+PS-0138,Sternula albifrons,Little Tern
+PS-0139,Gelochelidon nilotica,Common Gull-billed Tern
+PS-0140,Hydroprogne caspia,Caspian Tern
+PS-0141,Chlidonias hybrida,Whiskered Tern
+PS-0142,Chlidonias niger,Black Tern
+PS-0143,Chlidonias leucopterus,White-winged Tern
+PS-0144,Sterna hirundo,Common Tern
+PS-0145,Thalasseus sandvicensis,Sandwich Tern
+PS-0146,Phoenicopterus roseus,Greater Flamingo
+PS-0147,Tachybaptus ruficollis,Little Grebe
+PS-0148,Podiceps auritus,Horned Grebe
+PS-0149,Podiceps grisegena,Red-necked Grebe
+PS-0150,Podiceps cristatus,Great Crested Grebe
+PS-0151,Podiceps nigricollis,Black-necked Grebe
+PS-0152,Gavia stellata,Red-throated Loon
+PS-0153,Gavia arctica,Arctic Loon
+PS-0154,Gavia immer,Common Loon
+PS-0155,Gavia adamsii,Yellow-billed Loon
+PS-0156,Ciconia nigra,Black Stork
+PS-0157,Ciconia ciconia,White Stork
+PS-0158,Microcarbo pygmaeus,Pygmy Cormorant
+PS-0159,Phalacrocorax carbo,Great Cormorant
+PS-0160,Plegadis falcinellus,Glossy Ibis
+PS-0161,Platalea leucorodia,Eurasian Spoonbill
+PS-0162,Botaurus stellaris,Eurasian Bittern
+PS-0163,Botaurus minutus,Common Little Bittern
+PS-0164,Nycticorax nycticorax,Black-crowned Night Heron
+PS-0165,Egretta garzetta,Little Egret
+PS-0166,Ardeola ralloides,Squacco Heron
+PS-0167,Ardea ibis,Western Cattle Egret
+PS-0168,Ardea alba,Great White Egret
+PS-0169,Ardea cinerea,Grey Heron
+PS-0170,Ardea purpurea,Purple Heron
+PS-0171,Pelecanus onocrotalus,Great White Pelican
+PS-0172,Pelecanus crispus,Dalmatian Pelican
+PS-0173,Pandion haliaetus,Osprey
+PS-0174,Gypaetus barbatus,Bearded Vulture
+PS-0175,Neophron percnopterus,Egyptian Vulture
+PS-0176,Pernis apivorus,European Honey Buzzard
+PS-0177,Aegypius monachus,Cinereous Vulture
+PS-0178,Gyps fulvus,Griffon Vulture
+PS-0179,Circaetus gallicus,Short-toed Snake Eagle
+PS-0180,Clanga pomarina,Lesser Spotted Eagle
+PS-0181,Clanga clanga,Greater Spotted Eagle
+PS-0182,Hieraaetus pennatus,Booted Eagle
+PS-0183,Aquila nipalensis,Steppe Eagle
+PS-0184,Aquila heliaca,Eastern Imperial Eagle
+PS-0185,Aquila chrysaetos,Golden Eagle
+PS-0186,Aquila fasciata,Bonelli's Eagle
+PS-0187,Tachyspiza brevipes,Levant Sparrowhawk
+PS-0188,Accipiter nisus,Eurasian Sparrowhawk
+PS-0189,Astur gentilis,Eurasian Goshawk
+PS-0190,Circus aeruginosus,Western Marsh Harrier
+PS-0191,Circus cyaneus,Hen Harrier
+PS-0192,Circus macrourus,Pallid Harrier
+PS-0193,Circus pygargus,Montagu's Harrier
+PS-0194,Milvus milvus,Red Kite
+PS-0195,Milvus migrans,Black Kite
+PS-0196,Haliaeetus albicilla,White-tailed Eagle
+PS-0197,Buteo lagopus,Rough-legged Buzzard
+PS-0198,Buteo buteo,Eurasian Buzzard
+PS-0199,Buteo rufinus,Long-legged Buzzard
+PS-0200,Tyto alba,Western Barn Owl
+PS-0201,Tyto javanica,Eastern Barn Owl
+PS-0202,Otus scops,Eurasian Scops Owl
+PS-0203,Bubo scandiacus,Snowy Owl
+PS-0204,Bubo bubo,Eurasian Eagle-Owl
+PS-0205,Surnia ulula,Northern Hawk-Owl
+PS-0206,Glaucidium passerinum,Eurasian Pygmy Owl
+PS-0207,Athene noctua,Little Owl
+PS-0208,Strix aluco,Tawny Owl
+PS-0209,Strix uralensis,Ural Owl
+PS-0210,Asio otus,Long-eared Owl
+PS-0211,Asio flammeus,Short-eared Owl
+PS-0212,Aegolius funereus,Boreal Owl
+PS-0213,Upupa epops,Common Hoopoe
+PS-0214,Merops apiaster,European Bee-eater
+PS-0215,Alcedo atthis,Common Kingfisher
+PS-0216,Coracias garrulus,European Roller
+PS-0217,Jynx torquilla,Eurasian Wryneck
+PS-0218,Picoides tridactylus,Three-toed Woodpecker
+PS-0219,Dendrocoptes medius,Middle Spotted Woodpecker
+PS-0220,Dendrocopos leucotos,White-backed Woodpecker
+PS-0221,Dendrocopos major,Great Spotted Woodpecker
+PS-0222,Dendrocopos syriacus,Syrian Woodpecker
+PS-0223,Dryobates minor,Lesser Spotted Woodpecker
+PS-0224,Picus canus,Grey-faced Woodpecker
+PS-0225,Picus viridis,Eurasian Green Woodpecker
+PS-0226,Dryocopus martius,Black Woodpecker
+PS-0227,Falco naumanni,Lesser Kestrel
+PS-0228,Falco tinnunculus,Common Kestrel
+PS-0229,Falco vespertinus,Red-footed Falcon
+PS-0230,Falco eleonorae,Eleonora's Falcon
+PS-0231,Falco columbarius,Merlin
+PS-0232,Falco subbuteo,Eurasian Hobby
+PS-0233,Falco biarmicus,Lanner Falcon
+PS-0234,Falco cherrug,Saker Falcon
+PS-0235,Falco peregrinus,Peregrine Falcon
+PS-0236,Psittacula krameri,Rose-ringed Parakeet
+PS-0237,Oriolus oriolus,Eurasian Golden Oriole
+PS-0238,Lanius collurio,Red-backed Shrike
+PS-0239,Lanius excubitor,Great Grey Shrike
+PS-0240,Lanius minor,Lesser Grey Shrike
+PS-0241,Lanius nubicus,Masked Shrike
+PS-0242,Lanius senator,Woodchat Shrike
+PS-0243,Garrulus glandarius,Eurasian Jay
+PS-0244,Pica pica,Eurasian Magpie
+PS-0245,Nucifraga caryocatactes,Northern Nutcracker
+PS-0246,Pyrrhocorax pyrrhocorax,Red-billed Chough
+PS-0247,Pyrrhocorax graculus,Yellow-billed Chough
+PS-0248,Coloeus monedula,Eurasian Jackdaw
+PS-0249,Corvus frugilegus,Rook
+PS-0250,Corvus cornix,Hooded Crow
+PS-0251,Corvus corax,Common Raven
+PS-0252,Periparus ater,Coal Tit
+PS-0253,Lophophanes cristatus,Crested Tit
+PS-0254,Poecile lugubris,Sombre Tit
+PS-0255,Poecile palustris,Marsh Tit
+PS-0256,Poecile montanus,Willow Tit
+PS-0257,Cyanistes caeruleus,Eurasian Blue Tit
+PS-0258,Parus major,Great Tit
+PS-0259,Remiz pendulinus,Eurasian Penduline Tit
+PS-0260,Lullula arborea,Woodlark
+PS-0261,Alauda arvensis,Eurasian Skylark
+PS-0262,Galerida cristata,Crested Lark
+PS-0263,Eremophila alpestris,Horned Lark
+PS-0264,Calandrella brachydactyla,Greater Short-toed Lark
+PS-0265,Melanocorypha calandra,Calandra Lark
+PS-0266,Panurus biarmicus,Bearded Reedling
+PS-0267,Cisticola juncidis,Zitting Cisticola
+PS-0268,Iduna pallida,Eastern Olivaceous Warbler
+PS-0269,Hippolais olivetorum,Olive-tree Warbler
+PS-0270,Hippolais icterina,Icterine Warbler
+PS-0271,Acrocephalus paludicola,Aquatic Warbler
+PS-0272,Acrocephalus melanopogon,Moustached Warbler
+PS-0273,Acrocephalus schoenobaenus,Sedge Warbler
+PS-0274,Acrocephalus palustris,Marsh Warbler
+PS-0275,Acrocephalus scirpaceus,Common Reed Warbler
+PS-0276,Acrocephalus arundinaceus,Great Reed Warbler
+PS-0277,Locustella fluviatilis,River Warbler
+PS-0278,Locustella luscinioides,Savi's Warbler
+PS-0279,Locustella naevia,Common Grasshopper Warbler
+PS-0280,Riparia riparia,Collared Sand Martin
+PS-0281,Ptyonoprogne rupestris,Eurasian Crag Martin
+PS-0282,Hirundo rustica,Barn Swallow
+PS-0283,Delichon urbicum,Northern House Martin
+PS-0284,Cecropis rufula,European Red-rumped Swallow
+PS-0285,Phylloscopus sibilatrix,Wood Warbler
+PS-0286,Phylloscopus orientalis,Eastern Bonelli's Warbler
+PS-0287,Phylloscopus inornatus,Yellow-browed Warbler
+PS-0288,Phylloscopus humei,Hume's Leaf Warbler
+PS-0289,Phylloscopus proregulus,Pallas's Leaf Warbler
+PS-0290,Phylloscopus fuscatus,Dusky Warbler
+PS-0291,Phylloscopus trochilus,Willow Warbler
+PS-0292,Phylloscopus collybita,Common Chiffchaff
+PS-0293,Cettia cetti,Cetti's Warbler
+PS-0294,Aegithalos caudatus,Long-tailed Tit
+PS-0295,Sylvia atricapilla,Eurasian Blackcap
+PS-0296,Sylvia borin,Garden Warbler
+PS-0297,Curruca nisoria,Barred Warbler
+PS-0298,Curruca curruca,Lesser Whitethroat
+PS-0299,Curruca hortensis,Western Orphean Warbler
+PS-0300,Curruca crassirostris,Eastern Orphean Warbler
+PS-0301,Curruca nana,Asian Desert Warbler
+PS-0302,Curruca melanocephala,Sardinian Warbler
+PS-0303,Curruca cantillans,Eastern Subalpine Warbler
+PS-0304,Curruca communis,Common Whitethroat
+PS-0305,Regulus regulus,Goldcrest
+PS-0306,Regulus ignicapilla,Common Firecrest
+PS-0307,Tichodroma muraria,Wallcreeper
+PS-0308,Sitta neumayer,Western Rock Nuthatch
+PS-0309,Sitta europaea,Eurasian Nuthatch
+PS-0310,Certhia familiaris,Eurasian Treecreeper
+PS-0311,Certhia brachydactyla,Short-toed Treecreeper
+PS-0312,Nannus troglodytes,Northern Wren
+PS-0313,Cinclus cinclus,White-throated Dipper
+PS-0314,Sturnus vulgaris,Common Starling
+PS-0315,Pastor roseus,Rosy Starling
+PS-0316,Acridotheres tristis,Common Myna
+PS-0317,Turdus viscivorus,Mistle Thrush
+PS-0318,Turdus philomelos,Song Thrush
+PS-0319,Turdus iliacus,Redwing
+PS-0320,Turdus merula,Eurasian Blackbird
+PS-0321,Turdus pilaris,Fieldfare
+PS-0322,Turdus torquatus,Ring Ouzel
+PS-0323,Muscicapa striata,Spotted Flycatcher
+PS-0324,Erithacus rubecula,European Robin
+PS-0325,Luscinia luscinia,Thrush Nightingale
+PS-0326,Luscinia megarhynchos,Common Nightingale
+PS-0327,Luscinia svecica,Bluethroat
+PS-0328,Tarsiger cyanurus,Orange-flanked Bush Robin
+PS-0329,Ficedula parva,Red-breasted Flycatcher
+PS-0330,Ficedula semitorquata,Semi-collared Flycatcher
+PS-0331,Ficedula hypoleuca,European Pied Flycatcher
+PS-0332,Ficedula albicollis,Collared Flycatcher
+PS-0333,Phoenicurus phoenicurus,Common Redstart
+PS-0334,Phoenicurus ochruros,Black Redstart
+PS-0335,Monticola saxatilis,Rufous-tailed Rock Thrush
+PS-0336,Monticola solitarius,Blue Rock Thrush
+PS-0337,Saxicola rubetra,Whinchat
+PS-0338,Saxicola rubicola,European Stonechat
+PS-0339,Saxicola maurus,Siberian Stonechat
+PS-0340,Oenanthe oenanthe,Northern Wheatear
+PS-0341,Oenanthe isabellina,Isabelline Wheatear
+PS-0342,Oenanthe hispanica,Western Black-eared Wheatear
+PS-0343,Oenanthe melanoleuca,Eastern Black-eared Wheatear
+PS-0344,Bombycilla garrulus,Bohemian Waxwing
+PS-0345,Prunella collaris,Alpine Accentor
+PS-0346,Prunella modularis,Dunnock
+PS-0347,Passer domesticus,House Sparrow
+PS-0348,Passer hispaniolensis,Spanish Sparrow
+PS-0349,Passer montanus,Eurasian Tree Sparrow
+PS-0350,Petronia petronia,Rock Sparrow
+PS-0351,Montifringilla nivalis,White-winged Snowfinch
+PS-0352,Motacilla cinerea,Grey Wagtail
+PS-0353,Motacilla flava,Western Yellow Wagtail
+PS-0354,Motacilla citreola,Citrine Wagtail
+PS-0355,Motacilla alba,White Wagtail
+PS-0356,Anthus richardi,Richard's Pipit
+PS-0357,Anthus campestris,Tawny Pipit
+PS-0358,Anthus pratensis,Meadow Pipit
+PS-0359,Anthus trivialis,Tree Pipit
+PS-0360,Anthus cervinus,Red-throated Pipit
+PS-0361,Anthus spinoletta,Water Pipit
+PS-0362,Fringilla coelebs,Common Chaffinch
+PS-0363,Fringilla montifringilla,Brambling
+PS-0364,Coccothraustes coccothraustes,Hawfinch
+PS-0365,Carpodacus erythrinus,Common Rosefinch
+PS-0366,Pinicola enucleator,Pine Grosbeak
+PS-0367,Pyrrhula pyrrhula,Eurasian Bullfinch
+PS-0368,Chloris chloris,European Greenfinch
+PS-0369,Linaria flavirostris,Twite
+PS-0370,Linaria cannabina,Common Linnet
+PS-0371,Acanthis flammea,Redpoll
+PS-0372,Loxia curvirostra,Red Crossbill
+PS-0373,Loxia leucoptera,Two-barred Crossbill
+PS-0374,Carduelis carduelis,European Goldfinch
+PS-0375,Serinus serinus,European Serin
+PS-0376,Spinus spinus,Eurasian Siskin
+PS-0377,Calcarius lapponicus,Lapland Longspur
+PS-0378,Plectrophenax nivalis,Snow Bunting
+PS-0379,Melophus melanocephalus,Black-headed Bunting
+PS-0380,Emberiza calandra,Corn Bunting
+PS-0381,Emberiza cia,Rock Bunting
+PS-0382,Emberiza cirlus,Cirl Bunting
+PS-0383,Emberiza citrinella,Yellowhammer
+PS-0384,Emberiza hortulana,Ortolan Bunting
+PS-0385,Schoeniclus schoeniclus,Reed Bunting
+PS-0386,Schoeniclus pusillus,Little Bunting
+PS-0387,Schoeniclus rusticus,Rustic Bunting
+PS-0388,Vanellus spinosus,Spur-winged Lapwing
+PS-0389,Chroicocephalus genei,Slender-billed Gull
+PS-0390,Calonectris diomedea,Scopoli's Shearwater
+PS-0391,Gulosus aristotelis,European Shag
+PS-0392,Egretta gularis,Western Reef Egret
+PS-0393,Elanus caeruleus,Black-winged Kite
+PS-0394,Corvus corone,Carrion Crow
+PS-0395,Alauda leucoptera,White-winged Lark
+PS-0396,Hippolais polyglotta,Melodious Warbler
+PS-0397,Phylloscopus bonelli,Western Bonelli's Warbler
+PS-0398,Cercotrichas galactotes,Rufous-tailed Scrub Robin
+PS-0399,Oenanthe pleschanka,Pied Wheatear
+PS-0400,Loxia pytyopsittacus,Parrot Crossbill
+PS-0401,Calandrella rufescens,Mediterranean Short-toed Lark
+PS-0402,Lophodytes cucullatus,Hooded Merganser
+PS-0403,Histrionicus histrionicus,Harlequin Duck
+PS-0404,Acrocephalus dumetorum,Blyth's Reed Warbler
+PS-0405,Acridotheres fuscus,Jungle Myna
+PS-0406,Alectoris chukar,Chukar Partridge
+PS-0407,Anser cygnoides,Swan Goose
+PS-0408,Anser indicus,Bar-headed Goose
+PS-0409,Cygnus atratus,Black Swan
+PS-0410,Cairina moschata,Muscovy Duck
+PS-0411,Dendrocygna bicolor,Fulvous Whistling Duck
+PS-0412,Dendrocygna javanica,Lesser Whistling Duck
+PS-0413,Mareca sibilatrix,Chiloe Wigeon

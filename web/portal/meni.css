@@ -1,0 +1,55 @@
+/* Zajednički meni: alati/meni.py. Klase su zasebne jer baza i mape imaju svoje stilove za header i nav. */
+.meni,.meni *,.meni-strane *{box-sizing:border-box}
+.meni{position:relative;z-index:70;background:#123c33;color:#fff;border-bottom:3px solid #ebcc8e;font-size:16px;line-height:1.3}
+.meni-red{width:min(92%,1290px);margin:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.meni a{color:#fff;text-decoration:none}
+.meni-ime{display:flex;align-items:center;gap:.6rem;font:700 1.55rem/1.1 Georgia,serif;letter-spacing:-.035em}
+.meni-ime svg{flex:none}.meni-ime span{text-wrap:balance}
+.meni-lista{display:flex;align-items:center;gap:.3rem 1.35rem;font-weight:600}
+.meni-glavna{display:flex;align-items:center;min-height:44px;white-space:nowrap;border-block:3px solid transparent}
+.meni-glavna:hover,.meni-pod a:hover{color:#ebcc8e}.ovde .meni-glavna{color:#ebcc8e;border-bottom-color:#ebcc8e}
+.meni-pod,.meni-dugme{display:none}
+.meni .meni-pomoc{display:flex;align-items:center;min-height:40px;padding:0 1rem;border-radius:99px;background:#8a3318;white-space:nowrap}
+.meni .meni-pomoc:hover{background:#a03d1f}.meni-pomoc[aria-current]{outline:2px solid #ebcc8e;outline-offset:2px}
+.meni .jezik{display:flex;align-items:center;min-height:40px;margin:0;padding:0 .9rem;border:1px solid #d3ded4;border-radius:99px;font-size:.94em}
+.meni .jezik:hover{color:#ebcc8e;border-color:#ebcc8e}
+.meni a:focus-visible,.meni button:focus-visible,.meni-strane :focus-visible{outline:3px solid #e0a044;outline-offset:3px}
+.meni-strane{background:#e7efe6;border-bottom:1px solid #d3ded4;font-size:.95rem;line-height:1.3}
+.meni-strane>div{width:min(92%,1290px);margin:auto;display:flex;gap:.3rem;padding:.45rem 0;overflow-x:auto}
+.meni-strane a{display:flex;align-items:center;gap:.4rem;flex:none;min-height:40px;padding:0 1.1rem;border-radius:99px;font-weight:600;color:#143c33;text-decoration:none}
+.meni-strane a:hover{background:#d3e2d3;color:#143c33}.meni-strane [aria-current]{background:#19533f;color:#fff}.meni-strane [aria-current]:hover{background:#19533f;color:#fff}
+.meni-strane .desno{margin-left:auto}.meni-strane svg{width:17px;height:17px}
+
+/* Mape: niži meni i prekidač Globus / 2D mapa. */
+body.sa-menijem{--meni:56px}
+.sa-menijem .meni{height:56px;border-bottom-width:2px}.sa-menijem .meni-red{min-height:54px;width:calc(100% - 28px);max-width:none}
+.sa-menijem .meni-ime{font-size:1.35rem}.sa-menijem .meni-ime svg{width:36px;height:36px}
+.prekidac{display:inline-flex!important;padding:3px;border:1px solid #ffffff3d;border-radius:99px;font-size:13px;line-height:1.3;font-weight:600;white-space:nowrap}
+.prekidac>*{display:flex;align-items:center;min-height:30px;padding:0 .7rem;border-radius:99px;color:#e6eee9;text-decoration:none}
+.sa-menijem .prekidac>*{padding:0 .7rem}
+.prekidac a:hover{color:#ebcc8e}.prekidac b{background:#ebcc8e;color:#143c33;font-weight:600}
+.embedded .meni{display:none}body.embedded{--meni:0px}
+
+@media(max-width:1199px){
+.meni-red{min-height:60px}.meni-ime{font-size:1.35rem}.meni-ime svg{width:36px;height:36px}
+.meni-dugme{display:grid;place-items:center;flex:none;width:46px;height:46px;margin-right:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.meni-dugme i,.meni-dugme i:before,.meni-dugme i:after{display:block;width:24px;height:2.5px;border-radius:2px;background:#fff;transition:transform .2s,background .2s}
+.meni-dugme i{position:relative}.meni-dugme i:before,.meni-dugme i:after{content:"";position:absolute;top:-8px}.meni-dugme i:after{top:8px}
+[aria-expanded=true].meni-dugme i{background:transparent}[aria-expanded=true].meni-dugme i:before{transform:translateY(8px) rotate(45deg)}[aria-expanded=true].meni-dugme i:after{transform:translateY(-8px) rotate(-45deg)}
+.meni-lista{display:none;position:absolute;top:100%;left:0;right:0;padding:.3rem 4% 1.3rem;background:#123c33;box-shadow:0 14px 26px #0006;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto}
+.meni.otvoren .meni-lista{display:block;animation:meni .18s ease-out}
+.meni-stavka{padding:.5rem 0;border-bottom:1px solid #35594e}
+.meni-glavna{min-height:38px;font-size:1.16rem;border:0}
+.meni-pod{display:flex;flex-wrap:wrap;gap:0 1.3rem}.meni-pod a{display:flex;align-items:center;min-height:40px;font-weight:400;color:#c8d9d0}
+.meni-pod [aria-current]{color:#ebcc8e;font-weight:600}
+.meni .meni-pomoc{margin:1rem 0 .8rem;min-height:50px;border-radius:10px;font-size:1.1rem}.meni .jezik{width:max-content;min-height:44px}
+}
+@keyframes meni{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:1199px) and (scripting:none){.meni-dugme{display:none}.meni-red{flex-wrap:wrap}.meni-lista{display:block;position:static;width:100%;max-height:none;box-shadow:none}}
+/* Položen telefon: mapi treba cela visina. */
+@media(max-height:480px){body.sa-menijem{--meni:0px}.sa-menijem .meni{display:none}}
+@media(prefers-reduced-motion:reduce){.meni.otvoren .meni-lista{animation:none}.meni-dugme i,.meni-dugme i:before,.meni-dugme i:after{transition:none}}
+@media print{.meni,.meni-strane{display:none}}
+@media(max-width:560px){.meni-strane{font-size:.88rem}.meni-strane>div{gap:.1rem}.meni-strane a{padding:0 .75rem}}
+@media(max-width:760px){#bird .prekidac{display:none!important}}
+.meni-napomena{max-width:none;margin:0;padding:.6rem 1rem;background:#fff3d6;color:#4a3208;text-align:center;font-size:.9rem;line-height:1.4}

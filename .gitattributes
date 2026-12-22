@@ -1,0 +1,10 @@
+* text=auto
+*.csv text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.sqlite binary
+*.jpg binary
+*.zip binary
+*.xlsx binary
+*.webp binary
+*.gz binary
