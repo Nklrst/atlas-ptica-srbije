@@ -41,7 +41,8 @@ def vek(r):
                             god=round(float(r[polje]) + int(meseci or 0) / 12, 1)))
 
     red('Najstarija prstenovana ptica u Evropi', 'evropa_god',
-        ', '.join(filter(None, [r['evropa_drzava'], r['evropa_nalaz']])), 'EURING', r['evropa_mes'])
+        # Popis uz prsten navodi zemlju koja ga je izdala, a ne mesto na kom je ptica nađena.
+        ', '.join(filter(None, ['Prsten: ' + r['evropa_drzava'], r['evropa_nalaz']])), 'EURING', r['evropa_mes'])
     red('Najstarija poznata divlja ptica' if not r['evropa_god'] else 'Divlja ptica, svetski popis', 'divlja_god',
         'Popis ne prikazuje pojedinosti nalaza.', 'ANAGE')
     red('U zatočeništvu', 'zatoceno_god', 'Uz stalnu hranu i bez grabljivica ptice često žive duže.', 'ANAGE')
@@ -59,9 +60,16 @@ def prosek(r):
     return dict(tekst=tekst, god=n, smrtnost=r['smrtnost_pct'].replace('.', ','), izvor='SH18')
 
 
-def crte(r):
+def gnezdjenje(r, tekst):
+    """Pregled osobina daje samo uobičajen oblik. Kada opis pominje i drugi, „najčešće“ ih miri."""
+    nacin = spoji(r['gnezdjenje'], GNEZDJENJE)
+    drugi = {'S': 'koloni', 'C': 'Gnezdi se u paru'}.get(r['gnezdjenje'])
+    return 'Najčešće ' + nacin[0].lower() + nacin[1:] if drugi and drugi in tekst else nacin
+
+
+def crte(r, tekst=''):
     parovi = [('Partneri', spoji(r['partneri'], PARTNERI)),
-              ('Gnezdi se', spoji(r['gnezdjenje'], GNEZDJENJE)),
+              ('Gnezdi se', gnezdjenje(r, tekst)),
               ('Van gnežđenja živi', spoji(r['van_gnezdjenja'], DRUSTVO)),
               ('Brani teritoriju', {'1': 'Da', '0': 'Ne'}.get(r['teritorija'], '')),
               ('Prvo gnežđenje', r['prvo_gnezdjenje'] and 'Sa oko ' + godine(r['prvo_gnezdjenje']).replace('1 godina', 'godinu dana'))]
@@ -83,7 +91,7 @@ def zivot():
     for t in redovi(REGISTAR / 'zivot.csv'):
         r = vekovi.pop(t['id'])
         out[t['id']] = dict(
-            opis=t['opis'], fakt=t['zanimljivost'], vek=vek(r), prosek=prosek(r), crte=crte(r),
+            opis=t['opis'], fakt=t['zanimljivost'], vek=vek(r), prosek=prosek(r), crte=crte(r, t['opis'] + ' ' + t['zanimljivost']),
             napomena=r['napomena'],
             clanak=[t['clanak'], 'https://en.wikipedia.org/w/index.php?oldid=' + t['revizija'], t['datum']]
             if t['opis'] or t['zanimljivost'] else None,

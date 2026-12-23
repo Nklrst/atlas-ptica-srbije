@@ -20,6 +20,8 @@ const SOURCES = [
   ['inat', 'iNaturalist'],
 ]
 let source = INAT_DATA ? 'oba' : 'ebird'
+// Boja polja: broj prijava ili udeo vrste među prijavama svih ptica.
+let metric = 'count'
 const both = () => source === 'oba'
 const gridSource = () =>
   source === 'inat' ? 'iNaturalist preko GBIF-a'
@@ -101,7 +103,7 @@ const link = (url, label) =>
   '<a target="_blank" rel="noopener" href="' + esc(url) + '">' + esc(label) + ' ↗</a>'
 const ref = (k, page) =>
   link(GEO.sources[k][1] + (page ? '#page=' + page : ''), GEO.sources[k][0] + (page ? ', PDF ' + page : ''))
-const tag = ['Proleće', 'Leto', 'Jesen', 'Zima', 'Gnežđenje', 'Odmorišta seobe', 'GPS letovi']
+const tag = ['Proleće', 'Leto', 'Jesen', 'Zima', 'Gnežđenje', 'Mesta na seobi', 'GPS letovi']
 const months = ['mart – maj', 'jun – jul', 'avgust – novembar', 'decembar – februar']
 const periods = ['prolece', 'leto', 'jesen', 'zima']
 const grades = {
@@ -286,6 +288,21 @@ function returnHome() {
   close()
   frameLayer()
 }
+// Klik na polje bez prijava objašnjava zašto je prazno, umesto da ćuti.
+function blank(e) {
+  const svg = e.target.closest('svg')
+  if (!svg || !on('obs') || !gridAvailable) return false
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+  const cell = Math.floor((p.x / 80 + 18.55) * 3) + '-' + Math.floor((46.35 - p.y / 111) * 4)
+  if (!cellAreas[cell] || clicks[cell]) return false
+  const n = slice(coverage)[cell] || (both() && slice(coverage, 'inat')[cell]) || 0
+  const why = protectedBird(id) ? protectedText : mergedBird(id) ? mergedText
+    : n ? 'Ove vrste nema među prijavama, ali ima ' + records(n) + ' drugih ptica. To ne dokazuje da je ovde nema.'
+      : 'Odavde nema prijava nijedne ptice. To ne znači da ptica nema, već da niko nije poslao podatke.'
+  selectable('prazno', fieldTitle(cell) + ' · bez prijava', '<p>' + esc(seasonTitle() + ' · ' + gridNote()) + '</p><p>' + esc(why) + '</p>', null)
+  detail('prazno')
+  return true
+}
 function startMap() {
   $('home').onclick = returnHome
   const zoom = (factor) => {
@@ -355,6 +372,7 @@ function startMap() {
   canvas.onclick = (e) => {
     if (moved) return
     const key = e.target.dataset.key
+    if (!key && pop.hidden && blank(e)) return
     // Kartica čita sve uključene slojeve na mestu klika, od gornjeg ka donjem.
     // Dodirnuta tačka ide prva. Kod površina je prvi otvoreni sloj.
     const mine = (k) => ({ obs: /^\d/, gn: /^(g|srbija)/ })[kindOf(layer)]?.test(k)
@@ -427,13 +445,34 @@ const coverageClasses = [
   [10000, '10.000–99.999', '#2b6577'],
   [100000, '100.000+', '#10323d'],
 ]
-// iNaturalist ima plavu skalu i krugove, da se izvor vidi i bez čitanja legende.
-const inatClasses = classes.map(([min, title], i) => [min, title, ['#d5e6f5', '#9cc4e4', '#5b98cb', '#2b69a3', '#123c69'][i]])
-const dotRadius = (n) => [2.4, 3.6, 5, 6.6, 8.4][classes.findLastIndex(([min]) => n >= min)]
-const activeClasses = () => (showingCoverage() ? coverageClasses : source === 'inat' ? inatClasses : classes)
+// Isti razredi i boje kao na Globusu.
+const shareClasses = [
+  [0, '0%', '#cbd2d5'],
+  [Number.MIN_VALUE, '<1%', '#99dcc8'],
+  [1, '1–<5%', '#34947d'],
+  [5, '5–<10%', '#126958'],
+  [10, '10%+', '#05382e'],
+]
+const byShare = () => metric === 'share' && documented(id) && !showingCoverage()
+const activeClasses = () =>
+  showingCoverage() ? coverageClasses : byShare() ? shareClasses : classes
 const color = (n) => activeClasses().findLast(([min]) => n >= min)?.[2]
+// iNaturalist su uvek plavi krugovi, da se izvor vidi i bez čitanja legende. Razred određuje veličinu.
+const circles = () => source === 'inat'
+const DOTS = [2.4, 3.6, 5, 6.6, 8.4]
+// Uz premalo podataka udeo lako ispadne ogroman (1 od 3 prijave), pa je takav krug uvek mali.
+const dot = (k, n, kind = '') => {
+  const r = DOTS[kind.includes('few') ? Number(n > 0) : activeClasses().findLastIndex(([min]) => n >= min)]
+  return '<circle class="inat' + kind + '" transform="translate(' + point(GEO.centers[k]) + ')" r="' + r + '" style="--r:' + r + 'px"/>'
+}
+const dotKey = (title, r, kind = '') =>
+  '<span class="key"><i class="inat-key' + kind + '" style="width:' + 2 * r + 'px;height:' + 2 * r + 'px"></i>' + esc(title) + '</span>'
+const scaleKeys = () =>
+  activeClasses().map(([min, title, c], i) => circles() ? dotKey(title, DOTS[i], min ? '' : ' zero') : swatch(c, title)).join('')
 const protectedBird = (k) => !!GEO.zasticeno?.includes(k)
 const mergedBird = (k) => source !== 'inat' && !!GEO.spojeno?.includes(k)
+// Sakriveno ili spojeno nije nula, pa se ne boji kao poznatih 0%.
+const withheld = (k) => protectedBird(k) || mergedBird(k)
 const mergedText =
   'Spojeno sa srodnom vrstom · GBIF ne razdvaja eBird prijave istočne i zapadne sredozemne beloguze. ' +
   'To ne znači da vrsta nije viđena.'
@@ -447,16 +486,26 @@ let other = '',
   showCoverage = false
 const comparing = () => observations() && !!other
 const showingCoverage = () => observations() && showCoverage
+const oneSource = () => (metric === 'share' && documented(id)) || showingCoverage()
+// Udeo i pokrivenost važe samo za jedan izvor, pa „Zajedno“ tada prelazi na eBird. Izbor se vraća kad prestane razlog.
+let bothLater = false
+function settleSource() {
+  if (!INAT_DATA) return
+  if (oneSource()) {
+    if (both()) [source, bothLater] = ['ebird', true]
+  } else if (bothLater) [source, bothLater] = ['oba', false]
+}
 const slice = (bird, src = source) => (term === YEAR ? totals(bird, src) : seasonsOf(bird, src)[term])
 const sum = (counts) => Object.values(counts).reduce((a, n) => a + n, 0)
-const sample = (n) => (n < 20 ? ' · mali uzorak' : '')
-function share(key, n, total) {
+const FEW = 20
+const sample = (n) => (n < FEW ? ' · mali uzorak' : '')
+function share(key, n, total, of) {
   if (!documented(key) || !total) return ''
   const pct = (n / total) * 100
   return (
     ' · ' +
     (pct > 0 && pct < 0.01 ? '<0,01' : pct.toLocaleString('sr-Latn', { maximumFractionDigits: 2 })) +
-    '%'
+    '% ' + of
   )
 }
 function updateChoices() {
@@ -481,12 +530,17 @@ $('coverage').onclick = () => {
   stop()
   render()
 }
+// Jedna rečenica uz legendu: šta znače boja i krug.
+function meaning() {
+  const mark = circles() ? 'Veći krug' : both() && !byShare() ? 'Tamnije polje ili veći krug' : 'Tamnije polje'
+  return mark + (byShare() ? ' znači veći udeo: 5% je 5 od svakih 100 prijava ptica.' : ' znači više prijava, a ne više ptica.')
+}
 function reports() {
   const base = slice(coverage)
   const ids = comparing() ? [id, other] : [id]
   const counts = ids.map((k) => slice(birds[k]))
   const displayed = showingCoverage() ? [base] : counts
-  const extra = both() && !showingCoverage() ? ids.map((k) => slice(birds[k], 'inat')) : null
+  const extra = both() && !showingCoverage() && !byShare() ? ids.map((k) => slice(birds[k], 'inat')) : null
   const dots = displayed.map(() => [])
   const keys = [...new Set([...displayed, ...(extra || [])].flatMap((values) => Object.keys(values)))]
   keys.sort(
@@ -501,7 +555,7 @@ function reports() {
     const coverageText = 'Dokumentovane vrste · ' + records(total) + sample(total)
     const values = ids.map((key, i) => {
       const n = counts[i][k] || 0
-      return (comparing() || showingCoverage() ? birds[key].n[0] + ' · ' : '') + (extra ? 'eBird ' : '') + records(n) + share(key, n, total) +
+      return (comparing() || showingCoverage() ? birds[key].n[0] + ' · ' : '') + (extra ? 'eBird ' : '') + records(n) + share(key, n, total, 'svih prijava u polju') +
         (extra ? ' · iNaturalist ' + fmt(extra[i][k] || 0) : '')
     })
     const label = showingCoverage() ? coverageText : values.join(' / ')
@@ -536,23 +590,34 @@ function reports() {
       GEO.centers[k],
     )
     displayed.forEach((v, i) => {
+      const few = byShare() && total < FEW
+      const shown = byShare() ? (100 * (v[k] || 0)) / (total || 1) : v[k]
+      if (circles() && v[k]) dots[i].push(dot(k, shown, few ? ' few' : ''))
       shapes[i].push(
         '<path data-key="' +
           k +
           '" data-count="' +
           (v[k] || 0) +
+          (few && !circles() ? '" class="few' : '') +
           '" fill="' +
-          (color(v[k]) || 'transparent') +
+          (circles() ? 'transparent' : color(shown) || 'transparent') +
           '" d="' +
           cellAreas[k] +
           '"/>',
       )
     })
     extra?.forEach((v, i) => {
-      if (v[k])
-        dots[i].push('<circle class="inat" transform="translate(' + point(GEO.centers[k]) + ')" r="' + dotRadius(v[k]) + '"/>')
+      if (v[k]) dots[i].push(dot(k, v[k]))
     })
   }
+  // Kod udela je sivo polje, odnosno sivi krug, gde ima prijava drugih ptica, a ove vrste nema.
+  if (byShare())
+    for (const k of Object.keys(base))
+      displayed.forEach((v, i) => {
+        if (v[k] || withheld(ids[i])) return
+        if (circles()) dots[i].push(dot(k, 0, base[k] < FEW ? ' zero few' : ' zero'))
+        else shapes[i].unshift('<path' + (base[k] < FEW ? ' class="few"' : '') + ' fill="' + color(0) + '" d="' + cellAreas[k] + '"/>')
+      })
   const total = sum(displayed[0])
   const seen = extra ? sum(extra[0]) : 0
   const seenNote = seen ? 'iNaturalist · ' + records(seen) + fieldCount(Object.keys(extra[0]).length) : ''
@@ -563,13 +628,17 @@ function reports() {
       : total
         ? (showingCoverage() ? 'Pokrivenost · ' : extra ? 'eBird · ' : '') + records(total) +
           fieldCount(Object.keys(displayed[0]).length) +
-          (showingCoverage() ? '' : share(id, total, sum(base))) + (seenNote && ' / ' + seenNote)
+          (showingCoverage() ? '' : share(id, total, sum(base), 'svih prijava ptica')) + (seenNote && ' / ' + seenNote)
         : seenNote ? (mergedBird(id) ? 'eBird · spojeno sa srodnom vrstom / ' : 'eBird · bez prijava / ') + seenNote
           : noRecords()
   const legend =
-    (keys.length ? (extra ? '<b>eBird</b>' : '') +
-      activeClasses().map(([, title, c]) => swatch(c, title)).join('') +
-      (extra ? '<span class="key"><i class="inat-key"></i>iNaturalist · veći krug, više prijava</span>' : '') : '') +
+    (keys.length ? '<b>' + (showingCoverage() ? 'Prijave svih ptica' : byShare() ? 'Udeo među prijavama svih ptica' : (extra ? 'eBird · b' : 'B') + 'roj prijava') + ' po polju</b>' +
+      scaleKeys() +
+      (extra ? dotKey('iNaturalist · veći krug, više prijava', 6) : '') +
+      '<span class="key"><i class="blank-key"></i>' + (byShare() ? 'nema prijava nijedne ptice' : 'nema prijava, a ptice možda ima') + '</span>' +
+      (byShare() && circles() ? '<span class="key"><i class="few-key round zero"></i>nije prijavljena, premalo podataka</span>' : '') +
+      (byShare() ? '<span class="key"><i class="few-key' + (circles() ? ' round"></i>prijavljena, ' : '"></i>') + 'premalo podataka, manje od ' + FEW + ' prijava svih ptica</span>' : '') +
+      (showingCoverage() ? '' : hint(meaning())) : '') +
     hint(note + ' · ' + (term === YEAR ? '' : months[term] + ' · ') + gridNote())
   const panels = displayed.map((v, i) => ({
     label: comparing() ? birds[ids[i]].n[0] + ' · ' + records(sum(v)) + (extra ? ' / iNaturalist ' + fmt(sum(extra[i])) : '') : '',
@@ -591,6 +660,7 @@ function reports() {
     ? 'Nedostupni podaci nisu dokaz odsustva vrste.'
     : (!keys.length ? noRecords() + ' ' : '') +
       (extra ? 'Izvore ne sabiramo, jer ista osoba može da prijavi istu pticu u oba. Udeo se odnosi na eBird. ' : '') +
+      (byShare() && both() ? 'Udeo računamo samo iz eBird prijava. ' : '') +
       'Pokrivenost je zbir prijava dokumentovanih vrsta. Udeo se računa za isti prostor i period. ' +
       (keys.some((k) => (base[k] || 0) < 20) ? 'Mali uzorak ima manje od 20 prijava ukupno. ' : '') +
       'Prijave ne mere broj ptica, posmatrača ili dana. Sezone nisu jednake dužine. Poređenje ne dokazuje seobu.'
@@ -610,8 +680,8 @@ function alsoOnMap(used) {
   const body = {
     obs: () =>
       open('obs', 'Posmatranja') + hint('2000–2025 · ' + seasonTitle()) +
-      activeClasses().map(([, title, c]) => swatch(c, title)).join('') +
-      (both() ? '<span class="key"><i class="inat-key"></i>iNaturalist · veći krug, više prijava</span>' : '') +
+      scaleKeys() +
+      (both() && !byShare() ? dotKey('iNaturalist · veći krug, više prijava', 6) : '') +
       (used.has('z') ? pinKey('Nalaz iz literature', localColors.z) : ''),
     gn: () =>
       open('gn', 'Gnežđenje') +
@@ -619,11 +689,14 @@ function alsoOnMap(used) {
         ? Object.entries(grades).filter(([k]) => b.g.some((g) => g[1] === k)).map(([, [title, c]]) => swatch(c, title)).join('')
         : wholeCountry(id) ? hatchKey : '') +
       (used.has('g') ? pinKey('Nalaz iz literature', localColors.g) : ''),
-    odm: () => open('odm', 'Odmorišta') + pinKey('Nalaz iz literature', localColors.m),
+    odm: () => open('odm', 'Mesta na seobi') + pinKey('Nalaz iz literature', localColors.m),
   }
   const row = (html) => '<div class="also">' + html + '</div>'
+  // Uključen sloj koji ova ptica nema ne nestaje ćutke.
+  const absent = ['gn', 'odm'].filter((k) => k !== kindOf(layer) && shown.has(k) && !available(k))
   const areaLayers = nature.zastita || nature.iba
   return (
+    (absent.length ? row(hint('Uključeno, ali nema podataka za ovu pticu · ' + absent.map((k) => k === 'gn' ? 'Gnežđenje' : 'Mesta na seobi').join(' · '))) : '') +
     (others.length ? row(others.map((k) => body[k]()).join('')) : '') +
     (areaLayers
       ? row(
@@ -677,12 +750,18 @@ function loadAreas() {
 }
 function draw() {
   clicks = {}
-  $('sources').hidden = !INAT_DATA || !observations()
-  $('sources').innerHTML = $('sources').hidden ? '' : '<span>Izvor prijava</span>' +
-    SOURCES.map(([v, t]) => '<button value="' + v + '" aria-pressed="' + (source === v) + '">' + t + '</button>').join('')
+  $('sources').hidden = !observations() || !(INAT_DATA || (documented(id) && gridAvailable))
+  $('sources').innerHTML = $('sources').hidden ? '' : (INAT_DATA ? '<div><span>Izvor prijava</span>' +
+    SOURCES.map(([v, t]) => '<button value="' + v + '" aria-pressed="' + (source === v) + '"' +
+      (v === 'oba' && oneSource() ? ' aria-disabled="true" aria-describedby="one-source"' : '') + '>' + t + '</button>').join('') +
+    (oneSource() ? '<p id="one-source" role="tooltip">Ovde važi samo jedan izvor, jer izvore ne sabiramo.</p>' : '') + '</div>' : '') +
+    (documented(id) && gridAvailable ? '<div><span>Prikaži</span>' +
+      [['count', 'Broj prijava'], ['share', 'Udeo']]
+        .map(([v, t]) => '<button value="' + v + '" aria-pressed="' + (metric === v) + '">' + t + '</button>').join('') + '</div>' : '')
   $('research').hidden = embedded || !observations() || !gridAvailable
   $('coverage').ariaPressed = String(showCoverage)
   if (observations()) term = layer
+  address()
   const report = observations() || on('obs') ? reports() : null
   const panels = report?.panels || [{ label: '', shapes: '' }]
   let legend = (observations() && report?.legend) || '',
@@ -822,7 +901,7 @@ function draw() {
     })
     legend += '</span>'
   }
-  if (!documented(id)) legend = '<b>Radni profil</b>' + legend
+  if (!documented(id)) legend = '<b>Vrsta za proveru</b>' + legend
   $('credit').textContent = 'Natural Earth' + (on('obs') && gridAvailable ? ' · ' + gridSource() : '') + (nature.zastita && areasReady ? ' · © EEA, NatDA v24, CC BY 4.0' : '')
   $('legend').innerHTML = legend
   canvas.dataset.polja = (observations() && report?.rows.length) || 0
@@ -902,10 +981,10 @@ function controls() {
       (regional ? btn('Gnežđenje', 4, layer === 4) : '') +
       (regional
         ? btn(
-            'Odmorišta',
+            'Mesta na seobi',
             5,
             layer === 5,
-            'Odmorišta seobe u Srbiji: mesta iz stručnih istraživanja gde se ptice zaustavljaju u proleće i jesen',
+            'Mesta iz stručnih istraživanja na kojima je vrsta zabeležena u vreme seobe. Spisak nije potpun.',
           )
         : '') +
       (gpsAvailable && id === 'PS-0175' ? btn('Letovi', 6, layer === 6) : ''),
@@ -983,7 +1062,34 @@ document.addEventListener('error', (e) => {
   const photo = photoFor(img.dataset.bird)
   if (img.getAttribute('src') !== photo.putanja) img.src = photo.putanja
 }, true)
+// Sezona, sloj, izvor i boja stoje u adresi iza oznake vrste. Iste reči čita i Globus (globus.js, query).
+const LAYER_WORDS = { 4: 'gnezdjenje', 5: 'mesta' }
+function query() {
+  const q = new URLSearchParams()
+  if (LAYER_WORDS[layer]) q.set('sloj', LAYER_WORDS[layer])
+  if (term !== YEAR) q.set('sezona', periods[term])
+  if (INAT_DATA && !both() && !bothLater) q.set('izvor', source)
+  if (metric === 'share') q.set('boja', 'udeo')
+  return q.size ? '?' + q : ''
+}
+// Vraća sloj za choose(). Bez sloja i sezone odlučuje sama vrsta.
+function readQuery(text) {
+  const q = new URLSearchParams(text)
+  const season = periods.indexOf(q.get('sezona'))
+  term = season < 0 ? YEAR : season
+  if (INAT_DATA) source = SOURCES.some(([v]) => v === q.get('izvor')) ? q.get('izvor') : 'oba'
+  bothLater = false
+  metric = q.get('boja') === 'udeo' ? 'share' : 'count'
+  const opened = Object.keys(LAYER_WORDS).find((n) => LAYER_WORDS[n] === q.get('sloj'))
+  return regional && opened ? +opened : season < 0 ? undefined : season
+}
+function address() {
+  const hash = '#' + id + (embedded ? '' : query())
+  if (location.hash !== hash) history.replaceState(null, '', hash)
+  $('globe').href = 'Globus.html#' + id + query()
+}
 function render() {
+  settleSource()
   close()
   controls()
   const report = draw()
@@ -1007,7 +1113,7 @@ function render() {
       '<div><div class="eyebrow">' +
       id +
       ' · ' +
-      esc(documented(id) ? b.n[2] : 'Radni profil · ' + b.n[2]) +
+      esc(documented(id) ? b.n[2] : 'Za proveru · ' + b.n[2]) +
       '</div><h1>' +
       esc(b.n[0]) +
       '</h1><em>' +
@@ -1052,12 +1158,12 @@ function render() {
     for (const [k, st] of b.g)
       rows.push({ key: 'g' + k, name: GEO.regions[k], value: grades[st][0] + ' · CK do 2016.' })
   } else if (layer === 5) {
-    header = 'Odmorišta seobe u Srbiji · stručni izvori'
+    header = 'Mesta na seobi u Srbiji · stručni izvori'
     const none = missing('m')
-    text = sites().length ? 'Mesta iz istraživanja seobe' : none ? none[0] : 'Bez zabeleženih odmorišta'
+    text = sites().length ? 'Mesta iz istraživanja seobe' : none ? none[0] : 'Bez zabeleženih mesta'
     sub =
       (sites().length
-        ? 'Mesta na kojima je vrsta zabeležena u istraživanjima seobe. '
+        ? 'Mesta na kojima je vrsta zabeležena u istraživanjima seobe. Spisak nije potpun, jer sadrži samo mesta opisana u literaturi. '
         : (none?.[1] || '') + ' ') +
       (none?.[0] === 'Ne važi za ovu vrstu'
         ? ''
@@ -1070,7 +1176,7 @@ function render() {
       rows.push({ key: 't' + i, name: i + 1 + '. ' + place, value: date }),
     )
   }
-  if (!documented(id)) sub = 'Radni profil izvan zbira dokumentovanih vrsta. ' + sub
+  if (!documented(id)) sub = 'Vrsta za proveru, izvan zbira dokumentovanih vrsta. ' + sub
   summary = {
     header,
     text,
@@ -1128,7 +1234,6 @@ function choose(k, n) {
   id = k
   if (other === id) other = ''
   if (!embedded) updateChoices()
-  $('globe').href = 'Globus.html#' + id
   stop()
   const before = layer
   layer =
@@ -1145,7 +1250,6 @@ function choose(k, n) {
   const kind = kindOf(layer)
   if (kind && !shown.has(kind)) shown = visible().length > 1 ? shown.add(kind) : new Set([kind])
   document.querySelector('aside').scrollTop = 0
-  history.replaceState(null, '', '#' + id)
   stepper()
 
   render()
@@ -1198,15 +1302,15 @@ const paint = (kind) => {
   for (const g of canvas.querySelectorAll('[data-sloj="' + kind + '"]')) g.setAttribute('opacity', alpha[kind] / 100)
 }
 const updateLayers = createLayerList($('layer-list'), [
-  ['Tačke', 'Uvek su iznad površina.', false, [
-    ...(regional ? [{ id: 'odm', input: 'sloj-odm', name: 'Odmorišta', swatch: 'odm' }] : []),
+  { title: 'Za izabranu pticu', note: 'Menja se kad izabereš drugu pticu.', bird: true, items: [
+    ...(regional ? [{ id: 'odm', input: 'sloj-odm', name: 'Mesta na seobi', swatch: 'odm' }] : []),
+    ...(regional ? [{ id: 'gn', input: 'sloj-gn', name: 'Gnežđenje', swatch: 'gn', surface: true }] : []),
+    { id: 'obs', input: 'sloj-obs', name: 'Posmatranja', swatch: 'obs', surface: true },
+  ] },
+  { title: 'Područja u Srbiji', note: 'Ista su za svaku pticu i crtaju se preko njenih podataka.', items: [
     { id: 'iba', input: 'iba', name: 'Područja važna za ptice (IBA)', swatch: 'iba' },
-  ]],
-  ['Površine', 'Prevuci red da promeniš šta je iznad.', true, [
-    ...(hasAreas ? [{ id: 'zastita', input: 'zastita', name: 'Zaštićena područja', swatch: 'zastita' }] : []),
-    ...(regional ? [{ id: 'gn', input: 'sloj-gn', name: 'Gnežđenje', swatch: 'gn' }] : []),
-    { id: 'obs', input: 'sloj-obs', name: 'Posmatranja', swatch: 'obs' },
-  ]],
+    ...(hasAreas ? [{ id: 'zastita', input: 'zastita', name: 'Zaštićena područja', swatch: 'zastita', surface: true }] : []),
+  ] },
 ], {
   toggle(kind, value) {
     if (kind in nature) {
@@ -1240,8 +1344,9 @@ const updateLayers = createLayerList($('layer-list'), [
 })
 function layerPanel() {
   updateLayers(Object.fromEntries(Object.keys(ALPHA).map((k) => [k, {
-    on: k in nature ? nature[k] : on(k), alpha: alpha[k], available: k in nature || available(k),
-  }])), order)
+    on: k in nature ? nature[k] : layer !== 6 && shown.has(k), alpha: alpha[k], available: k in nature || available(k),
+    why: k === 'gn' ? 'nema karte gnežđenja' : 'nema mesta na seobi iz literature',
+  }])), order, ['Za izabranu pticu', b.n[0]])
 }
 function openLayers(open) {
   $('panel').hidden = !open
@@ -1271,9 +1376,13 @@ $('tabs').onclick = (e) => {
   if (e.target.tagName === 'BUTTON') layerTo(+e.target.value)
 }
 $('sources').onclick = (e) => {
-  const v = e.target.closest('button')?.value
+  const button = e.target.closest('button')
+  const v = button?.value
   if (!v) return
-  source = v
+  // Isključeno dugme samo pokaže zašto. Na telefonu dodir sam ne daje fokus.
+  if (button.ariaDisabled === 'true') return button.focus({ preventScroll: true })
+  if (['count', 'share'].includes(v)) metric = v
+  else [source, bothLater] = [v, false]
   render()
   $('sources').querySelector('[value="' + v + '"]').focus({ preventScroll: true })
 }
@@ -1329,7 +1438,7 @@ const KINDS = [
   ['sve', 'Sve'],
   ['posmatranja', 'Posmatranja', 'k-obs'],
   ['gnezdjenje', 'Gnežđenje', 'k-gn'],
-  ['seobe', 'Odmorišta', 'k-fly'],
+  ['seobe', 'Mesta na seobi', 'k-fly'],
 ]
 const names = Object.keys(GEO.birds).sort(
   (a, z) => groupIndex(a) - groupIndex(z) || GEO.birds[a].n[0].localeCompare(GEO.birds[z].n[0], 'sr-Latn'),
@@ -1361,7 +1470,7 @@ function stepper() {
     '<small>' + esc(scope) + '</small><b>' + (seq.indexOf(id) + 1) + ' od ' + seq.length + '</b>'
   $('where').title = 'Otvori spisak: ' + GROUPS[groupIndex(id)][1]
 }
-// Pri promeni vrste ostaje izabrani sloj (npr. Odmorišta). GPS letovi postoje samo za belu kanju.
+// Pri promeni vrste ostaje izabrani sloj (npr. Mesta na seobi). GPS letovi postoje samo za belu kanju.
 const keptLayer = () => (layer === 6 ? undefined : layer)
 function step(d) {
   const { seq } = sequence()
@@ -1409,7 +1518,7 @@ function badges(k) {
     '<span class="kinds">' +
     (has.posmatranja(k) ? '<i class="k-obs" title="Posmatranja na mapi"></i>' : '') +
     (has.gnezdjenje(k) ? '<i class="k-gn" title="Gnežđenje"></i>' : '') +
-    (has.seobe(k) ? '<i class="k-fly" title="Odmorišta"></i>' : '') +
+    (has.seobe(k) ? '<i class="k-fly" title="Mesta na seobi"></i>' : '') +
     '</span>'
   )
 }
@@ -1444,7 +1553,7 @@ function fill() {
       listPhoto(k) +
       '<span class="nm">' +
       esc(r.n[0]) +
-      (documented(k) ? '' : ' · radni profil') +
+      (documented(k) ? '' : ' · za proveru') +
       '<i>' +
       esc(r.n[1]) +
       '</i></span>' +
@@ -1561,14 +1670,14 @@ $('about').onclick = () => {
   modal(
     '<h2>Kako čitati mapu</h2><p>Podrazumevani izbor obuhvata ' +
       n +
-      ' dokumentovanih profila, uključujući istorijske i unete vrste. Radni profili (' +
+      ' dokumentovanih profila, uključujući istorijske i unete vrste. Vrste za proveru (' +
       (names.length - n) +
-      ') dostupni su preko spiska. Njihove prijave su izvan zbira za pokrivenost.</p>' +
+      ') dostupne su preko spiska. Njihove prijave su izvan zbira za pokrivenost.</p>' +
       '<h3>Sezonske prijave</h3><p>' + gridSource() + ' · RS i XK · 2000–2025. Polja starije mreže su široka ⅓° i visoka ¼° (oko 27 × 28 km). Fina mreža i kalendar mogu se razlikovati po obuhvatu i uparivanju naziva. Boja označava broj prijava u polju, bez interpolacije. Belo označava polja bez prijava u izboru. Prazno polje ne dokazuje odsustvo ptica.</p>' +
       '<p>Proleće traje od marta do maja, leto od juna do jula, jesen od avgusta do novembra, a zima od decembra do februara. Sezone nisu jednake dužine. Ista ptica može biti prijavljena više puta. Iz prijava se ne može utvrditi broj dana posmatranja, trend populacije ili putanja ptica.</p>' +
       '<p>Udeo je broj prijava izabrane dokumentovane vrste podeljen zbirom prijava svih dokumentovanih vrsta u istom polju ili celoj mreži za isti period. Prag za mali uzorak (ispod 20 prijava) je upozorenje, bez procene statističke pouzdanosti.</p>' +
       '<p>Izaberi polje za detalje ili koristi spisak nalaza. Uvećaj mapu za nazive oblasti. Tasteri + i − menjaju razmeru, strelice pomeraju uvećanu mapu, Home vraća početni prikaz.</p>' +
-      (GEO.javno ? '<h3>Gnežđenje i odmorišta</h3><p>Ocene iz Crvene knjige odnose se na celu oblast do 2016. godine. Približni položaji odmorišta potiču iz literature i ne opisuju tačan put pojedinačnih ptica.</p>' : '') +
+      (GEO.javno ? '<h3>Gnežđenje i mesta na seobi</h3><p>Ocene iz Crvene knjige odnose se na celu oblast do 2016. godine. Približni položaji mesta na seobi potiču iz literature i ne opisuju tačan put pojedinačnih ptica.</p>' : '') +
       (privateEdition
         ? '<h3>Lokalno istraživačko izdanje</h3><p>GBIF upiti biraju zapise CC BY ili CC0. Neki izvorni skupovi imaju drugačije uslove. Zbirne rezultate ne distribuirati bez provere skupova. Živi upiti obuhvataju sve ptice u polju i mogu dati različite rezultate.</p>' +
           '<p>Ocene gnežđenja iz Crvene knjige odnose se na presek do 2016. i na čitave oblasti. Lokalni izvori imaju zasebne datume. Satelitski praćene jedinke bele kanje imaju uopštene stanice, bez poznatog toka leta između njih.</p>' +
@@ -1605,7 +1714,7 @@ $('about').onclick = () => {
 $('expand').onclick = async () => {
   if (document.fullscreenElement) await document.exitFullscreen()
   else if (document.fullscreenEnabled) await $('map').requestFullscreen()
-  else window.open('Atlas.html#' + id, '_blank', 'noopener')
+  else window.open('Atlas.html#' + id + query(), '_blank', 'noopener')
 }
 document.addEventListener('fullscreenchange', () => {
   const caption = document.fullscreenElement ? 'Izađi iz celog ekrana' : 'Ceo ekran'
@@ -1614,10 +1723,10 @@ document.addEventListener('fullscreenchange', () => {
   updateView()
 })
 window.addEventListener('hashchange', () => {
-  const key = location.hash.slice(1)
-  if (key !== id && Object.hasOwn(birds, key)) choose(key)
+  const [key, text] = location.hash.slice(1).split('?')
+  if (Object.hasOwn(birds, key) && (key !== id || (text || '') !== query().slice(1))) choose(key, text ? readQuery(text) : undefined)
 })
-const init = location.hash.slice(1)
-if (Object.hasOwn(GEO.birds, init)) choose(init)
+const [init, initQuery] = location.hash.slice(1).split('?')
+if (Object.hasOwn(GEO.birds, init)) choose(init, readQuery(initQuery))
 else choose(birds['PS-0157'] ? 'PS-0157' : names.find(documented) || names[0])
 startMap()

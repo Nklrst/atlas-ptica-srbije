@@ -65,7 +65,7 @@
     if (sharper.disabled) clearInterval(timer)
   }
   function reveal(guess) {
-    if (open || !photo.complete || !photo.naturalWidth) return
+    if (open || !photo?.naturalWidth) return
     clearInterval(timer)
     const seen = fields()
     open = true
@@ -87,8 +87,19 @@
     const text = guess === bird.id ? 'Tako je. Prepoznali ste je iz ' + seen.toLocaleString('sr-Latn') + ' polja.' : guess ? 'Nije ta. Ovo je:' : 'Ovo je:'
     result.replaceChildren(line('p', text), line('h3', bird.name), line('i', bird.latin), document.createElement('br'), link, credit)
   }
+  // Isti dan i ista ptica uvek daju iste odgovore. Inače osvežavanje strane odaje rešenje,
+  // jer se od ponuđenih ponavlja samo tačna.
+  function dice(seed) {
+    return () => {
+      seed = (seed + 0x6d2b79f5) | 0
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+    }
+  }
   function start() {
     clearInterval(timer)
+    const random = dice(turn)
     bird = pool[turn % pool.length]
     level = -1
     open = false
@@ -96,7 +107,7 @@
     // Jedna slična vrsta iz iste grupe i dve druge.
     const other = (test) => {
       const list = pool.filter(b => b !== bird && !picks.includes(b) && test(b))
-      if (list.length) picks.push(list[Math.floor(Math.random() * list.length)])
+      if (list.length) picks.push(list[Math.floor(random() * list.length)])
     }
     const picks = [bird]
     other(b => b.g === bird.g)
@@ -125,7 +136,7 @@
   answers.closest('section').hidden = false
   show.addEventListener('click', () => reveal())
   sharper.addEventListener('click', () => {
-    if (open || !photo.naturalWidth || level === LEVELS.length - 1) return
+    if (open || !photo?.naturalWidth || level === LEVELS.length - 1) return
     clearInterval(timer)
     step()
   })

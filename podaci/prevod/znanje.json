@@ -166,7 +166,6 @@
 "Vrste sa prazninama": "Species with gaps",
 "Procena parova iz": "Pair estimate from",
 "Oblasti gnežđenja": "Breeding areas",
-"Procena brojnosti u bazi postoji za # ovih vrsta, i gotovo sve su iz perioda #–#. Broj parova za ostale gnezdarice dala je knjiga Puzovića i saradnika (#), koju nismo našli na mreži. <1>Preuzmi spisak (CSV)</1>": "The database has a population estimate for {1} of these species, almost all from {2}–{3}. Pair numbers for the other breeding species were given in the book by Puzović et al. ({4}), which we did not find online. <1>Download the list (CSV, in Serbian)</1>",
 "Šta nedostaje celoj zemlji": "What the whole country lacks",
 "<1>Dug niz istih popisa.</1> Popis čestih ptica po evropskom postupku počeo je <2>#. godine</2>. Raniji program, započet #, nije nastavljen. Za pouzdan trend potrebno je mnogo godina na istim mestima.": "<1>A long series of identical counts.</1> The common bird survey using the European method began <2>in {1}</2>. An earlier programme, started in {2}, was not continued. A reliable trend needs many years at the same places.",
 "<1>Otvoreni domaći podaci.</1> Na GBIF-u smo našli tri zbirke ustanova iz Srbije: o insektima, osolikim muvama i orhidejama. Nijednu o pticama. Srbija nije ni <2>članica GBIF-a</2>, za razliku od Hrvatske, Slovenije i Bugarske.": "<1>Open data from Serbia.</1> On GBIF we found three datasets from institutions in Serbia: on insects, hoverflies and orchids. None on birds. Serbia is not <2>a member of GBIF</2> either, unlike Croatia, Slovenia and Bulgaria.",

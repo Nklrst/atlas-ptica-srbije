@@ -1,14 +1,15 @@
-kljuc,naziv,telefon,prikaz,email,vreme,izvor,provereno
-pzzp,Pokrajinski zavod za zaštitu prirode · Novi Sad,+381214896301,021/489-63-01,,radnim danima 8–16 h,https://pzzp.rs/kontakt.html,2026-12-22
-zzps_bg,Zavod za zaštitu prirode Srbije · Beograd,+381112093801,011/209-38-01,beograd@zzps.rs,,https://zzps.rs/kontakt/,2026-12-22
-zzps_nis,Zavod za zaštitu prirode Srbije · Niš,+38118523448,018/523-448,nis@zzps.rs,,https://zzps.rs/kontakt/,2026-12-22
-palic,Zoo vrt Palić · Prihvatilište za divlje životinje,+38124753075,024/753-075,,,https://zoopalic.com/kontakt/,2026-12-22
-beozoo,Beogradski zoološki vrt,+381112624526,011/262-45-26,office@beozoovrt.rs,,https://www.beozoovrt.rs/kontakt/,2026-12-22
-fvm,Fakultet veterinarske medicine · Nastavna bolnica za male životinje,+381628009160,062/800-91-60,,"radnim danima 9–14 i 16–20 h, vikendom 9–14 h",https://www.vet.bg.ac.rs/sr/klinike-i-laboratorije/klinike,2026-12-22
-dzpps_ns,Društvo za zaštitu i proučavanje ptica Srbije · Novi Sad,+381213044925,021/304-49-25,info@pticesrbije.rs,radnim danima 9–17 h,https://pticesrbije.rs/kontakt/,2026-12-22
-dzpps_bg,Društvo za zaštitu i proučavanje ptica Srbije · Beograd,+381665763906,066/576-39-06,info@pticesrbije.rs,ponedeljak–sreda 9–17 h,https://pticesrbije.rs/kontakt/,2026-12-22
-dzpps_nis,Društvo za zaštitu i proučavanje ptica Srbije · Niš,+381603114005,060/311-40-05,info@pticesrbije.rs,radnim danima 9–17 h,https://pticesrbije.rs/kontakt/,2026-12-22
-policija,Policija,192,192,,0–24 h,https://poslednjilet.rs/prijavite-slucaj/,2026-12-22
-inspekcija,Inspekcija za zaštitu životne sredine · Ministarstvo,+381112285090,011/228-50-90,inspekcija@eko.gov.rs,,https://www.ekologija.gov.rs/kontakt/,2026-12-22
-sume,Uprava za šume · šumarska i lovna inspekcija,+381113117637,011/311-76-37,office.sume@minpolj.gov.rs,,https://upravazasume.gov.rs/,2026-12-22
-veterina,Uprava za veterinu · Ministarstvo poljoprivrede,+381112602320,011/260-23-20,vetuprava@minpolj.gov.rs,,https://www.vet.minpolj.gov.rs/,2026-12-22
+kljuc,naziv,telefon,prikaz,email,adresa,vreme,izvor,provereno
+pzzp,Pokrajinski zavod za zaštitu prirode · Novi Sad,+381214896301,021/489-63-01,,,radnim danima 8–16 h,https://pzzp.rs/kontakt.html,2026-12-23
+zzps_bg,Zavod za zaštitu prirode Srbije · Beograd,+381112093801,011/209-38-01,beograd@zzps.rs,,,https://zzps.rs/kontakt/,2026-12-23
+zzps_nis,Zavod za zaštitu prirode Srbije · Niš,+38118523448,018/523-448,nis@zzps.rs,,,https://zzps.rs/kontakt/,2026-12-23
+palic,Zoo vrt Palić · Prihvatilište za divlje životinje,+38124753075,024/753-075,,"Krfska 4, Palić","zoo vrt je otvoren svakog dana od 9 h, zimi do 15 h",https://zoopalic.com/radno-vreme/,2026-12-23
+beozoo,Beogradski zoološki vrt,+381112624526,011/262-45-26,office@beozoovrt.rs,"Mali Kalemegdan 8, Beograd",zoo vrt je otvoren svakog dana 9–17 h,https://www.beozoovrt.rs/kontakt/,2026-12-23
+fvm,Fakultet veterinarske medicine · Nastavna bolnica za male životinje,+381628009160,062/800-91-60,,"Bulevar oslobođenja 18, Beograd","radnim danima 9–14 i 16–20 h, vikendom 9–14 h",https://www.vet.bg.ac.rs/sr/klinike-i-laboratorije/klinike,2026-12-23
+dzpps_ns,Društvo za zaštitu i proučavanje ptica Srbije · Novi Sad,+381213044925,021/304-49-25,info@pticesrbije.rs,,radnim danima 9–17 h,https://pticesrbije.rs/kontakt/,2026-12-23
+dzpps_bg,Društvo za zaštitu i proučavanje ptica Srbije · Beograd,+381665763906,066/576-39-06,info@pticesrbije.rs,,ponedeljak–sreda 9–17 h,https://pticesrbije.rs/kontakt/,2026-12-23
+dzpps_nis,Društvo za zaštitu i proučavanje ptica Srbije · Niš,+381603114005,060/311-40-05,info@pticesrbije.rs,,radnim danima 9–17 h,https://pticesrbije.rs/kontakt/,2026-12-23
+policija,Policija,192,192,,,0–24 h,https://poslednjilet.rs/prijavite-slucaj/,2026-12-23
+inspekcija,Inspekcija za zaštitu životne sredine · Ministarstvo,+381112285090,011/228-50-90,inspekcija@eko.gov.rs,,,https://www.ekologija.gov.rs/kontakt/,2026-12-23
+sume,Uprava za šume · šumarska i lovna inspekcija,+381113117637,011/311-76-37,office.sume@minpolj.gov.rs,,,https://upravazasume.gov.rs/,2026-12-23
+veterina,Uprava za veterinu · Ministarstvo poljoprivrede,+381112602320,011/260-23-20,vetuprava@minpolj.gov.rs,,,https://www.vet.minpolj.gov.rs/kontakt/,2026-12-23
+eds,Elektrodistribucija Srbije · Kontakt centar,0800360300,0800/360-300,,,,https://elektrodistribucija.rs/,2026-12-23

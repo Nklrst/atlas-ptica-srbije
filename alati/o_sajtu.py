@@ -19,7 +19,7 @@ def body(count, numbers):
          numbers['retko'], 'kombinacija polja i meseca ima manje od deset prijava', 'ucestvujte.html#izlet', 'Gde su potrebni posmatrači'),
         ('Beležimo šta nedostaje',
          'Nekim vrstama nedostaje procena brojnosti, nekima mapa gnežđenja, a neke imaju vrlo malo prijava. Prazno mesto označimo i napišemo zašto je prazno.',
-         numbers['bez_mape'], 'redovnih gnezdarica nema mapu gnežđenja, samo kratak opis', 'sta-ne-znamo.html#praznine', 'Koje su to vrste'),
+         numbers['bez_mape'], 'redovnih gnezdarica nema mapu gnežđenja, samo kratak opis', 'sta-ne-znamo.html?spisak=oblasti#praznine', 'Koje su to vrste'),
         ('Otkrivamo greške i objavljujemo ih',
          'Poredimo izvore i proveravamo zbirove. Greške koje nađemo ispravljamo, bilo da su naše ili su došle iz izvora. Ono što ne možemo da ispravimo, opišemo.',
          numbers['ispravke'], 'ispravki sa objašnjenjem šta je bilo pogrešno', 'o-podacima.html#ispravke', 'Šta smo ispravili'))

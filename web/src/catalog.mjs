@@ -16,6 +16,8 @@ export const monthNames =
   'Januar Februar Mart April Maj Jun Jul Avgust Septembar Oktobar Novembar Decembar'.split(' ')
 export const categories = {
   grupa: 'Grupa ptica',
+  velicina: 'Veličina',
+  boja: 'Boja',
   staniste: 'Stanište u celom arealu',
   ishrana: 'Ishrana',
   status: 'Status prisustva',
@@ -61,6 +63,53 @@ export const groups = [
 const other = { key: 'ostalo', name: 'Ostale ptice', hint: '', taxa: [], i: groups.length }
 export const groupOf = (b) =>
   groups.find((g) => g.taxa.includes(b.porodica)) || groups.find((g) => g.taxa.includes(b.red)) || other
+// Veličina u poređenju sa poznatim pticama. Vrsta na granici pripada u obe susedne grupe,
+// jer posmatrač veličinu procenjuje iz daljine. Poslednja vrednost je ptica sa slike.
+export const sizes = [
+  ['Manja od vrapca', 'kraljić, plava senica', 'Cyanistes caeruleus'],
+  ['Kao vrabac', 'zeba, crvendać', 'Passer domesticus'],
+  ['Kao kos', 'čvorak, veliki detlić', 'Turdus merula'],
+  ['Kao golub', 'svraka, vetruška', 'Columba livia'],
+  ['Kao vrana ili patka', 'mišar, veliki galeb', 'Corvus cornix'],
+  ['Kao čaplja ili veća', 'roda, labud, orao', 'Ardea cinerea'],
+].map(([name, hint, cover]) => ({ name, hint, cover }))
+// Granice između grupa: masa u gramima i zbir dužina krila, noge i kljuna u milimetrima.
+const massCuts = [20, 55, 190, 450, 1400]
+const reachCuts = [108, 150, 230, 370, 560]
+const between = (x, cuts, tolerance) =>
+  sizes.map((_, i) => i).filter(
+    (i) => (i === 0 || x * tolerance >= cuts[i - 1]) && (i === cuts.length || x / tolerance < cuts[i]),
+  )
+export function sizeOf(b) {
+  const number = (k) => Number((b.traits[k]?.vrednost || '').replace(',', '.')) || 0
+  const mass = number('masa')
+  const parts = ['krilo', 'pisak', 'kljun'].map(number)
+  if (!mass) return []
+  const found = between(mass, massCuts, 1.3)
+  if (parts.every(Boolean)) {
+    const reach = parts.reduce((n, x) => n + x, 0)
+    // Duga krila i noge čine lakšu pticu naizgled većom (čiopa, galeb), a kratka je ne umanjuju.
+    found.push(...between(reach, reachCuts, 1.12).filter((i) => i > Math.max(...found)))
+    // Bele čaplje i gak su teški kao vrana, ali ih posmatrač poredi sa sivom čapljom.
+    if (groupOf(b).key === 'caplje' && reach > 400) found.push(sizes.length - 1)
+  }
+  return [...new Set(found)].map((i) => sizes[i].name)
+}
+// Boja bilo gde na ptici, i na kljunu i nogama. Opisane su samo česte vrste (podaci/registar/izgled.csv).
+export const colours = [
+  ['Crna', '#1d1f1e'],
+  ['Bela', '#ffffff'],
+  ['Siva', '#9aa09e'],
+  ['Smeđa', '#7a5230'],
+  ['Riđa ili narandžasta', '#d0712a'],
+  ['Crvena', '#c22a26'],
+  ['Žuta', '#f2cd2e'],
+  ['Zelena', '#5d8a3a'],
+  ['Plava', '#3f7fc0'],
+  ['Ružičasta', '#e5a3a8'],
+].map(([name, hex]) => ({ name, hex }))
+// Vrsta bez opisa nema podatak o boji. Zato je to poseban izbor, a ne tiho izostavljanje.
+export const noColour = 'Bez opisa boja'
 export const seasons = { prolece: 'Proleće', leto: 'Leto', jesen: 'Jesen', zima: 'Zima' }
 // Sezone nisu iste dužine: meseci i broj meseci za prosek po mesecu.
 export const seasonMonths = {
@@ -90,6 +139,8 @@ export const cc = {
   NA5a: 'Prvi nalaz u periodu procene',
   NA6a: 'Neredovna na seobi ili zimovanju',
 }
+// Puno ime knjige umesto skraćenice CK.
+export const fullNames = (x) => (x || '').replace(/ CK(?=¹|$)/, ' Crvenoj knjizi')
 export const explain = (x) => (x ? (cc[x.replace('°', '')] || 'Bez procene') + ' (' + x + ')' : '')
 // Šćiban i sar. (2015), Ptice Srbije – kritički spisak vrsta
 export const skOcc = {
@@ -143,17 +194,82 @@ function breedingDifference(b) {
   const sk = b.gnezdjenje_sk?.split(',') || []
   if (!b.g_ck || b.g_ck === '/' || !sk.length) return ''
   if (sk.includes('N') && b.g_ck === 'NA4')
-    return 'SK 2015 ne potvrđuje gnežđenje. CK 2018 daje oznaku NA4, koja obuhvata i moguće gnežđenje.'
+    return 'Kritički spisak 2015 ne potvrđuje gnežđenje. Crvena knjiga 2018 daje oznaku NA4, koja obuhvata i moguće gnežđenje.'
   if (b.g_ck === 'RE' && sk.some((k) => ['G', 'R', 'D'].includes(k)) && !sk.includes('E'))
-    return 'SK 2015 beleži ranije gnežđenje. CK 2018 ocenjuje gnezdeću populaciju kao regionalno iščezlu.'
+    return 'Kritički spisak 2015 beleži ranije gnežđenje. Crvena knjiga 2018 ocenjuje gnezdeću populaciju kao regionalno iščezlu.'
   if (b.g_ck === 'NA6' && sk.some((k) => ['G', 'R'].includes(k)))
-    return 'SK 2015 beleži ranije gnežđenje. CK 2018 navodi moguće gnežđenje.'
+    return 'Kritički spisak 2015 beleži ranije gnežđenje. Crvena knjiga 2018 navodi moguće gnežđenje.'
   return ''
 }
 
 const picks = [
   215, 210, 227, 190, 324, 216, 221, 213, 157, 204, 178, 214, 184, 208, 362, 156, 175, 150, 226, 258,
 ]
+// Prijave po mesecima za redosled. Za osetljive vrste ih nema, a kod beloguza eBird ne razdvaja dve vrste.
+function records(b) {
+  if (b.kalendar?.zasticeno) return null
+  const from = b.kalendar?.spojeno ? b.inat : b.kalendar
+  return months.map((k) => from?.[k] || 0)
+}
+const seasonOf = Object.fromEntries(Object.entries(seasons).map(([k, name]) => [name, seasonIndex[k]]))
+const chosenMonths = (filters) => [
+  ...(filters.mesec || []).map((m) => monthNames.indexOf(m)),
+  ...(filters.sezona || []).flatMap((s) => seasonOf[s] || []),
+]
+// Koliko prijava ima u izabranim mesecima, a bez izbora u celoj godini. -1 znači da se ne zna.
+export function reported(b, filters = {}) {
+  if (!b.monthly) return -1
+  const chosen = chosenMonths(filters)
+  return b.monthly.reduce((n, x, i) => n + (!chosen.length || chosen.includes(i) ? x : 0), 0)
+}
+// Osetljive vrste i beloguze prolaze filter meseca i bez dokaza. To mora da piše uz njih.
+export function unconfirmed(b, filters) {
+  const chosen = chosenMonths(filters)
+  if (!chosen.length || !(b.kalendar?.zasticeno || b.kalendar?.spojeno)) return ''
+  if (chosen.some((i) => b.inat?.[months[i]] > 0)) return ''
+  return b.kalendar.zasticeno
+    ? 'Mesec nije potvrđen · prijave su zaštićene u izvoru'
+    : 'Mesec nije potvrđen · eBird prijave su spojene sa srodnom vrstom'
+}
+// Naziv zbog kog je ptica u rezultatima, ako to nije njen glavni naziv.
+export function foundAs(b, text) {
+  const q = clean(text).replace(/^["„“](.*)["“”]$/, '$1')
+  if (q.length < 2 || Number.isFinite(score(b.names, q))) return ''
+  const words = q.split(' ')
+  return b.synonyms.find((s) => s.key.includes(q))?.name || b.synonyms.find((s) => words.every((w) => s.key.includes(w)))?.name || ''
+}
+
+// Opis izgleda se pretražuje po rečima bez nastavka: „žut stomak“ nalazi i „žutog stomaka“.
+const sameWord = { trbuh: 'stomak', teme: 'kapa', braon: 'smedja', stomach: 'belly', gray: 'grey', beak: 'bill', chest: 'breast' }
+const skipWords = ['ptica', 'ptice', 'pticu', 'boja', 'boje', 'ima', 'bird', 'with', 'the', 'and', 'has']
+const stem = (word) =>
+  (sameWord[word] || word).replace(/^beo$/, 'bel').replace(/(?<=...)(?:ima|ama|og|om|im|ih|oj|em|es|[aeious])$/, '')
+const lookWords = (x) =>
+  clean(x).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !skipWords.includes(w)).map(stem)
+// 8 kad su reči jedna do druge, 8.5 kad su samo u istoj rečenici opisa. Jedna reč nije dovoljna.
+function lookScore(b, q) {
+  const words = lookWords(q)
+  if (words.length < 2) return Infinity
+  let best = Infinity
+  for (const said of b.look) {
+    if (said.some((_, i) => words.every((w, j) => said[i + j]?.startsWith(w)))) return 8
+    if (words.every((w) => said.some((x) => x.startsWith(w)))) best = 8.5
+  }
+  return best
+}
+// Boje se sabiraju: žuta i crna traži pticu koja ima obe. Vrste bez opisa ulaze samo kad se izaberu.
+export function fits(b, key, values) {
+  const own = b.facets[key]
+  if (key !== 'boja') return values.some((v) => own.includes(v))
+  const wanted = values.filter((v) => v !== noColour)
+  return (values.includes(noColour) && own.includes(noColour)) || (wanted.length > 0 && wanted.every((v) => own.includes(v)))
+}
+// Vrste koje ispunjavaju sve osim boje, a boje im nisu opisane.
+export function undescribed(rows, text, filters) {
+  if (!filters.boja?.length || filters.boja.includes(noColour)) return 0
+  return query(rows, text, { ...filters, boja: [noColour] }).length
+}
+
 export function prepare(b) {
   const t = b.traits
   const text = (k) => t[k]?.vrednost || ''
@@ -163,7 +279,7 @@ export function prepare(b) {
   const evidence = ['Crvena knjiga', 'Dodatni nalaz'].includes(b.osnova) ? 'Dokumentovano' : 'Za proveru'
   const geo = []
   if (b.areas.length || b.sites.some((x) => x.sloj === 'g')) geo.push('Navodi o gnežđenju')
-  if (b.sites.some((x) => x.sloj === 'm')) geo.push('Odmorišta seobe u literaturi')
+  if (b.sites.some((x) => x.sloj === 'm')) geo.push('Mesta na seobi u literaturi')
   if (b.sites.some((x) => x.sloj === 'z') || b.seasons.zima) geo.push('Zimski nalazi')
   if (b.tracks.length) geo.push('Satelitsko praćenje')
   if (!geo.length && !Object.keys(b.seasons).length) geo.push('Bez prostornih podataka')
@@ -173,6 +289,8 @@ export function prepare(b) {
   const unknown = b.kalendar?.zasticeno || b.kalendar?.spojeno
   const facets = {
     grupa: [group.name],
+    velicina: sizeOf(b),
+    boja: b.izgled ? b.izgled.boje.map(cap) : [noColour],
     evidence: [evidence],
     geo,
     staniste: split('sredine'),
@@ -181,7 +299,7 @@ export function prepare(b) {
     porodica: one(b.porodica),
     rod: one(b.rod),
     osnova: one(b.osnova),
-    status: one((b.status || '').replace('¹', '')),
+    status: one(fullNames(b.status).replace('¹', '')),
     kretanje: split('kretanje'),
     gnezdo: split('gnezdo'),
     podloga: split('podloga'),
@@ -198,6 +316,7 @@ export function prepare(b) {
   }
   return {
     ...b,
+    status: fullNames(b.status),
     galerija: b.galerija?.length ? b.galerija : [b.portret, b.fotografije].filter(Boolean),
     documented: evidence === 'Dokumentovano',
     difference: breedingDifference(b),
@@ -206,6 +325,11 @@ export function prepare(b) {
     rank: position < 0 ? 999 : position,
     weight: Number(text('masa').replace(',', '.')),
     names: [b.naziv_sr, b.naziv_lat, b.id, b.naziv_ck, b.naziv_sk, b.naziv_domaci, b.naziv_drugi].filter(Boolean).map(clean),
+    synonyms: (b.sinonimi || []).map(([name]) => ({ name, key: clean(name) })),
+    // Reči iz opisa staništa u Srbiji, onako kako piše na kartici.
+    place: [text('staniste_srbija'), shown(text('staniste_srbija'))].map((x) => ' ' + clean(x).replace(/[^a-z0-9]+/g, ' ')),
+    look: b.izgled ? [b.izgled.opis, shown(b.izgled.opis)].flatMap((x) => x.split('.')).map(lookWords) : [],
+    monthly: records(b),
   }
 }
 export function optionsFor(rows) {
@@ -218,6 +342,10 @@ export function optionsFor(rows) {
           ? monthNames
           : k === 'sezona'
             ? Object.values(seasons)
+            : k === 'velicina'
+              ? sizes.map((s) => s.name)
+            : k === 'boja'
+              ? [...colours.map((c) => c.name), noColour].filter((n) => vals.includes(n))
             : k === 'grupa'
               ? [...groups, other].map((g) => g.name).filter((n) => vals.includes(n))
               : vals.sort((x, y) => collate(shown(x), shown(y))),
@@ -235,6 +363,21 @@ export function score(names, q, exact) {
   if (q.split(' ').every((word) => names.some((v) => v.includes(word)))) return 3
   return Infinity
 }
+// Glavni naziv ima prednost, zatim drugi nazivi, pa stanište u Srbiji (samo od početka reči).
+function match(b, q, exact) {
+  const own = score(b.names, q, exact)
+  if (own <= 1) return own
+  const other = score(b.synonyms.map((s) => s.key), q, exact)
+  // Tačan drugi naziv je bolji pogodak od dela tuđeg imena.
+  if (other < 1) return 1.5
+  if (Number.isFinite(own)) return own
+  if (Number.isFinite(other)) return 3 + other
+  if (!exact && q.length > 2 && b.place.some((x) => q.split(' ').every((w) => x.includes(' ' + w)))) return 9
+  return Infinity
+}
+// Da li je ptica u rezultatima zbog opisa izgleda. Tada opis piše i na kartici.
+export const foundByLook = (b, text) =>
+  !Number.isFinite(match(b, clean(text), false)) && Number.isFinite(lookScore(b, clean(text)))
 export function query(rows, text, filters, sort = 'grupa') {
   const raw = clean(text),
     exact = /^["„“].+["“”]$/.test(raw)
@@ -244,19 +387,30 @@ export function query(rows, text, filters, sort = 'grupa') {
     ([key, vals]) => key in categories && Array.isArray(vals) && vals.length,
   )
   const matches = []
+  const passes = (b) => {
+    if ((min || max) && !(b.weight > 0)) return false
+    if ((min && b.weight < Number(min)) || (max && b.weight > Number(max))) return false
+    return tests.every(([k, values]) => fits(b, k, values))
+  }
   for (const b of rows) {
-    if ((min || max) && !(b.weight > 0)) continue
-    if ((min && b.weight < Number(min)) || (max && b.weight > Number(max))) continue
-    if (!tests.every(([k, values]) => values.some((v) => b.facets[k].includes(v)))) continue
-    const priority = score(b.names, q, exact)
+    if (!passes(b)) continue
+    const priority = match(b, q, exact)
     if (Number.isFinite(priority)) matches.push({ b, priority })
   }
+  // Opis izgleda važi tek kad nijedno ime i stanište ne odgovaraju, da „siva čaplja“ ne donese i druge ptice.
+  if (!matches.length && !exact)
+    for (const b of rows) {
+      const priority = passes(b) ? lookScore(b, q) : Infinity
+      if (Number.isFinite(priority)) matches.push({ b, priority })
+    }
   return matches
     .sort(
       ({ b: a, priority: x }, { b: b, priority: y }) =>
         x - y ||
         (sort === 'grupa'
           ? a.group.i - b.group.i
+          : sort === 'prijave'
+          ? reported(b, filters) - reported(a, filters)
           : sort === 'izbor'
           ? a.rank - b.rank
           : sort === 'masa'

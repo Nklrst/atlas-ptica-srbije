@@ -359,9 +359,9 @@ select option {
 #tabs button:hover {
   color: var(--ink);
 }
+/* Bez podataka je tab bleđi, ali iste širine, da se red ne pomera od ptice do ptice. */
 #tabs .empty:not([aria-pressed='true']) {
-  font-weight: 400;
-  font-style: italic;
+  opacity: .62;
 }
 #tabs button[aria-pressed='true'] {
   background: var(--ink);
@@ -419,9 +419,14 @@ select option {
 #legend .fold:hover {
   color: var(--gold);
 }
-#legend.folded > :not(.fold):not(.eyebrow):not(h3) {
+#legend.folded > :not(.fold):not(.eyebrow):not(h3):not(.glance) {
   display: none;
 }
+/* Skupljena legenda zadržava jedan red: šta znače boje. */
+#legend:not(.folded) > .glance {display:none}
+#legend > .glance {margin:4px 0 0;font-size:13px;line-height:1.35}
+#legend .glance .keys {display:flex;flex-wrap:wrap;gap:2px 12px;margin:0}
+#open-profile {display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--gold)}
 /* Ritam legende: 6 px naslov, 10 px unutar celine, 14 px između pasusa, 20 px između celina. */
 #legend h3 {
   margin: 6px 0 0;
@@ -487,6 +492,12 @@ select option {
   border-radius: 3px;
   margin-bottom: 6px;
 }
+.classes i.dot {
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  margin: calc((20px - var(--d)) / 2) auto calc((20px - var(--d)) / 2 + 4px);
+}
 .classes-note {
   margin-top: 2px;
   font-size: 11px;
@@ -534,6 +545,13 @@ select option {
 .keys i.round {
   border-radius: 50%;
   border: 2px solid #fff;
+}
+.keys i.few {
+  border-color: #5b98cb;
+  align-self: center;
+}
+.keys i.few.zero {
+  border-color: #7d898e;
 }
 .keys i.arc {
   height: 3px;
@@ -1407,6 +1425,7 @@ body.loading > :not(#fallback):not(.meni), body:not(.loading) #fallback {
   border-radius: 8px;
 }
 .metrics button:hover { background: #ffffff14; }
+.metrics button:disabled { opacity: .45; cursor: not-allowed; background: none; }
 .metrics button[aria-pressed=true] { background: var(--gold); color: #192922; }
 #legend label, #legend output {
   display: block;
@@ -1499,7 +1518,7 @@ body.compare #globe::after {
 }
 
 /* Izbor vrste i zbirna mapa imaju odvojenu navigaciju. */
-#tabs[hidden], .rich-mode #bird .head, .rich-mode #bird .steps, #panel [hidden] {display:none}
+#tabs[hidden], .rich-mode #bird .head, .rich-mode #bird .steps, .rich-mode #open-profile, #panel [hidden] {display:none}
 .bird-nav {display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 12px}
 #rich-view {white-space:nowrap; font-size:13px; color:var(--gold); font-weight:600; padding:5px 10px; border-radius:20px; background:#ffffff0e}
 #rich-view:hover {background:#ffffff24}
@@ -1531,6 +1550,10 @@ body.compare #globe::after {
   #tabs,#seasons {left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 736px)}
   .rich-mode #seasons {top:calc(14px + var(--meni,0px))}
   .cesium-viewer-bottom {max-width:calc(100vw - 30px)}
+}
+/* Red stoji na sredini slobodnog dela mape, između kartice i alata, pa staju svi tabovi. */
+@media (min-width:1171px) {
+  #tabs,#seasons {left:calc(50% + 145px);max-width:calc(100vw - 460px)}
 }
 @media (min-width:761px) and (max-width:1170px) {
   #tabs,#seasons {max-width:calc(100vw - 166px)}
@@ -1568,7 +1591,7 @@ body.compare #globe::after {
   body.tracking #timeline {bottom:146px}
 }
 .sr-only,.skip:not(:focus) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
-.skip:focus {position:fixed;top:4px;left:4px;z-index:12;background:#152e27;padding:12px}
+.skip:focus {position:fixed;top:4px;left:4px;z-index:80;background:#152e27;padding:12px}
 #search, #group, #iba-list, #kinds button {border-color:#869b95}
 .working {display:flex;align-items:center;gap:8px;min-height:30px;color:var(--ink)}
 .working input {width:20px;height:20px;accent-color:var(--gold);margin:0}
@@ -1656,8 +1679,6 @@ body.choosing #timeline {visibility:hidden}
 }
 
 /* Više slojeva na mapi. */
-#tabs .also {position:relative;color:var(--ink)}
-#tabs .also::after {content:'';position:absolute;right:4px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:var(--gold)}
 #legend .other-layers section {margin:8px 0 10px}
 #legend .other-layers section p {margin:3px 0 6px}
 .open-layer {color:var(--gold);font-weight:600;font-size:14px;min-height:28px;text-align:left}
@@ -1666,3 +1687,13 @@ body.choosing #timeline {visibility:hidden}
 #card .also-here h4 {margin:0 0 4px;font-size:14px}
 #panel .ls-tune input {width:auto}
 #panel #iba-info, #panel #park-note {margin-left:25px}
+
+/* Skupljena legenda na telefonu ima i red sa značenjem boja, pa mapa počinje iznad nje. */
+@media (max-width:760px) and (min-height:551px) {
+  body.collapsed:not(.tracking):has(#legend .glance:not(:empty)) #globe {bottom:228px}
+  body.rich-mode.collapsed:has(#legend .glance:not(:empty)) #globe {bottom:182px}
+}
+@media (max-height:550px) {
+  #legend.folded > .glance {display:none}
+  #open-profile {margin-top:4px;font-size:12px}
+}

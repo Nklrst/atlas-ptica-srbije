@@ -372,6 +372,8 @@ button.more:hover {
 }
 .cover img {
   object-fit: cover;
+  /* Glava je skoro uvek u gornjem delu uspravne fotografije. */
+  object-position: 50% 30%;
   width: 100%;
   height: 100%;
   transition: transform 0.35s ease-out;
@@ -2081,6 +2083,23 @@ iframe {
   color: #245a48;
   font: 600 15px/1.25 var(--font-sans);
 }
+.threat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.8rem;
+  margin: 0.6rem 0;
+  font-size: 0.95rem;
+}
+.threat dt {
+  opacity: 0.75;
+}
+.threat dd {
+  margin: 0;
+}
+.threat dd :is(a, span) {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
 .title .bird-status {
   font-size: 19px;
 }
@@ -2395,6 +2414,12 @@ iframe {
   flex-direction: column-reverse;
   gap: 4px;
 }
+.year-fields span {
+  order: -1;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
 .year-fields i {
   aspect-ratio: 1;
   border-radius: 14%;
@@ -2429,4 +2454,198 @@ iframe {
 }
 ::view-transition-group(*) {
   animation-duration: 0.4s;
+}
+/* Zajednički meni ima z-index 70, pa bi prekrio naslov i dugme za zatvaranje. */
+[data-slot='sheet-overlay'],
+[data-slot='sheet-content'],
+[data-slot='dialog-overlay'],
+[data-slot='dialog-content'] {
+  z-index: 80;
+}
+.alias,
+.caution {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.caution {
+  color: #8a3c15;
+}
+.usual {
+  margin-top: 8px;
+}
+.usual button {
+  display: inline;
+  text-decoration: underline;
+}
+.glossary h3 {
+  margin: 22px 0 4px;
+}
+.glossary dl > div {
+  display: grid;
+  grid-template-columns: minmax(96px, 170px) 1fr;
+  gap: 4px 16px;
+  padding: 9px 0;
+  border-bottom: var(--line);
+}
+.glossary dt {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.glossary dd {
+  margin: 0;
+}
+
+/* „Prepoznaj pticu“: veličina i grupa se biraju sličicom. */
+.identify fieldset,
+.identify details {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.identify legend {
+  font: 580 20px/1.2 var(--font-serif);
+  color: var(--deep);
+  margin-bottom: 8px;
+}
+.identify fieldset .note {
+  margin-bottom: 8px;
+}
+.identify summary {
+  cursor: pointer;
+  min-height: 24px;
+}
+.identify > [data-slot='button'] {
+  grid-column: 1/-1;
+  justify-self: start;
+  min-height: 44px;
+}
+.colours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.colour {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px 6px 8px;
+  border: var(--line);
+  border-radius: 22px;
+  background: white;
+  color: #243a32;
+  font-size: 15px;
+  font-weight: 560;
+}
+.colour i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #0000003d;
+}
+.colour b {
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.colour:hover:not(:disabled) {
+  border-color: #8fb3a1;
+}
+.colour[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+}
+.colour:disabled {
+  opacity: 0.45;
+}
+.identify .undescribed {
+  margin-top: 10px;
+}
+.undescribed button {
+  text-decoration: underline;
+}
+.card-text .look {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.where {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(47%, 150px), 1fr));
+  gap: 8px;
+}
+.tiles.sizes {
+  grid-template-columns: repeat(auto-fit, minmax(min(30%, 150px), 1fr));
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: 10px;
+  background: white;
+  color: #243a32;
+  font-size: 15px;
+  font-weight: 560;
+  line-height: 1.2;
+  text-align: left;
+}
+.tile img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.tile span {
+  padding: 8px 9px 10px;
+}
+.tile small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.tile b {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: #fffffff0;
+  color: var(--deep);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.tile:hover:not(:disabled) {
+  border-color: #8fb3a1;
+}
+.tile[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+  box-shadow: 0 0 0 2px var(--deep);
+}
+.tile[aria-pressed='true'] small {
+  color: #dfeae3;
+}
+.tile:disabled {
+  opacity: 0.45;
+}
+.results-bar {
+  scroll-margin-top: 90px;
+}
+/* Na telefonu mapa mora da stane između dugmadi iznad i legende ispod, da je uvećanje i slojevi ne prekrivaju. */
+@media (max-width: 540px) {
+  .map-column iframe {
+    height: calc(446px + 64vw);
+  }
 }

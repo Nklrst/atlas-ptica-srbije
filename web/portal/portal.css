@@ -2,7 +2,7 @@
 *{box-sizing:border-box}body,figure,h1,h2{margin:0}h1,h2,strong{font-family:Georgia,serif;letter-spacing:-.035em}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:#906326}a:focus-visible,summary:focus-visible,select:focus-visible,.scroll:focus-visible{outline:3px solid #c57b21;outline-offset:3px}
 .wrap{width:min(90%,1260px);margin-inline:auto}
-.skip{position:absolute;top:-5rem}.skip:focus{top:0;background:white;color:var(--ink);z-index:2}
+.skip{position:absolute;top:-5rem}.skip:focus{top:0;padding:.7rem 1rem;background:white;color:var(--ink);z-index:80}
 nav,.tools,footer{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
 nav{font-weight:600;gap:.5rem 1.15rem}nav a,.cta,.sub{text-decoration:none}
 .intro,.two,.stats,.months,dl,.bars li{display:grid;align-items:center}
@@ -12,6 +12,7 @@ h2{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.13;margin:.26em 0 .55em}
 p{max-width:75ch;margin:.65em 0 1.1em}
 small{font-size:.76rem;color:#49675a;font-weight:bold;letter-spacing:.13em;text-transform:uppercase}
 .intro p,.reading>p:first-of-type{font-size:clamp(1rem,1.5vw,1.23rem);color:#425c50}
+.threat{grid-template-columns:auto 1fr;gap:.25rem .9rem;margin:0 0 1.2rem}.threat dt{color:#49675a}.threat dd{margin:0;font-weight:normal}.threat dd span,.threat dd a{font-size:.86rem}
 .cta,.sub{display:inline-block;padding:.8em 1.18em;border-radius:7px;font-weight:600;min-height:44px}
 .cta{background:#19533f;color:white}.cta:hover{background:#25694f;color:white}.sub:hover{text-decoration:underline}
 img{display:block;width:100%;border-radius:16px}figure img{max-height:480px;object-fit:contain;background:var(--pale)}
@@ -63,12 +64,13 @@ details{border-top:1px solid var(--line)}summary{padding:.85em 0;font-weight:bol
 .call{display:flex;flex-direction:column;justify-content:center;min-height:76px;padding:.7rem 1.1rem;border-radius:10px;background:#19533f;color:white;text-decoration:none}
 .call:hover{background:#25694f;color:white}.call b{font-size:1.45rem;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}.call span{font-size:.9rem}
 .call:last-child{background:#8a3318}.call:last-child:hover{background:#a03d1f}
+.steps a[href^="tel"]{display:inline-block;padding:.55rem 0;margin:-.55rem 0;font-weight:700;white-space:nowrap}.hitno{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;margin-top:.7rem;padding:0 1.2rem;border-radius:10px;background:#8a3318;color:#fff;text-decoration:none}.hitno:hover{background:#a03d1f;color:#fff}.hitno b{font-size:1.25rem}
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.cases>div{background:var(--pale);border-radius:10px;padding:1rem}.cases h3{margin-top:0}.cases p{margin-bottom:0;font-size:.95rem}
 .reading .steps li{font-size:1rem;color:var(--ink);margin:.7em 0}.steps{padding-left:1.4rem}
 .dont{background:#fbece5;border-left:4px solid #a5401f;border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin:1.2rem 0}.dont h3{margin-top:0}.dont ul{margin:.3em 0;padding-left:1.2rem}.reading .dont li{font-size:1rem;color:var(--ink)}.dont p{margin-bottom:0}
-.contacts{list-style:none;padding:0}.reading .contacts li{display:grid;gap:.1rem;padding:.7rem 0;margin:0;border-bottom:1px solid var(--line);font-size:.95rem}.contacts .tel{display:inline-block;padding:.35rem 0;font-weight:700;font-size:1.1rem;color:var(--ink);white-space:nowrap}
+.contacts{list-style:none;padding:0}.reading .contacts li{display:grid;gap:.1rem;padding:.7rem 0;margin:0;border-bottom:1px solid var(--line);font-size:.95rem}.contacts .tel{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1.1rem;color:var(--ink);white-space:nowrap}
 .help .species{grid-template-columns:9rem minmax(0,1fr);gap:.9rem 1.2rem;align-items:start}.species dt{font-weight:700}.species dd{font-weight:400}.species dd b{font-weight:700}
-@media(max-width:620px){.cases,.help .species{grid-template-columns:minmax(0,1fr)}.help .species{gap:.2rem}.species dd{margin-bottom:.9rem}.call{padding:.6rem .6rem}.call b{font-size:clamp(.94rem,4.6vw,1.2rem)}.call span{font-size:.8rem}}
+@media(max-width:620px){.cases,.help .species{grid-template-columns:minmax(0,1fr)}.help .species{gap:.2rem}.species dd{margin-bottom:.9rem}.calls{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr))}.call{padding:.6rem .6rem}.call b{font-size:clamp(.94rem,4.6vw,1.2rem)}.call span{font-size:.8rem}}
 @media print{footer,.help nav,.skip{display:none}.call{border:1px solid #000;color:#000!important;background:none!important}}
 .protected{background:#fff6df;border-left:4px solid #b9862c;padding:.6em .8em;color:#3c3320;font-size:.9rem}td.protected{text-align:left;font-style:italic}
 dl{grid-template-columns:1fr 1fr;gap:.5rem}dd{margin:0;font-weight:bold}.reading{max-width:840px;margin:auto}.reading h2{margin-top:1.25em}.reading li{margin:.5em 0}
@@ -86,6 +88,7 @@ th:first-child{min-width:116px;width:116px}footer{gap:.5em}.months{grid-template
 
 /* Izbor izvora. iNaturalist je plav i na mapama. */
 td .inat{display:block;color:#1f568c;font-weight:600}td small.inat{font-size:.78em}
+.shade3 .inat{color:#113a66}:is(.shade4,.shade5) .inat{color:#e3f0ff}
 .metrics:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0}
 .metrics button{font:inherit;font-weight:600;padding:.4em .9em;border:1px solid #98ad9e;border-radius:99px;background:#fff;color:inherit;cursor:pointer}
 .metrics button[aria-pressed=true]{background:#17493c;color:#fff}
@@ -167,6 +170,8 @@ section[tabindex="-1"]:focus{outline:0}
 /* Uzak kadar na telefonu: da ptice ne budu presečene. */
 .doors>:nth-child(2) img{object-position:100% 50%}.doors>:nth-child(3) img{object-position:88% 50%}
 .promise{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;list-style:none;margin:1rem 0 0;padding:0;font-size:.95rem;font-weight:600;color:#33594b}.promise li{display:flex;align-items:center;gap:.5rem;margin:0}.promise li:before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:#b58437}
+/* Na uskom ekranu dugme iz zaglavlja je sklonjeno u meni, pa ulaz stoji i ispod pretrage. */
+.hitna{display:none}@media(max-width:1199px){.hitna{display:block;margin:0 0 1rem}.hitna a{display:inline-flex;align-items:center;min-height:46px;padding:0 1.2rem;border-radius:99px;background:#8a3318;color:#fff;font-weight:600;text-decoration:none}.hitna a:after{content:"→";margin-left:.6rem}.hitna a:hover{background:#a03d1f;color:#fff}}
 .home .about{margin:.6rem 0 0;font-size:.95rem}
 /* Prelaz između strana. Fotografija iste ptice preraste iz jedne strane u drugu. */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(*){animation-duration:.35s}}

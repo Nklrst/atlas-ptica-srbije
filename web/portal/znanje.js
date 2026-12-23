@@ -10,7 +10,7 @@
   // Mali broj prijava ima tri različita značenja, pa ih ne mešamo u jedan spisak.
   const reasons = [
     ['slabo', 'Prijava zaista nedostaje', 'Procena je veća od ' + ZNANJE.retka + ' parova, a prijava je malo. Ptica ima više nego što prijave pokazuju.'],
-    ['nepoznato', 'Ne znamo da li je retka ili neprimećena', 'U bazi nemamo broj parova za poređenje.'],
+    ['nepoznato', 'Ne znamo da li je retka ili neprimećena', 'U bazi nemamo procenu brojnosti za poređenje.'],
     ['malobrojna', 'Malobrojne vrste', 'Procena je najviše ' + ZNANJE.retka + ' parova, pa je malo prijava i očekivano. Crvenokljuna galica i planinski vrabac nemaju nijednu. To nije greška: gnezde se samo visoko na Šar-planini i Prokletijama, gde na eBird stiže malo prijava.'],
   ]
   function heading([, title, text], n) {
@@ -64,6 +64,11 @@
       : rows.map(row)))
     el('vrste').closest('.scroll').scrollTop = 0
   }
-  for (const b of el('filter').children) b.addEventListener('click', () => list(b.value))
-  list('malo')
+  for (const b of el('filter').children) b.addEventListener('click', () => {
+    list(b.value)
+    if (location.protocol !== 'file:') history.replaceState(null, '', '?spisak=' + b.value + location.hash)
+  })
+  // Veza sa brojem „bez mape gnežđenja“ otvara baš taj spisak: ?spisak=oblasti
+  const asked = new URLSearchParams(location.search).get('spisak')
+  list(Object.hasOwn(tests, asked) ? asked : 'malo')
 }

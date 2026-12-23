@@ -1,5 +1,5 @@
 // Mrežne podloge i slojevi za besplatan nekomercijalni portal. Bez izvoza u album.
-// bird: slojevi izabrane ptice iz globus.js { state(), toggle(id, on), alpha(id), layers(id), border(), zoom(id), reset() }.
+// bird: slojevi izabrane ptice iz globus.js { state(), heading(), toggle(id, on), alpha(id), layers(id), border(), zoom(id), reset() }.
 function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
   const get = id => document.getElementById(id)
   const stack = viewer.imageryLayers
@@ -22,8 +22,9 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
     zastita: [wdpa+'/export?bbox={westProjected},{southProjected},{eastProjected},{northProjected}&bboxSR=3857&imageSR=3857&size=512,512&layers=show:0,1&transparent=true&format=png32&f=image',15,
       link('https://www.protectedplanet.net/','UNEP-WCMC i IUCN · Protected Planet')],
   }
-  // Površine od gornje ka donjoj. Tačke i linije su uvek iznad njih, a nazivi iznad svega.
-  const ORDER = ['zastita','svet','vode','gn','obs']
+  // Površine od gornje ka donjoj: prvo one za celu Srbiju, pa slojevi ptice. Tačke i linije su uvek iznad njih, a nazivi iznad svega.
+  const ORDER = ['zastita','vode','svet','gn','obs']
+  const COUNTRY = ['zastita','vode']
   const ALPHA = {prac:100,seobe:100,odm:100,iba:100,zastita:65,svet:85,vode:70,gn:80,obs:80}
   let state = {base:'karta',mute:30,nazivi:true,vode:false,svet:false,zastita:false,iba:false,order:[...ORDER],alpha:{...ALPHA}}
   const toggles = ['nazivi','vode','svet','zastita','iba']
@@ -36,7 +37,8 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
     // Raniji zajednički klizač važio je za podatke o ptici.
     if (Number.isFinite(saved?.opacity)) state.alpha.obs=state.alpha.gn=percent(saved.opacity,5)
     for (const t in ALPHA) if (Number.isFinite(saved?.alpha?.[t])) state.alpha[t]=percent(saved.alpha[t],5)
-    if (Array.isArray(saved?.order) && [...saved.order].sort().join()===[...ORDER].sort().join()) state.order=saved.order
+    if (Array.isArray(saved?.order) && [...saved.order].sort().join()===[...ORDER].sort().join())
+      state.order=[...saved.order.filter(t=>COUNTRY.includes(t)),...saved.order.filter(t=>!COUNTRY.includes(t))]
   } catch {}
   const active = {}
   const errors = new Set()
@@ -125,9 +127,9 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
     pins()
     const rows=bird.state()
     for (const t of ['vode','zastita','iba']) rows[t]={on:state[t]}
-    rows.svet={on:state.svet,hidden:all,available:!!species}
+    rows.svet={on:state.svet,hidden:all,available:!!species,why:'nema svetske karte prijava'}
     for (const t in rows) rows[t].alpha=state.alpha[t]
-    update(rows,state.order)
+    update(rows,state.order,bird.heading())
     get('iba-info').hidden=!state.iba
     get('park-note').hidden=!state.zastita
     for(const el of document.querySelectorAll('[data-base]'))el.setAttribute('aria-pressed',String(el.dataset.base===state.base))
@@ -138,16 +140,16 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
   get('nazivi').onchange=()=>{state.nazivi=get('nazivi').checked;sync()}
   get('mute').oninput=()=>{state.mute=+get('mute').value;sync()}
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
-  const row=(id,name,input,extra)=>({id,name,input:input||'sloj-'+id,swatch:id,extra})
+  const row=(id,name,input,extra)=>({id,name,input:input||'sloj-'+id,swatch:id,extra,surface:ORDER.includes(id)})
   const update=createLayerList(get('layer-list'),[
-    ['Tačke i linije','Uvek su iznad površina.',false,[
-      row('prac','Praćene ptice'),row('seobe','Seobe po regionima'),row('odm','Odmorišta'),
+    {title:'Za izabranu pticu',note:'Menja se kad izabereš drugu pticu.',bird:true,items:[
+      row('prac','Praćene ptice'),row('seobe','Seobe po regionima'),row('odm','Mesta na seobi'),
+      row('svet','Prijave vrste u svetu · GBIF','svet'),row('gn','Gnežđenje'),row('obs','Gde je viđena'),
+    ]},
+    {title:'Područja u Srbiji',note:'Ista su za svaku pticu i crtaju se preko njenih podataka.',items:[
       row('iba','IBA područja Srbije','iba',get('iba-info')),
-    ]],
-    ['Površine','Prevuci red da promeniš šta je iznad.',true,[
-      row('zastita','Zaštićena područja','zastita',get('park-note')),row('svet','Prijave vrste u svetu · GBIF','svet'),
-      row('vode','Plavne zone i bare','vode'),row('gn','Gnežđenje'),row('obs','Gde je viđena'),
-    ]],
+      row('zastita','Zaštićena područja','zastita',get('park-note')),row('vode','Plavne zone i bare','vode'),
+    ]},
   ],{
     toggle(id,on) {
       if (!toggles.includes(id)) return bird.toggle(id,on)

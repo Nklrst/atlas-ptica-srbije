@@ -2,6 +2,7 @@ import React from 'react'
 import { Comparison, Status } from './Comparison'
 import { MapReadout } from './MapReadout'
 import { Life } from './Life'
+import { Threat } from './Threat'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -15,9 +16,9 @@ import { Gallery, PhotoCredit } from './Gallery'
 import { Sound, SoundCredit } from './Sound'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { months, monthNames, explain, cap, skExplain } from './catalog.mjs'
-import { YearFields } from './YearFields'
+import { YearFields, usualMonths } from './YearFields'
 
-const labels = { g: 'Gnežđenje', m: 'Odmorište seobe', z: 'Zima' }
+const labels = { g: 'Gnežđenje', m: 'Mesto na seobi', z: 'Zima' }
 const grades = {
   r: 'Redovno',
   nr: 'Neredovno',
@@ -178,7 +179,7 @@ function Calendar({ b, data }) {
             {source === 'oba'
               ? 'Zeleno je eBird, plavo iNaturalist. Visina stubića prati najjači mesec svakog izvora posebno. Brojeve ne sabiramo.'
               : source === 'inat'
-                ? 'iNaturalist preko GBIF-a · RS i XK · 2000–2025 · nalazi sa fotografijom ili zvukom koje su potvrdili drugi korisnici · CC BY-NC'
+                ? 'iNaturalist preko GBIF-a · RS i XK · 2000–2025 · nalazi sa fotografijom ili zvukom koje su potvrdili drugi korisnici · datum upisuje posmatrač, pa pojedinačan nalaz van sezone može biti greška · CC BY-NC'
                 : 'Samo eBird prijave.'}
           </p>
         </>
@@ -292,6 +293,23 @@ function Geography({ b, data }) {
     </>
   )
 }
+function UsualMonths({ b, data }) {
+  const text = usualMonths(b, data)
+  if (!text) return null
+  const open = () => {
+    const tab = Array.from(document.querySelectorAll<HTMLButtonElement>('.profile-tabs [role=tab]'))[2]
+    tab?.focus({ preventScroll: true })
+    tab?.scrollIntoView({ block: 'start' })
+  }
+  return (
+    <p className="usual">
+      <span>{text}</span>{' '}
+      <button className="source-link" onClick={open}>
+        Po mesecima
+      </button>
+    </p>
+  )
+}
 export function Profile({ b, data, saved, mark, back, favorites, related }) {
   const frame = React.useRef<HTMLIFrameElement>(null)
   const jump = () => {
@@ -342,15 +360,22 @@ export function Profile({ b, data, saved, mark, back, favorites, related }) {
               )}
             </i>
             {b.status?.includes('¹') && (
-              <p className="note">¹ CK uključuje i moguće gnežđenje do 2016.</p>
+              <p className="note">¹ Crvena knjiga (2018) ovde računa i moguće gnežđenje do 2016.</p>
             )}
+            {b.izgled && (
+              <p className="look">
+                <b>Izgled:</b> <span>{b.izgled.opis}</span>
+              </p>
+            )}
+            <Threat b={b} />
+            <UsualMonths b={b} data={data} />
             {b.difference && (
               <p className="difference">
-                {b.difference} SK 2015 ({b.gnezdjenje_sk}) · CK 2018 ({b.g_ck})
+                {b.difference} Kritički spisak ({b.gnezdjenje_sk}) · Crvena knjiga ({b.g_ck})
               </p>
             )}
             {!b.documented && (
-              <p className="difference">Radni profil van dokumentovanog spiska. {b.napomena}</p>
+              <p className="difference">Za proveru: van dokumentovanog spiska. {b.napomena}</p>
             )}
           </div>
           <Gallery photos={b.galerija} name={b.naziv_sr} />
@@ -360,10 +385,12 @@ export function Profile({ b, data, saved, mark, back, favorites, related }) {
             {related.length > 0 && (
               <>
                 <p className="note">
-                  Predlozi iz iste porodice daju prednost istom rodu i bliskoj prosečnoj masi.
+                  {b.slicne
+                    ? 'Prve su vrste koje posmatrači u Evropi na iNaturalist-u najčešće zamene sa ovom. Ako ih je manje od tri, dodate su srodne vrste slične mase.'
+                    : 'Predlozi iz iste porodice daju prednost istom rodu i bliskoj prosečnoj masi.'}{' '}
                   Izgled proveri na fotografijama.
                 </p>
-                <Comparison birds={[b, ...related]} label="Uporedi sa srodnim vrstama" />
+                <Comparison birds={[b, ...related]} label="Uporedi sa sličnim vrstama" />
               </>
             )}
           </div>
@@ -390,6 +417,12 @@ export function Profile({ b, data, saved, mark, back, favorites, related }) {
                 items={[
                   ['Status', (b.status || '').replace('¹', '')],
                   ['Osnova zapisa', b.osnova],
+                  [
+                    'Drugi nazivi',
+                    b.sinonimi && (
+                      <span translate="no">{b.sinonimi.map(([name]) => name).join(', ')}</span>
+                    ),
+                  ],
                   ['Zimski nalazi', b.zimski_nalazi],
                   ['Van gnežđenja', b.van_gnezdjenja],
                   ['Avibase (raniji pregled)', avibase[b.avibase] || b.avibase],
@@ -511,7 +544,8 @@ export function Profile({ b, data, saved, mark, back, favorites, related }) {
             title={'Rasprostranjenost — ' + b.naziv_sr}
           />
           <p className="note">
-            Polja posmatranja pokrivaju oko 27 × 28 km. Izaberi polje ili oznaku za detalje i izvor.
+            Mapa ne pokazuje broj ptica, nego prijave posmatrača. Polje je veliko oko 27 × 28 km. Izaberi ga za
+            detalje i izvor.
           </p>
         </section>
       </div>

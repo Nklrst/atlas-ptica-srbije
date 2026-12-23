@@ -1,4 +1,10 @@
 {
+ "Kod nekih vrsta najduži vek bio je zastareo": "Some species had an outdated maximum age",
+ "Uz evropski rekord stajala je i veća starost iz popisa od 2010, a novije izdanje iste ustanove za tu vrstu navodi manju. Zemlja je izgledala kao mesto nalaza.": "Alongside the European record we showed a higher age from the 2010 list, although the newer edition from the same organisation gives a lower one. The country looked like the place where the bird was found.",
+ "Koristimo izdanje iz 2023. Promena se odnosi na 38 vrsta. Uz rekord piše „Prsten“ i zemlja koja ga je izdala. <1>Kako čitamo životni vek</1>": "We use the 2023 edition. The change affects 38 species. The record now says “Ring from” and the country that issued it. <1>How we read lifespan</1>",
+ "Na nekim fotografijama nije bila ptica": "Some photos did not show a bird",
+ "U galerijama iza naslovne fotografije našli smo leptira, izmet i snimke na kojima se ptica ne vidi. Deo mladih ptica i stranih podvrsta nije bio označen.": "Behind the cover photos we found a butterfly, droppings and shots in which the bird cannot be seen. Some young birds and foreign subspecies were not labelled.",
+ "Pregledali smo sve fotografije. Izostavili smo 12, a uz 67 smo dopisali šta se vidi. Pregled nije radio ornitolog. <1>Kako biramo fotografije</1>": "We looked through all the photos. We removed 12 and added a note on what is shown to 67. The review was not done by an ornithologist. <1>How we choose photos</1>",
  "Za ruševca je pisalo da je nestao posle 1950.": "The Black Grouse was described as lost after 1950.",
  "Preuzeli smo oznaku iz opisa vrste u Kritičkom spisku (2015), iako isti opis kaže da 1940. ptica više nije nađena.": "We had taken the code from the species account in the Critical checklist (2015), although the same account says the bird was no longer found in 1940.",
  "Piše da se gnezdio samo pre 1950, kako stoji u tabeli iste knjige. Opis i tabelu uporedili smo za sve vrste. <1>Pogledaj profil</1>": "It now says the species bred only before 1950, as in the table of the same book. We compared the account and the table for all species. <1>See the profile</1>",
@@ -55,11 +61,15 @@
  "Šta je bilo pogrešno": "What was wrong",
  "Šta još nije provereno": "What has not been checked yet",
  "<1>Opise vrsta nije pregledao ornitolog.</1> Ponašanje i zanimljivosti su sažeti prevod članaka sa engleske Vikipedije, a originalne radove nismo pojedinačno proveravali. <2>Odakle su opisi</2>": "<1>No ornithologist has reviewed the species descriptions.</1> The texts on behaviour and the interesting facts are condensed from English Wikipedia articles, and we have not checked the original papers one by one. <2>Where the descriptions come from</2>",
- "<1>Fotografije iza naslovne.</1> Nismo za svaku proverili uzrast i podvrstu, pa oznaka može da nedostaje.": "<1>Photos after the cover photo.</1> We have not checked the age and subspecies in every one, so a label may be missing.",
  "<1>Zvučni snimci.</1> Nismo preslušali svaki snimak. <2>Kako su izabrani</2>": "<1>Sound recordings.</1> We have not listened to every recording. <2>How they were chosen</2>",
  "<1>Položaj IBA područja.</1> Tačke za 79 međunarodno značajnih područja za ptice su približne i ne pokazuju granice.": "<1>Location of IBAs.</1> The points for 79 Important Bird Areas are approximate and do not show boundaries.",
  "Poznajete ptice?": "Do you know birds?",
  "Pregled makar jednog profila mnogo bi nam značio. Ako nađete grešku, <1>pišite nam</1> šta piše i gde ste našli tačan podatak. Ispravku ćemo upisati u ovaj spisak.": "Reviewing even one profile would mean a lot to us. If you find an error, <1>write to us</1> with what it says and where you found the correct information. We will add the correction to this list.",
  "Zamke u samim podacima": "Pitfalls in the data themselves",
- "Ovo ne možemo da ispravimo sami, jer dolazi iz izvora ili podatak ne postoji. Otvorite svaku stavku za objašnjenje.": "We cannot fix these ourselves, because they come from the sources or the data do not exist. Open each item for an explanation."
+ "Ovo ne možemo da ispravimo sami, jer dolazi iz izvora ili podatak ne postoji. Otvorite svaku stavku za objašnjenje.": "We cannot fix these ourselves, because they come from the sources or the data do not exist. Open each item for an explanation.",
+ "<1>Uzrast i podvrsta na fotografijama.</1> Pregledali smo sve fotografije, ali ne sa ornitologom. Poneka oznaka može da nedostaje.": "<1>Age and subspecies in photos.</1> We looked through all the photos, but not with an ornithologist. A label may still be missing.",
+ "Peškir na dnu kutije za povređenu pticu": "A towel on the bottom of the box for an injured bird",
+ "Pisalo je da na dno kutije mogu novine ili peškir. Ptica se prstima zakači za petlje običnog, frotirskog peškira.": "The page said newspaper or a towel could line the box. A bird's toes catch in the loops of ordinary terry towelling.",
+ "Savet je sada novine ili glatka krpa. Dodato je i kako da zaštitite sebe i šta da uradite noću i vikendom.": "The advice is now newspaper or a smooth cloth. We also added how to protect yourself and what to do at night and at weekends.",
+ "Pogledaj savete": "See the advice"
 }

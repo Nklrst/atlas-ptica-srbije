@@ -14,6 +14,7 @@ EXTRA = IZLAZ/'fotografije/galerija'
 CHOICE = PODACI/'prava/izbor.csv'
 MANIFEST = PODACI/'prava/galerije.json'
 # Zemlja i datum nalaza sa iNaturalista. Napomena upozorava kad ptica ne izgleda kao odrasla ptica u Srbiji.
+# Za nalaze sa naših prostora „polozaj“ kaže da li iNaturalist skriva tačno mesto (polje obscured).
 TAKEN = PODACI/'prava/snimljeno.csv'
 CACHE = RAD/'izbor'
 MNHN = 'MNHN-ZO-2012-171_Numenius_tenuirostris_Vieillot,_1817_Holotype_2.jpg'
@@ -115,6 +116,7 @@ def taken():
 
 def attach(birds):
     places=taken()
+    choices=read_csv(CHOICE)
     obj=json.loads(MANIFEST.read_text(encoding='utf8'))
     require(set(obj['redosled'])==set(birds),'obuhvat galerija')
     used=set()
@@ -123,7 +125,8 @@ def attach(birds):
         base=bird['fotografije']
         require(len(ids)>=2 and ('P' in ids)==('portret' in bird) and len(set(ids))==len(ids),pid)
         if 'portret' in bird:
-            require('0' in ids,pid)
+            # Osnovni snimak sme da izostane samo ako je urednik to zabeležio.
+            require('0' in ids or '0' in choices[pid]['izostavi'].split('|'),pid)
         gallery=[]
         for fid in ids:
             if fid=='0':

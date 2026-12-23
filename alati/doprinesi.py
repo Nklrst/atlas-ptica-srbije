@@ -73,7 +73,8 @@ def load(rows, groups, protected, second):
         found.update(source['dopuna'].get(name, {}))
         counts[at] = {k: n for k, n in found.items() if k in known}
     cells = sorted({c for c, _ in totals})
-    allowed = known - quiet(rows, groups, protected)
+    hush = quiet(rows, groups, protected)
+    allowed = known - hush
     # iNaturalist je sačuvan po sezoni. Ako je vrsta tu već viđena u toj sezoni, nije nepoznata.
     seen_there = {(cell, s, pid) for pid, by in second['polja'].items() for s, cs in by.items() for cell in cs}
     hints = {}
@@ -97,7 +98,7 @@ def load(rows, groups, protected, second):
             picks.sort(key=lambda pid: (-seen[pid] / len(near), -share[pid], pid))
             hints[cell, m] = [(pid, seen[pid], len(near), share[pid], first) for pid in picks]
     inat = {(cell, pid) for cell, _, pid in seen_there}
-    return dict(inat=inat, cells=cells, totals=totals, counts=counts, hints=hints, allowed=allowed, date=source['preuzeto'][:10])
+    return dict(inat=inat, cells=cells, totals=totals, counts=counts, hints=hints, allowed=allowed, quiet=hush, date=source['preuzeto'][:10])
 
 
 def elsewhen(data, cell, pid):
@@ -119,6 +120,16 @@ def shortlist(data, cell, m):
 def places():
     with (GEO / 'mesta.csv').open(encoding='utf-8') as f:
         return [(r['naziv'], float(r['lon']), float(r['lat'])) for r in csv.DictReader(f)]
+
+
+def check_origin(data, taken, sounds):
+    """Uz vrstu za koju tražimo da se mesto ne objavljuje izvor slike ili glasa ne sme da pokaže mesto kod nas."""
+    ours = ('Srbija', 'Kosovo i Metohija')
+    shown = [(pid, fid) for (pid, fid), r in taken.items() if r['drzava'] in ours and r['polozaj'] != 'skriven']
+    shown += [(r['id'], r['putanja']) for r in sounds if r['drzava'] in ours]
+    wrong = [x for x in shown if x[0] in data['quiet']]
+    if wrong:
+        raise ValueError(f'Prijava osetljive vrste sa otvorenim mestom: {wrong}')
 
 
 def attach_places(data, fields):
@@ -238,8 +249,8 @@ def teaser(data, outline, missing):
         for c in inner(data) for f in [data['fields'][c]])
     facts = (
         (almost_empty(data), 'kombinacija polja i meseca ima manje od deset prijava', 'ucestvujte.html#izlet', 'Gde su potrebni posmatrači'),
-        (without_map(missing), 'redovnih gnezdarica nema mapu gnežđenja, samo kratak opis', 'sta-ne-znamo.html#praznine', 'Koje su to vrste'),
-        (sum(not m['procena'] for m in missing), 'redovnih gnezdarica, većinom čestih, nema procenu broja parova u ovoj bazi', 'sta-ne-znamo.html#ponoviti', 'Šta vredi ponoviti'))
+        (without_map(missing), 'redovnih gnezdarica nema mapu gnežđenja, samo kratak opis', 'sta-ne-znamo.html?spisak=oblasti#praznine', 'Koje su to vrste'),
+        (sum(not m['procena'] for m in missing), 'redovnih gnezdarica, većinom čestih, nema procenu brojnosti u ovoj bazi', 'sta-ne-znamo.html#ponoviti', 'Šta vredi ponoviti'))
     items = ''.join(f'<li><b>{n}</b><span>{text}</span>{link(url, label + " →")}</li>' for n, text, url, label in facts)
     return f"""<section id="neznanje" class="unknown"><div><h2>Šta još ne znamo o pticama Srbije</h2>
 <p>Atlas pokazuje i rupe u podacima, da se zna gde trud istraživača i posmatrača najviše vredi.</p>
@@ -269,11 +280,11 @@ def body(data, outline):
         ('Zabeležite pticu',
          'Slikajte je ili snimite glas. Slika ne mora da bude lepa, dovoljno je da se ptica vidi. Ne prilazite gnezdu.'),
         ('Otvorite nalog',
-         f'''Na sajtu {link('https://www.inaturalist.org/signup', 'iNaturalist')} ili u njihovoj aplikaciji. Za dete mlađe od 13 godina {link('https://help.inaturalist.org/en/support/solutions/articles/151000216150-how-can-i-make-an-account-for-my-child-who-is-under-13-years-of-age-', 'nalog otvara roditelj')}.'''),
+         f'''Na sajtu {link('https://www.inaturalist.org/signup', 'iNaturalist')} ili u njihovoj aplikaciji. Za dete mlađe od 13 godina {link('https://help.inaturalist.org/en/support/solutions/articles/151000216150-how-can-i-make-an-account-for-my-child-who-is-under-13-years-of-age-', 'nalog otvara roditelj')}, uz proveru karticom od 1 USD.'''),
         ('Dodajte snimak',
          f'''Jedna prijava je jedna ptica ili jedno jato iste vrste. Više slika iste ptice stavite u istu prijavu. {link('https://help.inaturalist.org/en/support/solutions/articles/151000197160', 'Uputstvo za aplikaciju')} je na engleskom.'''),
         ('Proverite datum i mesto',
-         'Treba da stoji kada i gde ste videli pticu, a ne gde ste sada. Ako je u blizini gnezdo, izaberite skriveno mesto (Obscured).'),
+         'Treba da stoji kada i gde ste videli pticu, a ne gde ste sada. Oboje vide svi. Kod kuće, škole ili gnezda izaberite skriveno mesto (Obscured), jer iNaturalist ne skriva sam svaku retku vrstu.'),
         ('Upišite vrstu',
          'Ako je ne znate, upišite samo „Aves“, što znači ptice. Drugi će predložiti vrstu. Kada se dovoljno njih složi, prijava dobija oznaku „Research Grade“.'),
         ('Proverite licencu',
@@ -311,7 +322,11 @@ def body(data, outline):
 <aside class="aha"><h3>Pridružite se Atlasu na iNaturalistu</h3><p>Projekat {link(PROJECT, 'Atlas ptica Srbije')} okuplja prijave ptica iz cele Srbije na jednom mestu. Vaše ulaze same, i ako se ne pridružite. Ako se pridružite, na prijavi se vidi oznaka projekta.</p></aside></div>
 <ol class="steps">{steps}</ol></section>
 
-<section id="pet-minuta" tabindex="-1"><h2>Imate pet minuta</h2><div class="help two-up">
+<section id="pet-minuta" tabindex="-1"><h2>Imate pet minuta</h2>
+<aside class="aha" id="javno"><h3>Pre nego što pošaljete</h3><ul class="rules">
+<li><b>Mesto i vreme vide svi.</b> Na iNaturalistu možete da izaberete skriveno mesto (Obscured). Na eBird-u tačku ne možete da sakrijete, samo {link('https://ebird.org/news/privacy-in-ebird-and-how-to-protect-your-data', 'ime ili celu listu')}. Ako ne želite da se vidi gde živite, ptice za eBird beležite u parku, a ne u dvorištu.</li>
+<li><b>Gnezdo i noćište ne otkrivajte.</b> Oba servisa sama skrivaju samo neke retke vrste. Za eBird sačekajte da ptice odu, pa listu pošaljite {link('https://support.ebird.org/en/support/solutions/articles/48000803210-sensitive-species-in-ebird', 'bez tačnog mesta')}, na primer samo sa imenom parka.</li>
+<li><b>eBird nije za mlađe od 13 godina.</b> Tako pišu {link('https://www.birds.cornell.edu/home/terms-of-use/', 'pravila korišćenja')}. Kada ptice beležite sa detetom, listu pošaljite sa svog naloga.</li></ul></aside><div class="help two-up">
 <article><h3>Prepoznali ste pticu</h3><p>Upišite je u {link('https://ebird.org/', 'eBird')}. Nalog i aplikacija su besplatni. Od tih podataka nastaju mape i kalendar na ovom sajtu.</p></article>
 <article><h3>Imate fotografiju ili snimak</h3><p>Pošaljite ih na iNaturalist, i kada niste sigurni koja je ptica. {link('#posaljite', 'Pogledajte kako')}, korak po korak.</p></article>
 <article><h3>Imate beležnicu ili tabelu</h3><p>Stare beleške vrede ako imaju vrstu, datum i mesto. {link('kontakt.html#podaci', 'Pišite nam')} šta imate, a dogovorićemo se kako da ih sačuvamo.</p></article>
@@ -319,7 +334,7 @@ def body(data, outline):
 </div></section>
 
 <section id="izlet" tabindex="-1"><h2>Gde su potrebni posmatrači</h2>
-<p>Izaberite mesto i mesec. Što je polje bleđe, to je manje prijava ptica u tom mesecu, u zbiru za 26 godina. Od {slots} kombinacija polja i meseca, <b>{empty}</b> ima manje od deset prijava.</p>
+<p>Izaberite mesto i mesec. Što je polje bleđe, to je manje prijava ptica u tom mesecu, u zbiru za 26 godina. Od {slots} kombinacija polja i meseca, <b>{empty}</b> ima manje od deset prijava. Računamo samo polja kojima je bar polovina površine u obuhvatu mape. Ostala su oivičena isprekidanom linijom.</p>
 <div class="tools"><label>Mesto <select id="mesto" translate="no"><option value="">—</option>{options}</select></label></div>
 <div class="gapmap"><div><svg id="mapa" role="img" aria-label="Mapa prijava po poljima za izabrani mesec. Isti podaci su u CSV datoteci."></svg><ul class="scale" id="skala"></ul></div>
 <div id="kartica"><h3 id="naslov"></h3><div class="count" aria-live="polite"><p id="stanje"></p><p id="prosek"></p></div>
@@ -333,6 +348,7 @@ def body(data, outline):
 <h3>Pre nego što krenete</h3>
 <ul class="rules"><li><b>Upišite sve vrste koje prepoznate</b>, i vrapca i vranu. Tek takva lista govori i šta nije bilo tu.</li>
 <li><b>Upišite i ako je bilo malo ptica.</b> Obilazak sa tri vrste u praznom polju vredi više od stote liste sa istog jezera.</li>
+<li><b>Tačno mesto gnezda i noćišta ne upisujte</b>, ni na eBird. {link('#javno', 'Šta je javno i šta servis skriva')}</li>
 <li><b>Ostanite na putevima i stazama.</b> Za privatno zemljište tražite dozvolu, a uz državnu granicu proverite pravila kod policije.</li>
 <li><b>Bujanovac: opasnost od mina.</b> U ovoj opštini još ima {link('https://arhiva.czrs.gov.rs/lat/minska-situacija.php', 'površina sumnjivih na mine')}. Raspitajte se lokalno pre izlaska i ne skrećite sa puta. Isto uradite i na Kosovu i Metohiji.</li></ul></section>
 

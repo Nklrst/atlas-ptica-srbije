@@ -14,6 +14,7 @@ from shapely.geometry import box, shape
 
 from portal_ebird import SEASONS, keys, read_extra
 from putanje import GEO, PODACI, ROOT
+from zivot import oblik
 
 WEB = ROOT / 'web' / 'portal'
 EBIRD = '4fa7b334-ce0d-4e88-aaae-2e0c138d049e'
@@ -74,7 +75,8 @@ def grid(geo):
 def count_text(e):
     low, high = e['min'], num(int(e['max']))
     text = f'najviše {high}' if not low else high if low == e['max'] else f'{num(int(low))}–{high}'
-    return text + (' odraslih ptica' if e['jedinica'] == 'odrasle jedinke' else '')
+    # Jedinica stoji u svakom redu, jer za neke vrste izvor broji odrasle ptice, a ne parove.
+    return text + ' ' + ('odraslih ptica' if e['jedinica'] == 'odrasle jedinke' else oblik(int(e['max']), 'par', 'para', 'parova'))
 
 
 def gaps(rows, geo, protected):
@@ -262,7 +264,7 @@ def body(rows, src, fields, missing, tracks, years, protected, geo_regions):
 {corrections()}
 <h3 id="neprovereno">Šta još nije provereno</h3>
 <ul class="rules"><li><b>Opise vrsta nije pregledao ornitolog.</b> Ponašanje i zanimljivosti su sažeti prevod članaka sa engleske Vikipedije, a originalne radove nismo pojedinačno proveravali. {link('podaci.html#zivot', 'Odakle su opisi')}</li>
-<li><b>Fotografije iza naslovne.</b> Nismo za svaku proverili uzrast i podvrstu, pa oznaka može da nedostaje.</li>
+<li><b>Uzrast i podvrsta na fotografijama.</b> Pregledali smo sve fotografije, ali ne sa ornitologom. Poneka oznaka može da nedostaje.</li>
 <li><b>Zvučni snimci.</b> Nismo preslušali svaki snimak. {link('podaci.html#zvuci', 'Kako su izabrani')}</li>
 <li><b>Položaj IBA područja.</b> Tačke za 79 međunarodno značajnih područja za ptice su približne i ne pokazuju granice.</li></ul>
 <aside class="aha"><h3>Poznajete ptice?</h3><p>Pregled makar jednog profila mnogo bi nam značio. Ako nađete grešku, {link('kontakt.html#greska', 'pišite nam')} šta piše i gde ste našli tačan podatak. Ispravku ćemo upisati u ovaj spisak.</p></aside></section>
@@ -285,11 +287,11 @@ def body(rows, src, fields, missing, tracks, years, protected, geo_regions):
 
 <section id="praznine" tabindex="-1"><h2>Za koje gnezdarice nam nedostaju podaci?</h2>
 <p>Proverili smo {len(missing)} vrsta koje Šćiban i sar. (2015) vode kao redovne gnezdarice. Spisak pokazuje šta nedostaje <b>u ovoj bazi</b>. Neki od ovih podataka postoje u knjigama, beležnicama ili zatvorenim bazama, ali ih nismo našli u otvorenom obliku.</p>
-<p><b>Malo prijava ne znači uvek da je vrsta slabo istražena.</b> Neke ptice su retke, pa je i prijava malo. Zato pored broja prijava stoji i broj parova.</p>
+<p><b>Malo prijava ne znači uvek da je vrsta slabo istražena.</b> Neke ptice su retke, pa je i prijava malo. Zato pored broja prijava stoji i procena brojnosti.</p>
 <div class="seg" id="filter" role="group" aria-label="Vrsta praznine"><button type="button" value="malo">Manje od {FEW} prijava <b>{few}</b></button><button type="button" value="procena">Bez procene brojnosti <b>{no_estimate}</b></button><button type="button" value="oblasti">Bez mape gnežđenja <b>{no_area}</b></button><button type="button" value="zasticeno">Zaštićeno u izvoru <b>{hidden}</b></button></div>
-<div class="scroll gaps" tabindex="0" role="region" aria-label="Vrste sa prazninama"><table><thead><tr><th scope="col">Vrsta</th><th scope="col">eBird prijave, 2000–2025.</th><th scope="col">Koliko parova se gnezdi</th><th scope="col">U koliko oblasti se gnezdi, od {len(geo_regions)}</th></tr></thead><tbody id="vrste"></tbody></table></div>
-<p class="note">„Zaštićeno“ znači da eBird namerno ne deli prijave te vrste. „Spojeno“ znači da GBIF njene prijave ne razdvaja od srodne vrste. Broj parova i oblasti su iz Crvene knjige (stanje do 2016), a „cela Srbija“ iz Kritičkog spiska.</p>
-<p class="note">Broj parova u bazi postoji za {len(missing) - no_estimate} ovih vrsta, uglavnom ugroženih, i gotovo sve procene su iz perioda 2008–2013. Ostale su većinom česte vrste. Njihov broj parova dala je knjiga Puzovića i saradnika (2015), koju nismo našli na mreži. <a href="praznine-vrste.csv" download>Preuzmi spisak (CSV)</a></p>
+<div class="scroll gaps" tabindex="0" role="region" aria-label="Vrste sa prazninama"><table><thead><tr><th scope="col">Vrsta</th><th scope="col">eBird prijave, 2000–2025.</th><th scope="col">Procena brojnosti na gnežđenju</th><th scope="col">U koliko oblasti se gnezdi, od {len(geo_regions)}</th></tr></thead><tbody id="vrste"></tbody></table></div>
+<p class="note">„Zaštićeno“ znači da eBird namerno ne deli prijave te vrste. „Spojeno“ znači da GBIF njene prijave ne razdvaja od srodne vrste. Procena brojnosti i oblasti su iz Crvene knjige (stanje do 2016), a „cela Srbija“ iz Kritičkog spiska.</p>
+<p class="note">Procena brojnosti u bazi postoji za {len(missing) - no_estimate} ovih vrsta, uglavnom ugroženih, i gotovo sve su iz perioda 2008–2013. Izvor najčešće broji parove, a ponekad odrasle ptice. Ostale su većinom česte vrste. Njihove procene dala je knjiga Puzovića i saradnika (2015), koju nismo našli na mreži. <a href="praznine-vrste.csv" download>Preuzmi spisak (CSV)</a></p>
 <p>Gde i kog meseca nedostaju prijave svih ptica pokazuje mapa {link("ucestvujte.html#izlet", "Gde su potrebni posmatrači")}. <a href="pokrivenost-polja.csv" download>Preuzmi polja po sezonama (CSV)</a></p></section>
 
 <section id="zemlja" tabindex="-1"><h2>Šta nedostaje celoj zemlji</h2>
@@ -377,7 +379,7 @@ def build(dst, rows, geo, tracks, years, protected, version, shell):
               [[f['id'], round(f['lon'], 4), f['lat'], round(f['lon'] + 1 / 3, 4), f['lat'] + .25, f['udeo'],
                 '; '.join(f['oblasti']), *f['n'], *f['v'], version] for f in fields])
     write_csv(dst / 'praznine-vrste.csv',
-              ['id', 'naziv_sr', 'naziv_lat', 'prijave_ebird', 'procena_parova', 'period_procene', 'gnezdjenje_po_oblastima', 'izdanje'],
+              ['id', 'naziv_sr', 'naziv_lat', 'prijave_ebird', 'procena_brojnosti', 'period_procene', 'gnezdjenje_po_oblastima', 'izdanje'],
               [[m['id'], m['ime'], m['lat'], 'zaštićeno u izvoru' if m['zasticeno'] else
                 'spojeno sa drugom vrstom' if m['prijave'] is None else m['prijave'],
                 m['broj'], m['procena'], 'cela Srbija' if m['cela'] else '; '.join(f'{name} {n}' for name, n in m['oblasti']),

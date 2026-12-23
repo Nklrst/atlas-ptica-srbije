@@ -23,5 +23,6 @@ def sadrzaj():
 <p class="note">Vašu adresu koristimo samo da vam odgovorimo i ne objavljujemo je.</p>
 <aside class="dont"><h2>Povređena ptica, trovanje ili krivolov?</h2><p>Ne pišite ovde, jer poruku možda nećemo videti na vreme. <a href="pomoc.html">Pogledajte koga da pozovete</a>.</p></aside>
 <section id="nalazi"><h2>Videli ste pticu?</h2>
-<p>Pojedinačna viđenja ne šaljite nama. Upišite ih na <a href="https://ebird.org/">eBird</a> ili <a href="https://www.inaturalist.org/">iNaturalist</a>. Tamo ostaju trajno sačuvana, a sa pravom licencom stižu i do ovog sajta. <a href="ucestvujte.html">Učestvujte u istraživanju</a></p></section></article>
+<p>Pojedinačna viđenja ne šaljite nama. Upišite ih na <a href="https://ebird.org/">eBird</a> ili <a href="https://www.inaturalist.org/">iNaturalist</a>. Tamo ostaju trajno sačuvana, a sa pravom licencom stižu i do ovog sajta. <a href="ucestvujte.html">Učestvujte u istraživanju</a></p>
+<p>Mesto i vreme prijave tamo vide svi. <a href="ucestvujte.html#javno">Pročitajte pre nego što pošaljete</a>.</p></section></article>
 <script src="kontakt.js" defer></script>"""

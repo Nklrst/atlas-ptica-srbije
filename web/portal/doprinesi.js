@@ -46,6 +46,9 @@
     li.append(make('i', undefined, { class: 'k' + i }), label)
     el('skala').append(li)
   })
+  const rim = make('li')
+  rim.append(make('i', undefined, { class: 'rim' }), 'manje od pola polja je u obuhvatu, ne računamo ga')
+  el('skala').append(rim)
 
   const bars = MONTHS.map((name, i) => {
     const b = make('button', undefined, { type: 'button', value: i })

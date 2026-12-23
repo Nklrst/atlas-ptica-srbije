@@ -21,7 +21,7 @@ S3 = 'https://inaturalist-open-data.s3.amazonaws.com/photos/'
 INAT = 'https://www.inaturalist.org/'
 SAJT = {'BB': 'CC BY 4.0', 'AV': 'CC BY 4.0', 'NE': 'javno dobro',
         'ANAGE': 'CC BY 3.0', 'SH18': 'CC0 1.0', 'WIKI': 'CC BY-SA 4.0',
-        'EOX': 'CC BY-NC-SA 4.0', 'EOX-MAP': 'EOX Maps', 'WDPA': 'nekomercijalni prikaz',
+        'IUCN': 'CC BY 4.0', 'EOX': 'CC BY-NC-SA 4.0', 'EOX-MAP': 'EOX Maps', 'WDPA': 'nekomercijalni prikaz',
         'NASA': 'NASA Earth', 'IBA-RS': 'urednički prikaz',
         'NATDA': 'CC BY 4.0', 'OFM': 'stil i ODbL', 'OSM': 'ODbL 1.0', 'JRC': 'Copernicus',
         'CESIUM': 'Apache-2.0 i druge', 'MAPLIBRE': 'BSD-3-Clause i druge'}

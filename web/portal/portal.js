@@ -4,6 +4,19 @@ const months = 'januar februar mart april maj jun jul avgust septembar oktobar n
 const fmt = n => n.toLocaleString('sr-Latn')
 const base = months.map((_, i) => PTICE.reduce((n, b) => n + b.m[i], 0))
 const secondBase = months.map((_, i) => PTICE.reduce((n, b) => n + b.i[i], 0))
+// Izbor u padajućim listama stoji u adresi, pa ga čuvaju dugme „nazad“, podeljena veza i drugi jezik.
+const chosen = new URLSearchParams(location.search)
+function restore(id) {
+  const value = chosen.get(id)
+  if ([...byId(id).options].some(o => o.value === value)) byId(id).value = value
+}
+function remember(id, usual) {
+  const query = new URLSearchParams(location.search)
+  if (byId(id).value === usual) query.delete(id)
+  else query.set(id, byId(id).value)
+  // Stranica otvorena iz fascikle ne sme da menja upit u adresi.
+  if (location.protocol !== 'file:') history.replaceState(null, '', location.pathname + (query.size ? '?' + query : '') + location.hash)
+}
 function render() {
   const share = byId('mera').value === 'share'
   const source = byId('izvor').value
@@ -23,7 +36,7 @@ function render() {
   const table = byId('grid')
   table.replaceChildren()
   for (const b of selected) {
-    const tr = table.insertRow()
+    let tr = table.insertRow()
     const heading = document.createElement('th')
     heading.scope = 'row'
     const link = document.createElement('a')
@@ -35,20 +48,25 @@ function render() {
       wide(tr, 'Zaštićeno u izvoru · eBird ne deli prijave ove osetljive vrste za Srbiju')
       continue
     }
-    if (b.sp && source !== 'inat') {
+    // Spojene su samo eBird prijave. iNaturalist razlikuje ove dve vrste, pa njegov red ostaje.
+    const merged = b.sp && source !== 'inat'
+    if (merged) {
       wide(tr, 'Spojeno sa srodnom vrstom · GBIF ne razdvaja eBird prijave ove dve beloguze')
-      continue
+      if (source === 'ebird') continue
+      heading.rowSpan = 2
+      tr = table.insertRow()
     }
+    const shown = merged ? layers.slice(1) : layers
     months.forEach((month, i) => {
       const cell = tr.insertCell()
       const n = b[field][i]
-      cell.className = 'shade' + (n ? Math.ceil(5 * Math.sqrt(value(n, i)/peak)) : 0)
+      cell.className = 'shade' + (n && !merged ? Math.ceil(5 * Math.sqrt(value(n, i)/peak)) : 0)
       const title = []
-      layers.forEach(([name, key, sum], k) => {
+      shown.forEach(([name, key, sum], k) => {
         const count = b[key][i], x = value(count, i, sum)
         const text = !count ? '–' : !share ? fmt(count) : x < 0.01 ? '<0,01' : x.toFixed(2).replace('.', ',')
         const line = document.createElement(k ? 'small' : 'span')
-        if (k || source === 'inat') line.className = 'inat'
+        if (key === 'i') line.className = 'inat'
         line.textContent = text
         cell.append(line)
         title.push(name + ' ' + fmt(count) + ' od ' + fmt(sum[i]) + ' prijava' + (share && count ? ', ' + text + '%' : ''))
@@ -65,7 +83,11 @@ function render() {
   total.forEach(n => tr.insertCell().textContent = fmt(n))
 }
 byId('grupa').value = String(PTICE.find(b => b.id === 'PS-0215').g)
-for (const id of ['grupa','mera','izvor']) byId(id).addEventListener('change',render)
+for (const id of ['grupa','mera','izvor']) {
+  const usual = byId(id).value
+  restore(id)
+  byId(id).addEventListener('change', () => { remember(id, usual); render() })
+}
 render()
 const statusButtons = [...document.querySelectorAll('[data-status]')]
 for (const btn of statusButtons) btn.addEventListener('click', () => {
@@ -79,6 +101,7 @@ for (const row of PTICE) {
   if (GODINE.birds[row.id]) selector.add(new Option(row.name, row.id))
 }
 selector.value = 'PS-0282'
+restore('vrsta')
 function annual() {
   const table = byId('years')
   table.replaceChildren()
@@ -106,9 +129,9 @@ function annual() {
     line.insertCell().textContent = all ? fmt(total) : '–'
     line.insertCell().textContent = fmt(all)
   }
-  byId('period').textContent = 'Tamnije polje označava više prijava unutar izabrane vrste. Crtica označava da nema prijava bilo koje ptice u izboru. Preuzeto ' + GODINE.end.slice(0,10) + '.'
+  byId('period').textContent = 'Tamnije polje označava više prijava unutar izabrane vrste. Nula znači da ove vrste nema među prijavama, iako je neko tada prijavio druge ptice. Crtica znači da tada nema prijava nijedne ptice. Preuzeto ' + GODINE.end.slice(0,10) + '.'
 }
-selector.addEventListener('change',annual)
+selector.addEventListener('change', () => { remember('vrsta', 'PS-0282'); annual() })
 annual()
 
 const groupMeasures = byId('grupa-mera')
@@ -172,5 +195,7 @@ function chart() {
   })
   buttons[0][0].click()
 }
-groupMeasures.addEventListener('change',chart)
+const usualGroup = groupMeasures.value
+restore('grupa-mera')
+groupMeasures.addEventListener('change', () => { remember('grupa-mera', usualGroup); chart() })
 chart()

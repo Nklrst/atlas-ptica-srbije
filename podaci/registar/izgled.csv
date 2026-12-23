@@ -1,0 +1,109 @@
+id,naziv_lat,opis,boje,clanak,revizija,datum
+PS-0002,Anser anser,Velika sivosmeđa guska sa narandžastim ili ružičastim kljunom i ružičastim nogama.,bela; siva; smeđa; riđa ili narandžasta; ružičasta,Greylag goose,1391087101,2026-12-12
+PS-0012,Cygnus olor,"Ceo beo, sa narandžastim kljunom i crnim ispupčenjem na čelu. Mlade ptice su sivosmeđe, sa sivim kljunom.",crna; bela; siva; smeđa; riđa ili narandžasta,Mute swan,1390676687,2026-12-10
+PS-0020,Spatula querquedula,Mužjak: smeđa glava sa širokom belom prugom iznad oka i sivi bokovi. Ženka: smeđa i prošarana.,crna; bela; siva; smeđa; riđa ili narandžasta; plava,Garganey,1387260047,2026-11-23
+PS-0021,Spatula clypeata,"Vrlo širok kljun nalik na kašiku. Mužjak: zelena glava, bele grudi i riđi bokovi. Ženka: smeđa i prošarana.",crna; bela; smeđa; riđa ili narandžasta; zelena; plava,Northern shoveler,1387344016,2026-11-23
+PS-0022,Mareca strepera,"Mužjak: siv, sa crnim zadnjim delom tela. Ženka: smeđa i prošarana. Oboje imaju belo polje na krilu.",crna; bela; siva; smeđa; riđa ili narandžasta,Gadwall,1392303537,2026-12-19
+PS-0024,Anas platyrhynchos,"Mužjak: zelena glava, bela ogrlica, smeđe grudi i žut kljun. Ženka: smeđa i prošarana. Oboje imaju plavo polje na krilu.",crna; bela; siva; smeđa; riđa ili narandžasta; žuta; zelena; plava,Mallard,1392523180,2026-12-20
+PS-0026,Anas crecca,Mužjak: kestenjasta glava sa širokom zelenom prugom preko oka i sivo telo. Ženka: smeđa i prošarana. Među najmanjim našim patkama.,crna; bela; siva; smeđa; riđa ili narandžasta; žuta; zelena,Eurasian teal,1387259984,2026-11-23
+PS-0029,Aythya ferina,"Mužjak: riđa glava, crne grudi i svetlosivo telo. Ženka: sivosmeđa, bez jasnih šara.",crna; siva; smeđa; riđa ili narandžasta,Common pochard,1386474562,2026-11-18
+PS-0031,Aythya nyroca,"Tamnoriđa patka sa belim podrepkom. Mužjak ima belo oko, a ženka tamno.",crna; bela; smeđa; riđa ili narandžasta,Ferruginous duck,1377646246,2026-09-30
+PS-0032,Aythya fuligula,"Mužjak: crn sa belim bokovima, žutim okom i čuperkom na potiljku. Ženka: tamnosmeđa.",crna; bela; siva; smeđa; žuta,Tufted duck,1386484889,2026-11-18
+PS-0047,Phasianus colchicus,"Mužjak: bakarnoriđe telo, zelena glava, crvena koža oko oka i vrlo dug rep. Ženka: smeđa i prošarana.",crna; bela; smeđa; riđa ili narandžasta; crvena; žuta; zelena,Common pheasant,1391487068,2026-12-14
+PS-0050,Columba livia,"Sivo telo, vrat zelenog i ljubičastog sjaja, dve crne pruge na krilu i crvene noge. Gradski mogu da budu i beli, smeđi ili šareni.",crna; bela; siva; smeđa; crvena; zelena; ružičasta,Rock dove,1391443700,2026-12-14
+PS-0052,Columba palumbus,"Sivo telo, ružičaste grudi i bela mrlja sa obe strane vrata. U letu bela pruga na krilu. Mlade ptice nemaju belu mrlju.",bela; siva; žuta; zelena; ružičasta,Common wood pigeon,1391320357,2026-12-13
+PS-0053,Streptopelia turtur,"Riđkasta krila sa crnim mrljama, siva glava i crno-bele crtice na vratu. Crvene noge.",crna; bela; siva; smeđa; riđa ili narandžasta; crvena; ružičasta,European turtle dove,1386477091,2026-11-18
+PS-0055,Streptopelia decaocto,"Svetla, sivkastosmeđa, sa uskom crnom crtom na zadnjoj strani vrata. Crvene noge.",crna; bela; siva; smeđa; crvena; ružičasta,Eurasian collared dove,1389580406,2026-12-04
+PS-0060,Cuculus canorus,"Siva leđa i glava, a stomak beo sa tankim tamnim prugama. Dug rep. Neke ženke su riđe sa prugama.",crna; bela; siva; smeđa; riđa ili narandžasta; žuta,Common cuckoo,1389889431,2026-12-06
+PS-0063,Apus apus,"Cela tamna, sa dugim uskim krilima u obliku srpa. Grlo je malo svetlije. Skoro uvek je u letu.",crna; bela; smeđa,Common swift,1386475065,2026-11-18
+PS-0068,Gallinula chloropus,"Tamna, sa crvenim kljunom žutog vrha i crvenim čelom. Bela crta na boku, belo ispod repa i žutozelene noge.",crna; bela; siva; smeđa; crvena; žuta; zelena,Common moorhen,1386474402,2026-11-18
+PS-0069,Fulica atra,"Cela crna, sa belim kljunom i belim čelom. Mlade ptice su sivlje, sa svetlim grudima.",crna; bela; siva,Eurasian coot,1386693217,2026-11-20
+PS-0075,Himantopus himantopus,"Izuzetno duge ružičaste noge, crna krila, belo telo i tanak crn kljun.",crna; bela; smeđa; crvena; ružičasta,Black-winged stilt,1386602876,2026-11-19
+PS-0085,Vanellus vanellus,"Duga tanka ćuba, crne grudi, beo stomak i tamna leđa zelenog sjaja. U letu široka, zaobljena krila.",crna; bela; smeđa; riđa ili narandžasta; zelena,Northern lapwing,1386481694,2026-11-18
+PS-0102,Actitis hypoleucos,"Sivosmeđa leđa i beo stomak, sa belim uvojkom ispred krila. Stalno klati zadnji deo tela.",bela; siva; smeđa; žuta,Common sandpiper,1386474929,2026-11-18
+PS-0103,Tringa ochropus,"Vrlo tamna leđa i beo stomak. U letu krila su odozdo crna, a iznad repa je velika bela mrlja.",crna; bela; siva; smeđa; zelena,Green sandpiper,1392926841,2026-12-23
+PS-0105,Tringa glareola,"Smeđa leđa sa svetlim tačkama, beo stomak i duge žućkaste noge. Svetla crta iznad oka.",bela; smeđa; žuta,Wood sandpiper,1387584434,2026-11-24
+PS-0128,Chroicocephalus ridibundus,"Leti tamnosmeđa glava, a zimi bela sa tamnom tačkom iza oka. Belo telo, svetlosiva krila, crven kljun i noge.",crna; bela; siva; smeđa; crvena,Black-headed gull,1391307345,2026-12-13
+PS-0133,Larus cachinnans,"Beo, sa sivim leđima, malim tamnim okom i dugim tankim kljunom. Vrlo sličan morskom galebu, ali ima bleđe noge.",crna; bela; siva; smeđa; žuta; ružičasta,Caspian gull,1375723505,2026-09-19
+PS-0135,Larus michahellis,"Bela, sa sivim leđima, žutim nogama i crvenom tačkom na žutom kljunu. Mlade ptice su smeđe i prošarane.",crna; bela; siva; smeđa; crvena; žuta,Yellow-legged gull,1387754447,2026-11-25
+PS-0141,Chlidonias hybrida,"Leti crna kapa, beli obrazi, sivo telo i crven kljun. Zimi svetlija, sa belim čelom. Kratko račvast rep.",crna; bela; siva; smeđa; crvena,Whiskered tern,1389219624,2026-12-02
+PS-0147,Tachybaptus ruficollis,"Mali i zdepast. Leti taman sa riđim obrazima i vratom, a zimi svetlosmeđ sa tamnijim leđima.",crna; smeđa; riđa ili narandžasta; žuta,Little grebe,1363715964,2026-07-11
+PS-0150,Podiceps cristatus,Leti crna ćuba i riđi čuperci oko lica. Dug beo vrat i ružičast kljun. Zimi bela glava sa tamnom kapom.,crna; bela; siva; smeđa; riđa ili narandžasta; ružičasta,Great crested grebe,1387510209,2026-11-24
+PS-0156,Ciconia nigra,"Crna sa belim stomakom, crvenim kljunom i dugim crvenim nogama.",crna; bela; smeđa; crvena; zelena,Black stork,1386471418,2026-11-18
+PS-0157,Ciconia ciconia,"Bela, sa crnim zadnjim delom krila, crvenim kljunom i dugim crvenim nogama.",crna; bela; crvena,White stork,1392758591,2026-12-22
+PS-0158,Microcarbo pygmaeus,"Tamna, crnosmeđa, sa smeđom glavom, kratkim kljunom i dugim repom. Mnogo manja od velikog vranca.",crna; smeđa,Pygmy cormorant,1382066237,2026-10-26
+PS-0159,Phalacrocorax carbo,"Cela tamna, gotovo crna, sa golom žutom kožom kod kljuna. Dug vrat i kljun povijen na vrhu.",crna; bela; smeđa; žuta; zelena,Great cormorant,1386477465,2026-11-18
+PS-0164,Nycticorax nycticorax,"Zdepasta čaplja crne kape i leđa, sivih krila i belog stomaka. Crveno oko. Mlade ptice su smeđe sa svetlim tačkama.",crna; bela; siva; smeđa; crvena; žuta,Black-crowned night heron,1386471742,2026-11-18
+PS-0165,Egretta garzetta,"Cela bela, sa crnim kljunom, crnim nogama i žutim stopalima. Mnogo manja od velike bele čaplje.",crna; bela; žuta,Little egret,1386479154,2026-11-18
+PS-0166,Ardeola ralloides,"Mala, zdepasta čaplja žućkastosmeđih leđa. Kada poleti, vide se bela krila.",bela; smeđa; riđa ili narandžasta; žuta; zelena,Squacco heron,1385815657,2026-11-15
+PS-0168,Ardea alba,"Cela bela i krupna, sa crnim nogama i stopalima. Kljun je žut, a u proleće tamniji.",crna; bela; žuta,Great egret,1390754607,2026-12-10
+PS-0169,Ardea cinerea,"Siva leđa, beo vrat sa crnim crtama i crna pruga iznad oka. Duge noge i dug žućkast kljun.",crna; bela; siva; smeđa; žuta,Grey heron,1392570981,2026-12-20
+PS-0170,Ardea purpurea,"Riđ vrat sa crnim prugama, tamnosiva leđa i dug žućkast kljun. Tamnija i vitkija od sive čaplje.",crna; siva; smeđa; riđa ili narandžasta; žuta,Purple heron,1388825694,2026-11-30
+PS-0188,Accipiter nisus,"Mužjak: siva leđa i riđe pruge na stomaku. Ženka: veća, sivosmeđa, sa tamnim prugama na belom. Žute noge i dug rep.",bela; siva; smeđa; riđa ili narandžasta; žuta; plava,Eurasian sparrowhawk,1387609751,2026-11-24
+PS-0190,Circus aeruginosus,"Ženka: tamnosmeđa sa žućkastom glavom. Mužjak: smeđe telo, siva krila sa crnim vrhovima i siv rep.",crna; siva; smeđa; riđa ili narandžasta; žuta,Western marsh harrier,1386485153,2026-11-18
+PS-0196,Haliaeetus albicilla,"Ogromna i smeđa, sa svetlijom glavom, krupnim žutim kljunom i kratkim belim repom. Mladoj ptici su kljun i rep tamni.",crna; bela; smeđa; žuta,White-tailed eagle,1388665919,2026-11-29
+PS-0198,Buteo buteo,"Smeđa, a stomak od tamnog do skoro belog. Okrugla glava, široka krila i kratak rep sa tankim prugama. Žute noge.",bela; smeđa; žuta,Common buzzard,1392431052,2026-12-19
+PS-0207,Athene noctua,"Mala smeđa sova posuta belim tačkama, sa žutim očima i belim obrvama. Nema ušne čuperke.",bela; siva; smeđa; žuta,Little owl,1387387717,2026-11-23
+PS-0208,Strix aluco,"Krupna okrugla glava bez ušnih čuperaka i tamne oči. Smeđa ili siva, sa prugama na stomaku.",crna; bela; siva; smeđa; riđa ili narandžasta,Tawny owl,1390230137,2026-12-08
+PS-0210,Asio otus,"Smeđa prugasta sova sa dugim ušnim čupercima, narandžastim očima i riđim licem.",crna; siva; smeđa; riđa ili narandžasta; žuta,Long-eared owl,1386479215,2026-11-18
+PS-0213,Upupa epops,"Riđkasto telo, crno-bela prugasta krila, velika ćuba kao lepeza i dug povijen kljun.",crna; bela; smeđa; riđa ili narandžasta; ružičasta,Common hoopoe,1386681009,2026-11-19
+PS-0214,Merops apiaster,"Šarena: smeđa kapa i leđa, žuto grlo i plavozelen stomak. Dug, tanak i povijen kljun.",crna; smeđa; riđa ili narandžasta; žuta; zelena; plava,European bee-eater,1386476792,2026-11-18
+PS-0215,Alcedo atthis,"Plava leđa jarkog sjaja, narandžast stomak i dug kljun. Bela mrlja na vratu i crvene noge.",crna; bela; riđa ili narandžasta; crvena; zelena; plava,Common kingfisher,1386474299,2026-11-18
+PS-0219,Dendrocoptes medius,"Crna i bela, sa crvenom kapom i ružičastim podrepkom. Tanke tamne crte na bokovima, a crna šara ne dodiruje kljun.",crna; bela; crvena; žuta; ružičasta,Middle spotted woodpecker,1387661070,2026-11-25
+PS-0221,Dendrocopos major,"Crna i bela, sa velikom belom mrljom na ramenu i crvenim podrepkom. Mužjak ima crven potiljak, a mlada ptica crvenu kapu.",crna; bela; crvena,Great spotted woodpecker,1392533757,2026-12-20
+PS-0222,Dendrocopos syriacus,"Crna i bela, sa velikom belom mrljom na ramenu i ružičastim podrepkom. Obraz je više beo nego kod velikog detlića. Mužjak ima crven potiljak.",crna; bela; crvena; ružičasta,Syrian woodpecker,1383636485,2026-11-03
+PS-0223,Dryobates minor,"Mali kao vrabac, crn i beo, sa belim prugama preko leđa. Nema crveno ispod repa. Mužjak ima crvenu kapu.",crna; bela; smeđa; crvena,Lesser spotted woodpecker,1386478885,2026-11-18
+PS-0225,Picus viridis,"Zelena leđa, žućkast stomak, crvena kapa i crno oko oka. U letu žut donji deo leđa.",crna; crvena; žuta; zelena,Eurasian green woodpecker,1386476165,2026-11-18
+PS-0226,Dryocopus martius,"Cela crna, velika kao vrana. Mužjak ima crvenu kapu, a ženka crvenu mrlju samo na potiljku.",crna; bela; crvena,Black woodpecker,1386471514,2026-11-18
+PS-0228,Falco tinnunculus,"Riđa leđa sa crnim tačkama i dug rep. Mužjak ima sivu glavu i rep, a ženka smeđe sa prugama. Žute noge.",crna; siva; smeđa; riđa ili narandžasta; žuta; plava,Common kestrel,1392743766,2026-12-21
+PS-0232,Falco subbuteo,"Tamnosiva leđa, belo grlo sa crnim brkom, prugast stomak i riđe butine. Duga uska krila.",crna; bela; siva; riđa ili narandžasta; žuta,Eurasian hobby,1386476190,2026-11-18
+PS-0237,Oriolus oriolus,"Mužjak: jarko žut sa crnim krilima. Ženka: zelenkasta, sa svetlim prošaranim stomakom.",crna; bela; crvena; žuta; zelena,Eurasian golden oriole,1386476116,2026-11-18
+PS-0238,Lanius collurio,"Mužjak: siva glava, crna maska preko oka, riđa leđa i ružičaste grudi. Ženka: smeđa, bez crne maske.",crna; bela; siva; smeđa; riđa ili narandžasta; ružičasta,Red-backed shrike,1386482777,2026-11-18
+PS-0243,Garrulus glandarius,"Ružičastosmeđe telo, plava mrlja na krilu, crna crta uz kljun i crn rep.",crna; bela; smeđa; riđa ili narandžasta; plava; ružičasta,Eurasian jay,1386476233,2026-11-18
+PS-0244,Pica pica,"Crna sa belim stomakom i ramenima, vrlo dug rep. Izbliza zeleni i ljubičasti sjaj na krilima i repu.",crna; bela; zelena; plava,Eurasian magpie,1391613790,2026-12-15
+PS-0248,Coloeus monedula,Crna sa sivim potiljkom i svetlim okom. Kratak kljun.,crna; bela; siva,Western jackdaw,1391450165,2026-12-14
+PS-0249,Corvus frugilegus,Cela crna sa plavičastim sjajem. Odrasloj ptici je koža oko korena kljuna siva i gola.,crna; siva; plava,Rook (bird),1388841265,2026-11-30
+PS-0250,Corvus cornix,"Sivo telo, a crna glava, krila i rep. Crni kljun i noge.",crna; siva,Hooded crow,1392455963,2026-12-20
+PS-0251,Corvus corax,"Ceo crn, sa krupnim kljunom i čupavim perjem na grlu. U letu rep ima oblik klina.",crna,Common raven,1390739129,2026-12-10
+PS-0252,Periparus ater,"Crna glava, beli obrazi i velika bela mrlja na potiljku. Siva leđa i svetlosmeđ stomak.",crna; bela; siva; smeđa; plava,Coal tit,1386473820,2026-11-18
+PS-0255,Poecile palustris,"Sjajna crna kapa, malo crno na bradi, beli obrazi, sivosmeđa leđa i prljavobeo stomak.",crna; bela; siva; smeđa,Marsh tit,1387158084,2026-11-22
+PS-0257,Cyanistes caeruleus,"Plava kapa, beli obrazi sa tamnom crtom kroz oko i žut stomak. Plava krila i rep.",crna; bela; žuta; zelena; plava,Eurasian blue tit,1389150088,2026-12-02
+PS-0258,Parus major,"Žut stomak sa crnom prugom po sredini, crna glava i beli obrazi. Zelenkasta leđa. Ženki je pruga uža.",crna; bela; žuta; zelena; plava,Great tit,1391122728,2026-12-12
+PS-0261,Alauda arvensis,"Smeđa i prugasta, sa kratkom ćubom i svetlim stomakom. U letu se vide bele ivice repa.",bela; siva; smeđa,Eurasian skylark,1391491738,2026-12-14
+PS-0276,Acrocephalus arundinaceus,"Jednobojna smeđa leđa, svetao stomak, jak kljun i svetla crta iznad oka. Najkrupniji trstenjak, a viđa se u trsci.",bela; smeđa; žuta,Great reed warbler,1386477578,2026-11-18
+PS-0282,Hirundo rustica,"Sjajna tamnoplava leđa, riđe čelo i grlo, svetao stomak. Dug račvast rep sa tankim krajevima.",crna; bela; riđa ili narandžasta; crvena; plava,Barn swallow,1386456959,2026-11-18
+PS-0283,Delichon urbicum,Tamnoplava leđa i beo stomak. Od seoske laste je razlikuje bela mrlja iznad repa.,crna; bela; plava,Western house martin,1386485125,2026-11-18
+PS-0292,Phylloscopus collybita,"Sitna, smeđezelena leđa, prljavobeo do žućkast stomak, kratka svetla crta iznad oka i tamne noge.",crna; bela; smeđa; žuta; zelena,Common chiffchaff,1390455279,2026-12-09
+PS-0294,Aegithalos caudatus,"Okruglo belo i ružičasto telo, crna leđa, sitan kljun i rep duži od tela.",crna; bela; siva; ružičasta,Long-tailed tit,1392835957,2026-12-22
+PS-0295,Sylvia atricapilla,"Siva ptica sa malom kapom: mužjaku je crna, a ženki riđesmeđa.",crna; siva; smeđa; riđa ili narandžasta,Eurasian blackcap,1390432839,2026-12-09
+PS-0304,Curruca communis,"Belo grlo i riđe ivice na krilima. Mužjak ima sivu glavu, a ženka smeđu.",bela; siva; smeđa; riđa ili narandžasta; ružičasta,Common whitethroat,1370535713,2026-08-21
+PS-0305,Regulus regulus,"Sitan i okrugao, zelenkastih leđa, sa žutom prugom na temenu oivičenom crnim. Dve bele pruge na krilu.",crna; bela; riđa ili narandžasta; žuta; zelena,Goldcrest,1391122941,2026-12-12
+PS-0309,Sitta europaea,"Plavosiva leđa, crna crta kroz oko i narandžast stomak. Često silazi niz stablo glavom nadole.",crna; bela; siva; riđa ili narandžasta; plava,Eurasian nuthatch,1386476317,2026-11-18
+PS-0312,Nannus troglodytes,"Sitna, okrugla, riđesmeđa ptica sa tankim tamnim prugama. Kratak rep drži uspravno.",smeđa; riđa ili narandžasta,Eurasian wren,1386476741,2026-11-18
+PS-0314,Sturnus vulgaris,"Crn sa zelenim i ljubičastim sjajem, zimi posut belim tačkama. U proleće žut kljun. Mlade ptice su sivosmeđe.",crna; bela; siva; smeđa; žuta; zelena; plava; ružičasta,Common starling,1392062821,2026-12-17
+PS-0317,Turdus viscivorus,"Sivosmeđa leđa, a svetle grudi i stomak posuti krupnim okruglim crnim tačkama. Veći od drozda pevača.",crna; bela; siva; smeđa; žuta,Mistle thrush,1388665884,2026-11-29
+PS-0318,Turdus philomelos,"Smeđa leđa, a svetle grudi i stomak posuti sitnim tamnim tačkama. Ružičaste noge.",crna; bela; smeđa; žuta; ružičasta,Song thrush,1392976888,2026-12-23
+PS-0320,Turdus merula,"Mužjak: ceo crn, sa narandžastožutim kljunom i žutim prstenom oko oka. Ženka: tamnosmeđa.",crna; smeđa; riđa ili narandžasta; žuta,Common blackbird,1392757819,2026-12-21
+PS-0321,Turdus pilaris,"Siva glava, smeđa leđa, crn rep i prošarane žućkaste grudi. Zimi dolazi u jatima.",crna; bela; siva; smeđa; riđa ili narandžasta; žuta,Fieldfare,1387515697,2026-11-24
+PS-0323,Muscicapa striata,"Sivosmeđa leđa i beličast stomak, sa tankim crticama na kapi i grudima. Sedi uspravno i hvata insekte u letu.",bela; siva; smeđa,Spotted flycatcher,1392754262,2026-12-21
+PS-0324,Erithacus rubecula,"Narandžasto lice i grudi, smeđa leđa i beličast stomak. Mlade ptice su smeđe i tačkaste.",bela; siva; smeđa; riđa ili narandžasta; crvena,European robin,1391952717,2026-12-16
+PS-0326,Luscinia megarhynchos,"Jednobojna smeđa leđa, riđkast rep i svetao stomak.",bela; smeđa; riđa ili narandžasta,Common nightingale,1392866577,2026-12-22
+PS-0333,Phoenicurus phoenicurus,"Mužjak: siva leđa, belo čelo, crno grlo i narandžaste grudi. Ženka: sivosmeđa. Oboje imaju riđ rep, kojim trepere.",crna; bela; siva; smeđa; riđa ili narandžasta,Common redstart,1386474752,2026-11-18
+PS-0334,Phoenicurus ochruros,"Mužjak: tamnosiv do crn. Ženka: sivosmeđa. Oboje imaju riđ rep, kojim često zatrepere.",crna; bela; siva; smeđa; riđa ili narandžasta; crvena,Black redstart,1385510925,2026-11-13
+PS-0338,Saxicola rubicola,"Mužjak: crna glava, bela mrlja na vratu i narandžaste grudi. Ženka: smeđa glava i bleđe grudi.",crna; bela; smeđa; riđa ili narandžasta,European stonechat,1387259995,2026-11-23
+PS-0347,Passer domesticus,"Mužjak: siva kapa, crno grlo i kestenjasta leđa sa crnim prugama. Ženka: smeđa i siva, bez crnog grla.",crna; siva; smeđa; riđa ili narandžasta,House sparrow,1388096376,2026-11-26
+PS-0349,Passer montanus,"Kestenjasta kapa, beli obrazi sa crnom mrljom i crno grlo. Smeđa leđa. Mužjak i ženka su isti.",crna; bela; siva; smeđa; riđa ili narandžasta,Eurasian tree sparrow,1390516643,2026-12-09
+PS-0352,Motacilla cinerea,"Siva leđa, žuto ispod repa i vrlo dug rep koji klati. Mužjaku je grlo u proleće crno.",crna; bela; siva; žuta,Grey wagtail,1387887606,2026-11-25
+PS-0353,Motacilla flava,"Žut stomak, zelenkasta leđa i dug rep koji klati. Mužjaku je glava siva ili crna. Ženka je bleđa.",crna; bela; siva; smeđa; žuta; zelena,Western yellow wagtail,1386485173,2026-11-18
+PS-0355,Motacilla alba,"Siva leđa, belo lice, crna kapa i crne grudi. Dug crno-beli rep, koji stalno klati. Zimi je grlo belo.",crna; bela; siva,White wagtail,1392244467,2026-12-18
+PS-0362,Fringilla coelebs,"Mužjak: plavosiva kapa, riđe lice i grudi. Ženka: sivosmeđa. Oboje imaju dve bele pruge na krilu.",crna; bela; siva; smeđa; riđa ili narandžasta; plava; ružičasta,Eurasian chaffinch,1389931778,2026-12-06
+PS-0364,Coccothraustes coccothraustes,"Vrlo krupan kljun, narandžastosmeđa glava, crno oko kljuna i bela pruga na krilu.",crna; bela; siva; smeđa; riđa ili narandžasta; ružičasta,Hawfinch,1387569803,2026-11-24
+PS-0367,Pyrrhula pyrrhula,"Crna kapa, debeo crn kljun, siva leđa i belo iznad repa. Mužjak ima crvene grudi, a ženka sivosmeđe.",crna; bela; siva; smeđa; riđa ili narandžasta; crvena; ružičasta,Eurasian bullfinch,1391124247,2026-12-12
+PS-0368,Chloris chloris,"Zelena ptica sa žutim u krilu i repu, jakog kljuna. Ženka je bleđa i smeđa na leđima.",siva; smeđa; žuta; zelena,European greenfinch,1386476882,2026-11-18
+PS-0370,Linaria cannabina,"Mužjak: siva glava, smeđa leđa, a u proleće crveno čelo i grudi. Ženka: smeđa, sa crticama na grudima.",bela; siva; smeđa; riđa ili narandžasta; crvena,Common linnet,1386474336,2026-11-18
+PS-0374,Carduelis carduelis,"Crveno lice, crno-bela glava i žuta pruga na crnom krilu. Mlade ptice nemaju crveno lice.",crna; bela; smeđa; crvena; žuta,European goldfinch,1391125097,2026-12-12
+PS-0375,Serinus serinus,Sitna žutozelena ptica sa tamnim prugama i kratkim kljunom. Mužjaku su lice i grudi jarko žuti.,crna; bela; siva; smeđa; žuta; zelena,European serin,1386477017,2026-11-18
+PS-0380,Emberiza calandra,"Krupna, sivosmeđa i prugasta, sa jakim svetlim kljunom. Rep je jednobojan. Mužjak i ženka su slični.",bela; siva; smeđa; žuta,Corn bunting,1391390006,2026-12-14
+PS-0382,Emberiza cirlus,"Mužjak: žuta glava sa crnom crtom kroz oko i crnim grlom. Ženka: smeđa i prugasta, slična ženki žutovoljke.",crna; smeđa; riđa ili narandžasta; žuta; zelena,Cirl bunting,1386473761,2026-11-18
+PS-0383,Emberiza citrinella,"Mužjak: žuta glava i stomak, riđ donji deo leđa. Ženka: bleđa, sa više pruga. Smeđa prugasta leđa.",bela; smeđa; riđa ili narandžasta; žuta; zelena,Yellowhammer,1386485562,2026-11-18
+PS-0385,Schoeniclus schoeniclus,"Mužjak: crna glava i grlo, bela ogrlica i smeđa prugasta leđa. Ženka: smeđa glava sa prugama.",crna; bela; siva; smeđa; riđa ili narandžasta,Common reed bunting,1386474795,2026-11-18

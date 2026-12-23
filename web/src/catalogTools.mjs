@@ -1,7 +1,8 @@
-import { categories, shown } from './catalog.mjs'
+import { categories, fullNames, shown } from './catalog.mjs'
 
 export const sorts = {
   grupa: 'Po grupama',
+  prijave: 'Najviše prijava prvo',
   izbor: 'Izdvojene prvo',
   az: 'Naziv A–Š',
   za: 'Naziv Š–A',
@@ -47,7 +48,7 @@ export function readHash(hash, options) {
   for (const key of Object.keys(categories)) {
     const raw = p.getAll(key)
     if (key === 'staniste') raw.push(...p.getAll('sredine'))
-    const values = raw.map((v) => (key === 'staniste' && oldHabitats[v]) || v).filter((v) => options[key].includes(v))
+    const values = raw.map((v) => (key === 'staniste' && oldHabitats[v]) || (key === 'status' && fullNames(v)) || v).filter((v) => options[key].includes(v))
     if (values.length) filters[key] = [...new Set(values)]
   }
   for (const k of ['min', 'max']) {
@@ -98,15 +99,16 @@ export function catalogCsv(rows) {
   return '\uFEFF' + [header.map(shown), ...values].map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n'
 }
 
-// Srodnost i slična masa su pomoć za izbor poređenja, ne dokaz sličnog izgleda.
+// Prvo vrste koje posmatrači zaista mešaju (podaci/registar/slicne.csv), zatim srodne slične mase.
+// Srodnost i masa su pomoć za izbor poređenja, ne dokaz sličnog izgleda.
 export function relatives(b, birds) {
-  if (!b.porodica) return []
-  return birds
-    .filter((x) => x.id !== b.id && x.documented && x.porodica === b.porodica)
+  const mistaken = (b.slicne || []).map((id) => birds.find((x) => x.id === id)).filter((x) => x?.documented)
+  const kin = birds
+    .filter((x) => x.id !== b.id && x.documented && b.porodica && x.porodica === b.porodica && !mistaken.includes(x))
     .sort(
       (x, y) =>
         Number(y.rod === b.rod) - Number(x.rod === b.rod) ||
         Math.abs(x.weight - b.weight) - Math.abs(y.weight - b.weight),
     )
-    .slice(0, 3)
+  return [...mistaken, ...kin].slice(0, 3)
 }

@@ -25,7 +25,7 @@ export function Life({ b, data }) {
             ...z.prosek,
             naziv: 'Prosek za odraslu pticu',
             tekst: 'Još oko ' + z.prosek.tekst,
-            opis: `Naš račun: godišnje ugine oko ${z.prosek.smrtnost}% odraslih.`,
+            opis: `Toliko u proseku još poživi ptica koja je već odrasla. Naš račun: godišnje ugine oko ${z.prosek.smrtnost}% odraslih.`,
             prosek: true,
           },
         ]
@@ -75,6 +75,8 @@ export function Life({ b, data }) {
       {z.vek.length > 0 && (
         <p className="note">
           Rekord pokazuje koliko je najduže poživela jedna poznata ptica. Većina ugine mnogo ranije.
+          {z.vek.some((v) => v.izvor === 'EURING') &&
+            ' Kod vrsta koje se retko prstenuju evropski rekord može biti mnogo niži od stvarnog veka.'}
           {data.javno === true && (
             <>
               {' '}
@@ -85,7 +87,7 @@ export function Life({ b, data }) {
           )}
         </p>
       )}
-      {(z.crte.length > 0 || z.clanak) && (
+      {(z.crte.length > 0 || z.clanak || b.izgled) && (
         <details className="life-more">
           <summary>
             Način života i izvori <ChevronDown size={16} />
@@ -108,6 +110,13 @@ export function Life({ b, data }) {
               Opis i zanimljivost su sažeti prevod članka{' '}
               <Out url={z.clanak[1]}>{`Wikipedia: ${z.clanak[0]}`}</Out> (verzija {z.clanak[2]}, CC BY-SA
               4.0).
+            </p>
+          )}
+          {b.izgled && (
+            <p className="note">
+              Opis izgleda je naš sažetak prema fotografijama i članku{' '}
+              <Out url={b.izgled.clanak[1]}>{`Wikipedia: ${b.izgled.clanak[0]}`}</Out> (CC BY-SA 4.0). Nije ga
+              pregledao ornitolog.
             </p>
           )}
           {z.literatura.length > 0 && (

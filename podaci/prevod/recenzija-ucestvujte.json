@@ -1,0 +1,10 @@
+{
+ "Oboje vide svi.": "Everyone can see both.",
+ "Kod kuće, škole ili gnezda izaberite skriveno mesto (Obscured), jer iNaturalist ne skriva sam svaku retku vrstu.": "At home, at school or near a nest, choose the Obscured setting, because iNaturalist does not hide every rare species on its own.",
+ "Pre nego što pošaljete": "Before you submit",
+ "<1>Mesto i vreme vide svi.</1> Na iNaturalistu možete da izaberete skriveno mesto (Obscured). Na eBird-u tačku ne možete da sakrijete, samo <2>ime ili celu listu</2>. Ako ne želite da se vidi gde živite, ptice za eBird beležite u parku, a ne u dvorištu.": "<1>Everyone can see the place and time.</1> On iNaturalist you can choose the Obscured setting. On eBird you cannot hide the point, only <2>your name or the whole checklist</2>. If you do not want to show where you live, record birds for eBird in a park, not in your garden.",
+ "<1>Gnezdo i noćište ne otkrivajte.</1> Oba servisa sama skrivaju samo neke retke vrste. Za eBird sačekajte da ptice odu, pa listu pošaljite <2>bez tačnog mesta</2>, na primer samo sa imenom parka.": "<1>Do not reveal nests or roosts.</1> Both services hide only some rare species on their own. For eBird, wait until the birds have left, then submit the checklist <2>without the exact place</2>, for example with just the name of the park.",
+ "<1>eBird nije za mlađe od # godina.</1> Tako pišu <2>pravila korišćenja</2>. Kada ptice beležite sa detetom, listu pošaljite sa svog naloga.": "<1>eBird is not for children under #.</1> That is in the <2>terms of use</2>. When you record birds with a child, submit the checklist from your own account.",
+ "<1>Tačno mesto gnezda i noćišta ne upisujte</1>, ni na eBird. <2>Šta je javno i šta servis skriva</2>": "<1>Do not enter the exact place of a nest or roost</1>, on eBird either. <2>What is public and what the service hides</2>",
+ "Mesto i vreme prijave tamo vide svi. <1>Pročitajte pre nego što pošaljete</1>.": "Everyone can see the place and time of a record there. <1>Read this before you submit</1>."
+}

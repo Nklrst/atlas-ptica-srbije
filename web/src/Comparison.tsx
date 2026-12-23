@@ -32,7 +32,6 @@ export function Status({ b }) {
     <span className="bird-status">
       {!b.documented && <strong>Za proveru · </strong>}
       {b.status || 'Status nije poznat'}
-      {b.difference && <strong className="difference">Razlika SK i CK</strong>}
     </span>
   )
 }
@@ -51,10 +50,11 @@ export function Comparison({ birds, label }) {
     ...(birds.some((b) => b.traits.masa)
       ? [['Masa', birds.map((b) => trait(b, 'masa'))]]
       : []),
+    ...(birds.some((b) => b.izgled) ? [['Izgled', birds.map((b) => b.izgled?.opis || '')]] : []),
     ['Porodica', birds.map((b) => b.porodica)],
     ['Status', birds.map((b) => b.status)],
-    ['Gnežđenje · SK 2015', birds.map((b) => skExplain(b).breed.join('; '))],
-    ['Gnezdeća populacija · CK 2018', birds.map((b) => explain(b.g_ck))],
+    ['Gnežđenje · Kritički spisak 2015', birds.map((b) => skExplain(b).breed.join('; '))],
+    ['Gnezdeća populacija · Crvena knjiga 2018', birds.map((b) => explain(b.g_ck))],
     [
       'Meseci sa prijavama',
       birds.map((b) =>
@@ -119,7 +119,7 @@ export function Comparison({ birds, label }) {
                     </a>
                     <i>{b.naziv_lat}</i>
                     {!b.documented && <strong>Za proveru</strong>}
-                    {b.difference && <strong>Razlika SK i CK</strong>}
+                    {b.difference && <strong>Dve knjige različito ocenjuju gnežđenje</strong>}
                   </th>
                 ))}
               </tr>

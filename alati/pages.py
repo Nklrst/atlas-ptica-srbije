@@ -24,7 +24,7 @@ import doprinesi
 import mesta
 import meni
 import znanje
-from galerije import digest, attach
+from galerije import digest, attach, taken
 import zvuci
 from pomoc import sadrzaj as pomoc
 from kontakt import sadrzaj as kontakt
@@ -41,7 +41,7 @@ SK_BREED = {'G': 'Više od 10 puta posle 1950.', 'R': 'Manje od 10 puta posle 19
 BREEDING = {'Gnezdarica', 'Gnezdarica¹ po starijem nazivu', 'Gnezdarica¹, malo podataka', 'Gnezdarica 2026.',
             'Gnezdarica podivljalog porekla', 'Gradska forma, gnezdarica'}
 NEW_BREEDING = {'Nova gnezdarica u CK', 'Potvrđeno gnežđenje', 'Obnovljeno gnežđenje',
-                'Gnežđenje potvrđeno 2024.', 'Gnežđenje potvrđeno 2026.'}
+                'Gnežđenje potvrđeno 2021.', 'Gnežđenje potvrđeno 2024.', 'Gnežđenje potvrđeno 2026.'}
 # Samo u izradi iz javnog repozitorijuma, vidi alati/bez_knjiga.py.
 NO_STATUS = 'Status nije u ovoj kopiji'
 
@@ -75,6 +75,40 @@ def sk_kind(code):
 EVIDENCE = {'Crvena knjiga', 'Dodatni nalaz'}
 CODES = {'RE': 'Regionalno iščezla', 'CR': 'Kritično ugrožena', 'EN': 'Ugrožena',
          'VU': 'Ranjiva', 'NT': 'Skoro ugrožena', 'LC': 'Najmanja briga', 'DD': 'Nedovoljno podataka'}
+# Oznake Crvene knjige koje nisu stepen ugroženosti. Isti nazivi su u web/src/catalog.mjs.
+OTHER_CODES = {'/': 'Nije razmatrano', 'EX': 'Izumrla', 'NA2': 'Podivljala populacija', 'NA3': 'Mešovito poreklo', 'NA4': 'Nova gnezdarica',
+               'NA5': 'Povratak gnežđenja', 'NA6': 'Moguće gnežđenje', 'NA1a': 'Uneta vrsta',
+               'NA3a': 'Nerazdvojeno poreklo', 'NA4a': 'Nerazdvojene populacije',
+               'NA5a': 'Prvi nalaz u periodu procene', 'NA6a': 'Neredovna na seobi ili zimovanju'}
+
+
+def in_words(code):
+    """„Kritično ugrožena (CR)“. Kosa crta i prazno polje nemaju oznaku koju vredi pokazati."""
+    if not code:
+        return 'Nema podatka'
+    text = (CODES | OTHER_CODES)[code.rstrip('°')]
+    return text if code == '/' else f'{text} ({code})'
+
+
+def threat(st):
+    """Ugroženost rečima: gde, ocena, čija je i veza. Domaća i svetska se često razlikuju, pa stoje jedna uz drugu."""
+    rows = []
+    breeding, other = st['ck_g'], st['ck_ng']
+    if breeding.rstrip('°') in CODES:
+        # Ocena „Regionalno iščezla“ starija je od potvrde da se ptica vratila.
+        back = breeding == 'RE' and st['status'] != 'Nekadašnja gnezdarica'
+        rows.append(['U Srbiji', in_words(breeding), 'Crvena knjiga 2018, ' + ('pre povratka na gnežđenje' if back else 'ptice na gnežđenju'), ''])
+    if other.rstrip('°') in CODES and (not rows or breeding == 'RE'):
+        rows.append(['U Srbiji', in_words(other), 'Crvena knjiga 2018, ptice van gnežđenja', ''])
+    if st['svet']:
+        rows.append(['U svetu', in_words(st['svet']), f'IUCN {st["svet_god"]}' + (f', ocenjena zajedno sa srodnicima kao {st["svet_sira"]}' if st['svet_sira'] else ''), st['svet_url']])
+    return rows
+
+
+def threat_html(rows):
+    return '<dl class="threat">' + ''.join(
+        f'<dt>{place}</dt><dd><b>{escape(value)}</b> {link(url, note) if url else "<span>" + escape(note) + "</span>"}</dd>'
+        for place, value, note, url in rows) + '</dl>' if rows else ''
 ROOT_FILES = ('Atlas.html', 'Globus.html', 'atlas.js', 'atlas.css', 'globus.js', 'globus.css',
               'atlas-spisak.js', 'baza.js', 'baza.css', 'iba.js', 'slojevi.js', 'slojevi-spisak.js', 'slojevi-spisak.css', 'seobe.js',
               'source-sans-3-LICENSE.txt', 'source-serif-4-LICENSE.txt','THIRD-PARTY-LICENSES.txt',
@@ -220,6 +254,7 @@ def compile_data(dst, geo, series, inat):
     for key in list(data['sources']):
         if re.fullmatch('M[01][0-9]', key):
             del data['sources'][key]
+    statuses = script('status-vrsta.js')['v']
     for b in data['birds']:
         b['fotografije'] = b['galerija'][0]
         values = series.get(b['id'],[])
@@ -241,6 +276,7 @@ def compile_data(dst, geo, series, inat):
         b['tracks'] = []
         b['sites'] = []
         b['avibase'] = ''
+        b['ugrozenost'] = threat(statuses[b['id']])
     write(dst / 'Ptice-Srbije.html', prefix.replace('</head>', meta('Atlas ptica Srbije', 'Pretraži ptice po imenu, staništu i statusu.') + meni.HEAD + '</head>').replace('<body>', '<body>' + meni.header('Ptice-Srbije.html'), 1)
           .replace(NO_SCRIPT, bird_list(data['birds']), 1) +
           'id="podaci">' + raw(data) + '</script>' + tail.split('</script>', 1)[1])
@@ -261,9 +297,10 @@ def safe_maps(dst, inat):
         polja={pid: [cells[season] for season in SEASONS] for pid, cells in inat['polja'].items()}))
     geo = load_grid(script('geo-podaci.js'))
     # Samo opšti lokaliteti iz objavljenih studija seobe. Bez gnezda i ostalih tačaka.
-    published = {'Rit kod Jagodine','Rusanda','Grdelička klisura','Okolina Niša'}
+    # Slano Kopovo je poznato zaštićeno područje, pa uz njega ostaje i opis iz Kritičkog spiska.
+    published = {'Slano Kopovo','Rit kod Jagodine','Rusanda','Grdelička klisura','Okolina Niša'}
     for b in geo['birds'].values():
-        b['p'] = [[kind,name,round(lon,1),round(lat,1),'',period,src,page,taxon]
+        b['p'] = [[kind,name,round(lon,1),round(lat,1),note if src=='SK15' else '',period,src,page,taxon]
                   for kind,name,lon,lat,note,period,src,page,taxon in b['p']
                   if kind=='m' and name in published and src in geo['sources']]
     geo['trips'] = {}
@@ -272,7 +309,7 @@ def safe_maps(dst, inat):
     write_js(dst, 'geo-podaci.js', 'GEO', geo)
     statuses = script('status-vrsta.js')
     for st in statuses['v'].values():
-        st.update(svet='', evropa='')
+        st.update(evropa='')
     write_js(dst, 'status-vrsta.js', 'STATUS', statuses)
     # Svi navodi moraju imati izričito dozvoljenu licencu.
     tracks = ocisti(filtriraj(load(GEO / 'gps/movebank.json'), sajt=True))
@@ -295,12 +332,14 @@ def shell(title, desc, body, version, photo='fotografije/PS-0215.jpg', page=''):
 <link rel="stylesheet" href="portal.css">{meni.HEAD}</head><body>
 <a class="skip" href="#sadrzaj">Pređi na sadržaj</a>
 {meni.header(page)}{meni.tabs(page)}<main id="sadrzaj" class="wrap">{body}</main>
-<footer class="wrap"><span>Atlas ptica Srbije · {escape(version)}</span>{link('o-sajtu.html', 'O sajtu')}{link('kontakt.html#greska', 'Prijavite grešku')}{link('podaci.html#metod', 'Metodologija i citiranje')}</footer></body></html>"""
+<footer class="wrap"><span>Atlas ptica Srbije · {escape(version)}</span>{link('pomoc.html', 'Povređena ptica')}{link('o-sajtu.html', 'O sajtu')}{link('kontakt.html#greska', 'Prijavite grešku')}{link('podaci.html#metod', 'Metodologija i citiranje')}</footer></body></html>"""
 
 
 LIFE_SCOPE = 'Opis važi za vrstu u celom svetu. Zimovališta, brojnost i navike u Srbiji mogu biti drugačiji.'
 # Opis važi za ceo areal, pa u opisu strane ne sme da se nastavi na „u Srbiji“. Deli ga i alati/prevod.mjs.
 ABOUT = ' O vrsti uopšte: '
+# Redovne gnezdarice bez ijedne eBird prijave (provereno na GBIF-u).
+NEVER_REPORTED = {'PS-0246', 'PS-0351'}
 LIFE_SOURCES = {'EURING': 'EURING 2023', 'ANAGE': 'AnAge', 'SH18': 'Storchová i Hořák 2018'}
 
 
@@ -314,11 +353,13 @@ def life(b, sources):
     ages = ''.join(f'<dt>{escape(v["naziv"])}</dt><dd>{escape(v["tekst"])}<small>{escape(v["opis"])} {src(v["izvor"])}</small></dd>'
                    for v in z['vek'])
     if p := z['prosek']:
-        ages += (f'<dt>Prosek za odraslu pticu</dt><dd>Još oko {escape(p["tekst"])}<small>Naš račun: godišnje ugine oko '
+        ages += (f'<dt>Prosek za odraslu pticu</dt><dd>Još oko {escape(p["tekst"])}<small>Toliko u proseku još poživi ptica koja je već odrasla. Naš račun: godišnje ugine oko '
                  f'{p["smrtnost"]}% odraslih. {src(p["izvor"])}</small></dd>')
     ages = f'<dl>{ages}</dl>' if ages else '<p>Podatak fali. U pregledanim popisima nema pouzdane starosti za ovu vrstu.</p>'
     if z['napomena']:
         ages += f'<p class="note">{escape(z["napomena"])}</p>'
+    if any(v['izvor'] == 'EURING' for v in z['vek']):
+        ages += '<p class="note">Kod vrsta koje se retko prstenuju evropski rekord može biti mnogo niži od stvarnog veka.</p>'
     traits = ''.join(f'<dt>{escape(k)}</dt><dd>{escape(v)}</dd>' for k, v in z['crte'])
     text = f'<p>{escape(z["opis"])}</p>' if z['opis'] else ''
     if not text and not traits:
@@ -373,6 +414,11 @@ def photo_box(count):
             '<button class="zatvori" aria-label="Zatvori">✕</button></dialog><script src="slika.js"></script>')
 
 
+def full_names(text):
+    """Skraćenice CK i SK posetilac ne poznaje."""
+    return re.sub(r'\bCK(?=¹|$)', 'Crvenoj knjizi', text).replace('SK 2015', 'Kritički spisak 2015').replace('CK 2018', 'Crvena knjiga 2018')
+
+
 def year_fields(values, base):
     """Godina jedne ptice u poljima: udeo vrste među prijavama svakog meseca, osam polja je najjači mesec.
 
@@ -399,6 +445,11 @@ def profile(b, st, version, sources, base, gap=''):
     pic = b['galerija'][0]
     name, latin = escape(b['naziv_sr']), escape(b['naziv_lat'])
     traits = b['traits']
+    look = ''
+    if 'izgled' in b:
+        title, url, _ = b['izgled']['clanak']
+        look = (f'<p><b>Izgled:</b> <span>{escape(b["izgled"]["opis"])}</span></p><p class="note">Naš sažetak prema fotografijama i članku '
+                f'{link(url, "Wikipedia: " + title)} (CC BY-SA 4.0).</p>')
     facts = ''.join(f'<dt>{escape(t["naziv"])}</dt><dd>{escape(str(t["vrednost"]))} {escape(t["jedinica"] or "")}</dd>'
                     for k in ('masa','krilo','sredine','ishrana','kretanje') if (t := traits.get(k)))
     local = traits.get('staniste_srbija')
@@ -411,6 +462,9 @@ def profile(b, st, version, sources, base, gap=''):
     else:
         calendar_html = f'<p class="protected"><b>Spojeno sa srodnom vrstom.</b> {escape(MERGED_TEXT)}</p>' if b['kalendar'].get('spojeno') else (f'<p>{escape(b["kalendar"]["obuhvat"])}. Nula znači da u ovom izboru nema prijava. '
                          f'Nula ne dokazuje da vrsta nije prisutna. {link("o-podacima.html#gbif","Šta su eBird i GBIF?")}</p>\n{year_fields([b["kalendar"][m] for m in MONTHS], base)}<ol class="months">{months}</ol>')
+        if pid in NEVER_REPORTED:
+            calendar_html += (f'<p class="note">Ova ptica se gnezdi u Srbiji, a ovde stoje same nule. Živi samo visoko na Šar-planini i Prokletijama, odakle na eBird stiže malo prijava. '
+                              f'{link("sta-ne-znamo.html?spisak=malo#praznine","Druge gnezdarice sa malo prijava")}</p>')
         if second := b.get('inat'):
             shown = ''.join(f'<li>{m}<b>{num(second[m])}</b></li>' for m in MONTHS)
             calendar_html += (f'<h3>Drugi izvor · iNaturalist</h3><p>Nalaza sa fotografijom ili zvukom: {num(sum(second.values()))}. '
@@ -426,21 +480,29 @@ def profile(b, st, version, sources, base, gap=''):
     basis = escape(b['osnova'])
     if b['osnova']=='Crvena knjiga':
         history += (f'<li>{link(b["url"], "Crvena knjiga (2018)")} · do 2016. · '
-                    f'gnezdeća populacija {escape(st["ck_g"] or "—")} · van gnežđenja {escape(st["ck_ng"] or "—")}</li>')
+                    f'gnezdeća populacija: {escape(in_words(st["ck_g"]))} · van gnežđenja: {escape(in_words(st["ck_ng"]))}</li>')
     else:
-        history += f'<li>{link(b["url"], b["osnova"])} · {escape(st["status"])}</li>'
+        history += f'<li>{link(b["url"], b["osnova"])} · {escape(full_names(st["status"]))}</li>'
+    if st['status'] == 'Moguća gnezdarica' and b['napomena']:
+        history += f'<li>{escape(b["napomena"])}</li>'
     if event := st.get('novost'):
         history += f'<li>{escape(event["tekst"])} {link(event["url"],event["izvor"])}</li>'
     if st['pop']:
         history += f'<li>{escape(st["pop"])} {escape(st["izvor_pop"])}</li>'
+        if not st.get('novost'):
+            history += '<li>Noviju procenu za celu Srbiju nismo uneli. Današnja brojnost može biti drugačija.</li>'
+    elif 'G' in (codes := (b['gnezdjenje_sk'] or '').split(',')) and 'E' not in codes:
+        history += ('<li>Procenu brojnosti nismo uneli. Procene za gnezdarice Srbije u periodu 2008–2013. dala je knjiga Puzovića i saradnika (2015). '
+                    + link('sta-ne-znamo.html#praznine', 'Šta još nedostaje') + '</li>')
     for trend, period in [('trend','period_trenda'), ('trend_dugi','period_dugi')]:
         if st[trend]:
             history += f'<li>{escape(st[period])} · {escape(st[trend])} · {escape(st["izvor_trenda"])}</li>'
     if st['razlika_sk_ck']:
-        history += f'<li>{escape(st["razlika_sk_ck"])}</li>'
+        history += f'<li>{escape(full_names(st["razlika_sk_ck"]))}</li>'
+    uncertain = '<p class="note">Crvena knjiga među gnezdarice ubraja i moguće gnežđenje do 2016.</p>' if '¹' in b['status'] else ''
     body = f"""<section class="intro"><article><small>{pid} · {basis}</small>
-<h1>{name}</h1><p><i>{latin}</i></p><p>{escape(st["status"])}</p>
-<a class="cta" href="Ptice-Srbije.html#{pid}">Otvori profil →</a> <a class="sub" href="Globus.html#{pid}">Na mapi ↗</a></article>
+<h1>{name}</h1><p><i>{latin}</i></p><p>{escape(full_names(st["status"]))}</p>{look}{threat_html(b["ugrozenost"])}{uncertain}
+<a class="cta" href="Ptice-Srbije.html#{pid}">Mapa, mere i svi izvori →</a> <a class="sub" href="Globus.html#{pid}">Na mapi ↗</a></article>
 {gallery(b)}</section>
 {sound(b)}{life(b, sources)}<h2>Prijave po mesecima</h2>{calendar_html}{gap}<div class="two"><div><h2>Izvori statusa</h2><ul>{history}</ul>
 <p>Oznake su vezane za vreme objavljivanja izvora. {link('podaci.html#metod','Kako čitati podatke')}</p></div>
@@ -479,7 +541,7 @@ def homepage(rows, tracks, version, unknown=''):
     counts = ((len(rows),'dokumentovanih profila'), (active, 'profila sa prijavama'), (total,'prijava u kalendaru'), (gps,tracked))
     stats = ''.join(f'<div><strong>{num(n)}</strong>{s}</div>' for n,s in counts)
     featured = next(r for r in rows if r['id']=='PS-0215')
-    doors = (door('<img src="minijature/PS-0282.webp" alt="">', 'Koja je ovo ptica?', 'Prepoznajte je po grupi, staništu i mesecu ili uporedite slične vrste.', 'Ptice-Srbije.html', 'Ptice')
+    doors = (door('<img src="minijature/PS-0282.webp" alt="">', 'Koja je ovo ptica?', 'Prepoznajte je po veličini, slici, staništu i mesecu ili uporedite slične vrste.', 'Ptice-Srbije.html#baza?prepoznaj=1&amp;sort=prijave', 'Prepoznaj pticu')
              + door('<img src="fotografije/galerija/114280212.webp" alt="">', 'Gde živi i kuda se seli?', 'Prijave po sezonama, gnežđenje, seobe i praćene ptice.', 'Globus.html', 'Globus')
              + door('<img src="minijature/PS-0150.webp" alt="">', 'Gde da ih gledam?', 'Mesta za izlazak, zaštićena područja na mapi i pravila ponašanja.', 'mesta.html', 'Gde gledati ptice')
              + door('<img src="minijature/PS-0157.webp" alt="">', 'Šta još ne znamo?', 'Pronađite kraj i mesec u kojima vaše posmatranje najviše vredi.', 'ucestvujte.html', 'Učestvujte u istraživanju'))
@@ -487,6 +549,7 @@ def homepage(rows, tracks, version, unknown=''):
 <h1>Atlas ptica Srbije</h1>
 <p>Upoznajte ptice Srbije i pogledajte gde i kada su ih posmatrači beležili.</p>
 <form id="trazi" class="search" action="Ptice-Srbije.html" role="search"><input type="search" list="imena" autocomplete="off" aria-label="Pretraži ptice" placeholder="Ime ptice, na primer vodomar"><button>Nađi</button><datalist id="imena"></datalist></form>
+<p class="hitna"><a href="pomoc.html">Našli ste povređenu pticu?</a></p>
 <ul class="promise"><li>Besplatno</li><li>Bez reklama</li><li>Iz prijava posmatrača i stručne literature</li></ul>
 <p class="about"><a href="o-sajtu.html">O sajtu i njegovoj misiji →</a></p>
 </article><figure><a href="PS-0215.html"><img fetchpriority="high" src="{featured['cover']}" alt="Vodomar" style="view-transition-name:PS-0215"></a>
@@ -496,7 +559,7 @@ def homepage(rows, tracks, version, unknown=''):
 <div class="stats">{stats}</div>
 <p class="note">eBird preko GBIF-a, 2000–2025, RS i XK. Broj prijava zavisi i od toga gde i kada posmatrači izlaze na teren. Profili uključuju i istorijske i unete vrste, pa njihov broj nije broj ptica koje danas žive u Srbiji. Praćene jedinke su uglavnom iz drugih zemalja. <a href="o-podacima.html#gbif">Šta je GBIF?</a> · <a href="brojke.html">Ptice u brojkama</a></p>
 <section id="danas" hidden><canvas id="danas-slika" width="960" height="720" role="img" aria-label="Fotografija ptice složena od polja"></canvas>
-<article><h2>Koja je ovo ptica?</h2><p>Svakog dana druga. Fotografija se izoštrava iz polja. Što ranije pogodite, to ste je prepoznali iz manje podataka.</p>
+<article><h2>Pogodite pticu dana</h2><p>Svakog dana druga. Fotografija se izoštrava iz polja. Što ranije pogodite, to ste je prepoznali iz manje podataka.</p>
 <div id="danas-odgovori" class="odgovori" role="group" aria-label="Ponuđene ptice"></div><p id="danas-stanje"></p><div id="danas-ishod" aria-live="polite"></div>
 <div class="radnje"><button type="button" id="danas-izostri">Izoštri</button><button type="button" id="danas-prikazi">Prikaži odgovor</button><button type="button" id="danas-sledeca">Sledeća ptica</button></div></article></section>
 <script src="pregled.js"></script><script src="pocetna.js"></script><script src="neznanje.js"></script>"""
@@ -557,9 +620,10 @@ VIEWS = (
     ('Oblasti gnežđenja', 'Crvena knjiga 2018, stanje do 2016. Gde ona ne deli Srbiju na oblasti, sažetak je iz Šćibana i sar. 2015.', 'Mesta gnezda. Šrafura preko cele Srbije znači samo da je vrsta široko raširena.'),
     ('Status gnežđenja', 'Crvena knjiga 2018 i Šćiban i sar. 2015, odvojeno. Noviji nalazi imaju svoj datum.', 'Sadašnje stanje svake vrste.'),
     ('Ugroženost u Srbiji', 'Crvena knjiga 2018, posebno za gnezdeću i negnezdeću populaciju.', 'Gde ptica živi. Ocena važi za celu Srbiju.'),
-    ('Broj parova i trend', 'Uglavnom Puzović i sar. 2015, prema Crvenoj knjizi. Većina procena je za 2008–2013.', 'Današnju brojnost.'),
+    ('Ugroženost u svetu', 'Crvena lista IUCN preko GBIF-a, verzija 2026-1, CC BY 4.0. Godina procene je na profilu.', 'Stanje u Srbiji. Neke vrste IUCN ocenjuje zajedno sa srodnicima.'),
+    ('Brojnost i trend', 'Uglavnom Puzović i sar. 2015, prema Crvenoj knjizi. Većina procena je za 2008–2013.', 'Današnju brojnost.'),
     ('Seobe po regionima', 'Sve zbirke GBIF-a sa slobodnom licencom, 2000–2025.', 'Kuda sele ptice iz Srbije. Obuhvata sve populacije vrste.'),
-    ('Mesta na seobi u Srbiji', 'Objavljeni radovi sa četiri lokaliteta.', 'Sva odmorišta. Većina podataka je sa jednog mesta, iz Rita kod Jagodine.'),
+    ('Mesta na seobi u Srbiji', 'Objavljeni radovi sa pet mesta.', 'Sva mesta na kojima se ptice zadržavaju. Većina podataka je sa jednog mesta, iz Rita kod Jagodine.'),
     ('Praćene ptice', 'Movebank i GBIF, objavljene studije.', 'Put drugih ptica. Jedinke su uglavnom obeležene u drugim zemljama. Za beloglave supove mesto obeležavanja nije objavljeno.'),
     ('Zaštićena područja', 'EEA NatDA v24 za granice i Centralni registar (Zavod za zaštitu prirode Srbije) za kategorije, 2026.', 'Pravni dokaz o granici ili zone I, II i III stepena.'),
     ('Mesta za posmatranje', 'Izleti i praćenja Društva za zaštitu i proučavanje ptica Srbije, 2022–2026.', 'Rang-listu. Broj vrsta sa jednog izleta zavisi od vremena, trajanja i broja ljudi.'),
@@ -573,6 +637,7 @@ def life_files(dst):
     """Javna preuzimanja bez EURING popisa i bez engleskih navoda."""
     for source, target, columns in [
             ('zivot.csv', 'zivot.csv', 'id naziv_lat opis zanimljivost literatura clanak revizija datum'),
+            ('izgled.csv', 'izgled.csv', 'id naziv_lat opis boje clanak revizija datum'),
             ('vek.csv', 'zivotni-vek.csv', 'id naziv_lat divlja_god zatoceno_god nepoznato_god anage_takson zbirno_god '
              'smrtnost_pct jos_god prvo_gnezdjenje gnezdjenje van_gnezdjenja teritorija partneri crte_takson napomena')]:
         with (dst/target).open('w', encoding='utf-8-sig', newline='') as f:
@@ -587,6 +652,7 @@ def methodology(data, tracks, version, n, total, inat):
                        prosek=sum(bool(z['prosek']) for z in lives),
                        bez=sum(not z['vek'] and not z['prosek'] for z in lives),
                        bez_opisa=sum(not z['opis'] for z in lives), bez_fakta=sum(not z['fakt'] for z in lives))
+    looks = sum('izgled' in b for b in data['birds'])
     names = {b['id']: b['naziv_sr'] for b in data['birds']}
     sounds_n = sum('zvuci' in b for b in data['birds'])
     ours = [[p for p in b['galerija'] if p.get('drzava') in ('Srbija', 'Kosovo i Metohija')] for b in data['birds']]
@@ -596,6 +662,7 @@ def methodology(data, tracks, version, n, total, inat):
     datasets = '<li>' + link('https://doi.org/10.15468/aomfnb','EOD – eBird Observation Dataset · Cornell Lab of Ornithology') + ' · CC BY 4.0 · zbirni prikaz po vremenu i poljima.</li>'
     datasets += '<li>' + link('https://doi.org/'+inat['doi'],'iNaturalist Research-grade Observations') + f' · CC BY-NC 4.0 · {num(inat["ukupno"])} zapisa za Srbiju, preuzeto {inat["acquired"][:10]}.</li>'
     skipped = inat['izuzeto']
+    review = inat['ukupno'] - sum(skipped.values()) - sum(sum(b['inat'].values()) for b in data['birds'] if 'inat' in b and b['osnova'] in ('Crvena knjiga','Dodatni nalaz'))
     tracking = ''.join(f'<li>{link(s["url"], s["izvor"])} · {escape(s["licenca"])}</li>'
                        for group in tracks.values() for s in group['skupovi'])
     publications = ''.join(f'<li>{link(s["url"], s["naziv"])}</li>' for s in data['sources'].values())
@@ -628,7 +695,7 @@ def methodology(data, tracks, version, n, total, inat):
 <p>Jedna ptica može biti prijavljena više puta. Na broj prijava utiču pristupačnost, posećenost i mogućnost otkrivanja vrste. Prazno polje ne dokazuje odsustvo. Letnji nalaz ne dokazuje gnežđenje. Udeo prijava pomaže pri poređenju sezona različitog trajanja. I on zavisi od toga ko posmatra, gde i koliko često.</p>
 <section id="dva-izvora" tabindex="-1"><h3>eBird i iNaturalist · zajedno ili odvojeno</h3>
 <p>Na mapama i u kalendaru možete da izaberete izvor. eBird čine spiskovi posmatrača i ima mnogo više prijava. iNaturalist čine pojedinačni nalazi sa fotografijom ili zvukom, čije su određenje potvrdili drugi korisnici. Brojeve ne sabiramo i ne pravimo prosek, jer ista osoba može da prijavi istu pticu u oba.</p>
-<p>Iz {num(inat['ukupno'])} iNaturalist zapisa izostavili smo {num(skipped['nepouzdan položaj'])} sa položajem nepreciznijim od 14 km, {num(skipped['bez profila'])} domaćih, ukrštenih ili neodređenih ptica i {num(skipped['osetljiva vrsta'])} prijava osetljivih vrsta. Zapisi su uglavnom CC BY-NC, samo za nekomercijalnu upotrebu.</p></section>
+<p>Iz {num(inat['ukupno'])} iNaturalist zapisa izostavili smo {num(skipped['nepouzdan položaj'])} sa položajem nepreciznijim od 14 km, {num(skipped['bez profila'])} domaćih, ukrštenih ili neodređenih ptica i {num(skipped['osetljiva vrsta'])} prijava osetljivih vrsta. Izostavili smo i {num(skipped['neispravan datum'])} nalaza iz januara 2010, jer datum očigledno nije tačan: među njima su seoska lasta i siva muharica, koje zimu provode u Africi. Još {num(review)} pripada vrstama koje čekaju proveru i nisu među {n} dokumentovanih. Zapisi su uglavnom CC BY-NC, samo za nekomercijalnu upotrebu.</p></section>
 <section id="prikazi" tabindex="-1"><h3>Koji izvor hrani koji prikaz?</h3>
 <div class="scroll" tabindex="0" role="region" aria-label="Izvori po prikazima"><table class="views"><thead><tr><th scope="col">Prikaz</th><th scope="col">Izvor</th><th scope="col">Šta ne pokazuje</th></tr></thead><tbody>{views}</tbody></table></div></section>
 <section id="osetljive" tabindex="-1"><h3>Nula koja nije greška · zaštićeno u izvoru</h3>
@@ -646,30 +713,31 @@ def methodology(data, tracks, version, n, total, inat):
 <li><b>Svetlosni geolokator</b> meri svetlost. Iz vremena svitanja i sumraka istraživači procenjuju gde je ptica boravila. Oko ravnodnevice dan na različitim širinama traje približno isto pa je procena nesigurna.</li></ul>
 <p>Za geolokatore prikazujemo približne položaje iz sedmodnevnih intervala i isprekidanu vezu. Za ostale uređaje puna linija povezuje zadržane položaje. Veće prekide ostavljamo prazne. Stvarni let između dva merenja može biti drugačiji.</p>
 <p><b>Gde su ptice obeležene?</b> Na Globusu odvajamo ptice obeležene u Srbiji, na Kosovu i Metohiji i u drugim zemljama. Do 22. decembra 2026. nismo našli nijedan javni skup za koji je potvrđeno da su ptice obeležene u Srbiji van Kosova i Metohije. Takva praćenja postoje, ali njihovi podaci nisu objavljeni.</p>
-<p><b>Beloglavi supovi.</b> {link('https://doi.org/10.15468/uarkf5', 'Skup na GBIF-u')} ima sedam supova i samo položaje u Srbiji i na Kosovu i Metohiji. Svi se prvi put javljaju blizu granice sa Bugarskom ili Severnom Makedonijom, a mesto obeležavanja nije navedeno. Da ne bismo otkrili kolonije, noćišta i hranilišta, ne preuzimamo tačne koordinate. Za svaku nedelju prikazujemo jedno polje od oko 20 × 28 km, ono najudaljenije od glavnog područja ptice, i ništa posle 2024. godine.</p>
+<p><b>Beloglavi supovi.</b> {link('https://doi.org/10.15468/uarkf5', 'Skup na GBIF-u')} ima sedam supova i samo položaje u Srbiji i na Kosovu i Metohiji. Druga zbirka istog izdavača ima još osam, pa na strani o izvorima piše najviše 15. Nju ne prikazujemo. Svi se prvi put javljaju blizu granice sa Bugarskom ili Severnom Makedonijom, a mesto obeležavanja nije navedeno. Da ne bismo otkrili kolonije, noćišta i hranilišta, ne preuzimamo tačne koordinate. Za svaku nedelju prikazujemo jedno polje od oko 20 × 28 km, ono najudaljenije od glavnog područja ptice, i ništa posle 2024. godine.</p>
 <details><summary>Kako proveravamo položaje i računamo put?</summary>
 <p>Proveravamo oznake za nepoznat položaj i kvalitet signala u studiji. Brzina preko 150 km/h služi kao prag kontrole u ovom prikazu. Ne prenosimo nepouzdane visine. Visina u odnosu na elipsoid meri se od matematičkog modela Zemlje, a ne od tla ispod ptice.</p>
 <p>Za GPS i Argos sabiramo rastojanja između približno nedeljnih položaja unutar neprekinutih delova. Kad su prekidi toliko dugi da je zbir manji od najveće udaljenosti od početka, zbir ne prikazujemo. Povratak računamo kada se posle udaljavanja preko 1.000 km ptica približi početku na manje od 300 km unutar istog dela putanje. To nije dokaz povratka u gnezdo.</p>
 <p><a href="https://www.bto.org/learn/about-birds/articles/bird-tracking-masterclass">Više o uređajima · British Trust for Ornithology</a></p></details>
 <section id="zivot" tabindex="-1"><h2>Ponašanje, zanimljivosti i životni vek</h2>
 <p><b>Koliko ptica živi?</b> Rekord i prosek su dva različita odgovora. Najstariji vodomar na evropskom popisu prstenovanih ptica imao je 19 godina, a prosečan odrasli vodomar poživi još oko 10 meseci. Zato ih prikazujemo odvojeno.</p>
-<ul><li><b>Najstarija prstenovana ptica.</b> Evropski popis EURING beleži najstariju pticu nađenu sa prstenom. Imamo ga za {life_counts['evropa']} od {len(data['birds'])} profila. Kod retko prstenovanih vrsta rekord je nizak zato što je malo ptica obeleženo.</li>
-<li><b>Druga divlja ptica, zatočeništvo ili nepoznato poreklo.</b> Ove podatke daje AnAge. Prikazujemo ih samo kada su veći od evropskog rekorda i uvek pišemo o kojoj je ptici reč. Vrednosti koje AnAge označava kao sumnjive izostavljamo.</li>
+<ul><li><b>Najstarija prstenovana ptica.</b> Evropski popis EURING beleži najstariju pticu nađenu sa prstenom. Zemlja uz rekord je ona koja je izdala prsten, a ptica je mogla biti nađena i drugde. Imamo ga za {life_counts['evropa']} od {len(data['birds'])} profila. Kod retko prstenovanih vrsta rekord je nizak zato što je malo ptica obeleženo.</li>
+<li><b>Druga divlja ptica, zatočeništvo ili nepoznato poreklo.</b> Ove podatke daje AnAge. Prikazujemo ih samo kada su veći od evropskog rekorda i uvek pišemo o kojoj je ptici reč. Vrednosti koje AnAge označava kao sumnjive izostavljamo. Izostavljamo i rekorde divljih ptica koje je preuzeo iz popisa EURING iz 2010, ako izdanje iz 2023. za tu vrstu navodi manju starost.</li>
 <li><b>Zbirni pregled literature.</b> Broj iz rada Storchová i Hořák prikazujemo samo kada je znatno veći od ostalih ili jedini. Izvor ne navodi o kojoj je ptici reč, pa može biti i ptica iz zatočeništva.</li>
 <li><b>Prosek za odraslu pticu.</b> Ovo je naš račun, dostupan za {life_counts['prosek']} profila. Polazimo od godišnje smrtnosti odraslih (m) i računamo (2 − m) / 2m. Račun pretpostavlja istu smrtnost u svakom uzrastu. Mlade ptice stradaju mnogo češće i nisu uračunate.</li>
 <li><b>Podatak fali.</b> Za {life_counts['bez']} profila nismo našli nijedan podatak o veku. Rekordi nastaju tako što neko prijavi prsten. {link('sta-ne-znamo.html#prsten', 'Šta da uradite kad ga nađete')}.</li></ul>
 <p><b>Ponašanje i zanimljivosti</b> smo sažeto preveli iz članaka na engleskoj Wikipediji. Na profilu je veza do tačne verzije članka, a u bazi i literatura na koju se članak poziva. Wikipedia je polazni, a ne konačni izvor, i originalne radove nismo pojedinačno proveravali. Podaci važe za ceo areal vrste, ne samo za Srbiju. Bez kratkog opisa je {life_counts['bez_opisa']} profila, a bez zanimljivosti {life_counts['bez_fakta']}.</p>
-<p>Preuzmite <a href="zivot.csv">opise i zanimljivosti (CSV, CC BY-SA 4.0)</a> i <a href="zivotni-vek.csv">podatke o veku i načinu života (CSV)</a> iz AnAge (CC BY 3.0) i rada Storchová i Hořák (CC0). EURING popis nije u preuzimanju jer mu licenca nije navedena. {link('https://euring.org/node/1946', 'Otvorite ga kod izdavača')}.</p></section>
+<p><b>Izgled i boje</b> smo ukratko opisali za {looks} čestih vrsta, prema člancima na engleskoj Wikipediji i fotografijama na sajtu. Boja znači da je ptica negde ima, i na kljunu ili nogama, bar kod jednog pola ili uzrasta. Opise nije pregledao ornitolog. Ostale vrste još nemaju opis izgleda.</p>
+<p>Preuzmite <a href="zivot.csv">opise i zanimljivosti (CSV, CC BY-SA 4.0)</a>, <a href="izgled.csv">opise izgleda i boje (CSV, CC BY-SA 4.0)</a> i <a href="zivotni-vek.csv">podatke o veku i načinu života (CSV)</a> iz AnAge (CC BY 3.0) i rada Storchová i Hořák (CC0). EURING popis nije u preuzimanju jer mu licenca nije navedena. {link('https://euring.org/node/1946', 'Otvorite ga kod izdavača')}.</p></section>
 <h2 id="knjige">Fotografije, osobine i knjige</h2>
 <p>Fotografije potiču sa iNaturalista i Wikimedia Commons. BIRDBASE opisuje ishranu, staništa i ponašanje u celom arealu. Zato vrsta viđena na Dunavu može imati morsku obalu kao glavno stanište u svetu. AVONET daje telesne mere. Dužina jednog sklopljenog krila razlikuje se od raspona oba raširena krila.</p>
-<p>Fotografije služe za prepoznavanje. U Srbiji je snimljena {ours_n} fotografija, za ukupno {ours_birds} vrsta. Ostale su iz drugih zemalja, jer slobodnih i dovoljno jasnih fotografija odavde ima malo. Uz svaku piše zemlja, ako je poznata. Mlada ptica ili podvrsta koja izgleda drugačije od naših posebno je označena, ali nisu proverene sve fotografije iza naslovne. Određenje na iNaturalistu prati podatke opažanja i može se promeniti. Muzejske fotografije tankokljune carske šljuke prikazuju isti tipski primerak. Na stranici vrste otvorite galeriju za pojedinačne potpise, licence i vezu do izvora.</p>
+<p>Fotografije služe za prepoznavanje. U Srbiji je snimljena {ours_n} fotografija, za ukupno {ours_birds} vrsta. Ostale su iz drugih zemalja, jer slobodnih i dovoljno jasnih fotografija odavde ima malo. Uz svaku piše zemlja, ako je poznata. Kod ptica koje je lako uznemiriti ne koristimo fotografije ni snimke glasa iz Srbije čija prijava otkriva tačno mesto. Mlada ptica ili podvrsta koja izgleda drugačije od naših posebno je označena. Decembra 2026. pregledali smo sve fotografije, ali ne sa ornitologom, pa poneka oznaka može da nedostaje. Određenje na iNaturalistu prati podatke opažanja i može se promeniti. Muzejske fotografije tankokljune carske šljuke prikazuju isti tipski primerak. Na stranici vrste otvorite galeriju za pojedinačne potpise, licence i vezu do izvora.</p>
 <h3 id="zvuci">Zvučni snimci</h3>
 <p>Na {sounds_n} profila možete čuti kako se ptica oglašava. Snimci su sa otvorenih arhiva, pod licencama Creative Commons, i nisu svi iz Srbije. Uz svaki pišu autor, zemlja, izvor i licenca. Deo snimaka sme da se koristi samo nekomercijalno.</p>
 <p>Snimke sa iNaturalist-a i Observation.org uporedili smo programom BirdNET, koji prepoznaje ptice po glasu, i izabrali isečak do {zvuci.NAJDUZE} sekundi na kom se tražena vrsta najjasnije čuje. To nije stručna potvrda određenja. Snimke sa arhiva Xeno-canto izabrali smo ručno. Vrstu je na njima odredio autor, a uz svaki piše da li se BirdNET slaže. Ista vrsta ima više različitih glasova, a ovde su najčešće samo jedan ili dva. Snimke čija licenca ne dozvoljava izmene puštamo cele i neizmenjene. Ostalima smo ujednačili glasnoću i uklonili najdublji šum. Na spektrogramu je vreme sleva nadesno, a visina tona odozdo nagore, do 11 kHz.</p>
 <p>Šćiban i sar. 2015 daju istorijske kategorije prisutnosti i gnežđenja. Crvena knjiga iz 2018. obrađuje status do 2016. Za novije nalaze pogledajte datum i izvor na profilu. Oznaka PDF prati redni broj lista u datoteci. U prilogu i opisima za ruševca, šiljkana, prugastog orla i poljsku ševu postoje razlike. Registar prati opise.</p>
 <h2 id="citiranje">Kako citirati</h2><blockquote>Atlas ptica Srbije. Pregled dokumentovanih profila i mesečnih prijava. Izdanje {escape(version)}. GBIF, RS i XK, 2000–2025. Pri korišćenju navedite adresu stranice, datum pristupa i izvor podataka za odabranu vrstu.</blockquote>
 <p>Za ovu obradu još nije registrovan poseban DOI. Izvorni skup za Srbiju ima DOI {link('https://doi.org/10.15468/aomfnb','10.15468/aomfnb')}. Za naučni rad preuzmite sopstveni presek sa DOI-jem prema {link("https://www.gbif.org/citation-guidelines","smernicama GBIF-a")}.</p>
-<h2>Izmene u izdanju</h2><p>Odvojeni su radni profili, istorijske procene i savremeni nalazi. Prikaz meseci koristi isti prostorni presek kao globus. Detaljne lokacije iz lokalne literature, putanje iz časopisa i zatvoreni izvori nisu deo preuzimanja.</p>
+<h2>Izmene u izdanju</h2><p>Odvojene su vrste za proveru, istorijske procene i savremeni nalazi. Prikaz meseci koristi isti prostorni presek kao globus. Detaljne lokacije iz lokalne literature, putanje iz časopisa i zatvoreni izvori nisu deo preuzimanja.</p>
 <h2>Autorstvo</h2><p>Autori, izvori i licence fotografija navedeni su na profilima. Fotografije su skalirane i komprimovane za veb. Prava izvorne fotografije važe i za njenu sličicu. Podaci o osobinama su prevedeni, odabrani i zaokruženi iz BIRDBASE i AVONET pod licencom {link("https://creativecommons.org/licenses/by/4.0/","CC BY 4.0")}. Granice i reke su iz {link("https://www.naturalearthdata.com/","Natural Earth")}. Granice pojedinih oblasti su približne.</p>
 <details><summary>Zbirke prijava na GBIF-u</summary><ul>{datasets}<li><a href="seobe-izvori.csv">Seobe · izdavači i izvori (CSV)</a></li></ul></details>
 <details><summary>Podloge, programi i pisma</summary>
@@ -740,6 +808,7 @@ def assemble(dst):
                              **({'z':1} if pid in PROTECTED else {}), **({'sp':1} if pid in znanje.MERGED else {})))
             pages.append(b)
     unknown = doprinesi.load(rows,catalog['groups'],PROTECTED,inat)
+    doprinesi.check_origin(unknown,taken(),zvuci.redovi())
     fields, outline = znanje.grid(geo)
     doprinesi.attach_places(unknown,{f['id']:f for f in fields})
     base = [sum(r['m'][m] for r in rows) for m in range(12)]
@@ -764,7 +833,7 @@ def assemble(dst):
     znanje.build(dst,rows,geo,tracks,years,PROTECTED,version,shell)
     doprinesi.build(dst,unknown,pages,outline,version,shell)
     mesta.build(dst,version,shell)
-    write(dst/'pomoc.html',shell('Našli ste povređenu pticu ili ptića? · Atlas ptica Srbije',
+    write(dst/'pomoc.html',shell('Povređena ptica ili ptić: koga pozvati u Srbiji · Atlas ptica Srbije',
                                   'Prva pomoć za povređenu pticu i ptića van gnezda. Kome se javiti u Srbiji i kako prijaviti trovanje i krivolov.',
                                   pomoc(),version,'fotografije/galerija/579255566.webp','pomoc.html'))
     write(dst/'o-sajtu.html',shell('O sajtu · Atlas ptica Srbije',

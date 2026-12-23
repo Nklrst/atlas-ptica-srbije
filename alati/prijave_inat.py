@@ -25,6 +25,10 @@ QUERY = {k: PARAMS[k] for k in ('country', 'classKey', 'basisOfRecord', 'hasCoor
                                 'hasGeospatialIssue', 'occurrenceStatus')} | dict(datasetKey=KEY, year='2000,2025')
 SEASONS = ['prolece', 'leto', 'jesen', 'zima']
 SEASON = [3, 3, 0, 0, 0, 1, 1, 2, 2, 2, 2, 3]
+# Svih 68 nalaza iz januara 2010. potiče od dva posmatrača iz okoline Loznice, dodati su 2023. i nose
+# datum aparata vraćenog na početak: seoska lasta, siva muharica i šumski zviždak „usred zime“, a
+# snimci danju nose vreme 20–21 h. Pravi mesec se ne zna, pa ne ulaze ni u mapu ni u kalendar.
+WRONG_DATE = (2010, 1)
 # Položaj koji promašuje više od polovine polja ne može da se smesti u polje od 27 x 28 km.
 MAX_M = 14000
 
@@ -66,6 +70,8 @@ def aggregate(rows, cells, match, hidden):
             out['izuzeto']['osetljiva vrsta'] += 1
         elif not m:
             out['izuzeto']['bez meseca'] += 1
+        elif (r.get('year'), m) == WRONG_DATE:
+            out['izuzeto']['neispravan datum'] += 1
         elif (r.get('coordinateUncertaintyInMeters') or 0) > MAX_M:
             out['izuzeto']['nepouzdan položaj'] += 1
         elif cell not in cells:

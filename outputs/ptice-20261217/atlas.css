@@ -680,7 +680,7 @@ dialog img {
   min-height: 0;
   flex: 1;
   overflow: hidden;
-  background: #e2e6d7;
+  background: #e7ebdf;
 }
 #canvas text {
   font-family: 'Segoe UI', sans-serif;
@@ -1328,7 +1328,7 @@ dialog a {
 }
 .skip {
   position: absolute;
-  z-index: 65;
+  z-index: 80;
   top: -80px;
   padding: .7em;
   color: var(--bg);
@@ -1344,6 +1344,24 @@ label.working, header button, header a {min-height:24px}
 select:focus-visible {outline:3px solid #ecac47;outline-offset:2px}
 /* Koliko mesta ima sama mapa, nezavisno od veličine legende ili orijentacije ekrana. */
 #viewport {container-type:size}
+/* Na telefonu strana klizi, pa mapa ima svoju visinu, a dugmad i legenda idu iznad i ispod nje.
+   Visina prati širinu ekrana, da Srbija stane između ivice i dugmadi za uvećanje. */
+@media (max-width:780px) {
+  body:not(.embedded) #map:not(:fullscreen) {height:auto}
+  body:not(.embedded) #map:not(:fullscreen) #viewport {flex:none;height:clamp(322px, 137vw - 104px, max(322px, 62dvh))}
+  /* Red sa izvorom stoji ispod juga Srbije, a ne preko njega. */
+  #canvas {height:calc(100% - 22px)}
+}
+@media (max-width:540px) {
+  body:not(.embedded) #map:not(:fullscreen) #viewport:has(.panel + .panel) {height:600px}
+}
+@media (min-width:781px) and (max-height:540px) {
+  body:not(.embedded) main {height:auto;align-items:start}
+  body:not(.embedded) aside {height:calc(100dvh - 65px - var(--meni, 0px));position:sticky;top:0}
+  body:not(.embedded) #map:not(:fullscreen) {height:auto}
+  body:not(.embedded) #map:not(:fullscreen) #viewport {flex:none;height:312px}
+  #canvas {height:calc(100% - 22px)}
+}
 @container (max-height: 280px) {
   #zoom, #canvas:has(.panel + .panel) + #zoom {
     top: 6px;
@@ -1354,7 +1372,6 @@ select:focus-visible {outline:3px solid #ecac47;outline-offset:2px}
   #zoom button + button {border-top:0;border-left:1px solid #16372d29}
 }
 @media (min-width:781px) and (max-height:540px) {
-  #map {min-height:300px}
   #tabs button, #timeline button {padding:5px 8px;font-size:13px}
   #tabs, #timeline {padding-block:2px;gap:4px}
   #legend {padding:5px;font-size:12px;max-height:80px;overflow:auto}
@@ -1368,12 +1385,29 @@ select:focus-visible {outline:3px solid #ecac47;outline-offset:2px}
 }
 
 /* Izbor izvora prijava. iNaturalist je uvek plav. */
-#sources:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;padding:2px 8px 6px;font-size:13px}
+#sources:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 18px;padding:2px 8px 6px;font-size:13px}
+#sources div {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}
 #sources span {opacity:.8;margin-right:3px}
+#sources button[aria-disabled] {color:#18372e8c;cursor:not-allowed}
+/* U traci su samo dugmad, pa stoje na istom mestu kakav god izbor bio. Razlog je oblačić. */
+#sources div {position:relative}
+#sources p {display:none;position:absolute;z-index:8;top:calc(100% + 5px);left:0;width:max-content;max-width:min(380px,80vw);margin:0;padding:8px 12px;border-radius:8px;background:var(--ink);color:var(--stone);line-height:1.4;pointer-events:none}
+#sources button[aria-disabled]:is(:hover,:focus) ~ p {display:block}
 #sources button {padding:4px 11px;border:1px solid #18372e40;border-radius:99px;font-weight:600}
 #sources button[aria-pressed='true'] {background:var(--ink);color:var(--stone)}
 #canvas circle.inat {fill:#2b69a3;stroke:#fff;stroke-width:.9;pointer-events:none}
-#legend .key i.inat-key {background:#2b69a3;border-radius:50%}
+/* Na telefonu je cela mapa manja, pa bi najmanji krug bio tačka od dva piksela. */
+@media (max-width:540px) {#canvas circle.inat {r:calc(var(--r) * 1.6)}}
+#canvas circle.inat.few {fill:#dcebf6;stroke:#2b69a3;stroke-width:1.2}
+#canvas circle.inat.zero {fill:#7d898e}
+#canvas circle.inat.zero.few {fill:#fff;stroke:#7d898e}
+#legend .key i.inat-key {flex:none;background:#2b69a3;border:0;border-radius:50%}
+#legend .key i.inat-key.zero {background:#7d898e}
+#legend .key i.blank-key {background:#fffdf2;border:1px solid #8b8f7c}
+#legend .key i.few-key {background:none;border:1.5px dashed #14322b}
+#legend .key i.few-key.round {width:12px;height:12px;background:#dcebf6;border:1.5px solid #2b69a3;border-radius:50%}
+#legend .key i.few-key.round.zero {width:9px;height:9px;background:#fff;border-color:#7d898e}
+.panel path.few {stroke:#14322b;stroke-width:1.3;stroke-dasharray:3 2.5}
 @media (max-width:780px) {#sources button {padding:6px 11px}}
 header .jezik {display:inline-flex;align-items:center;min-height:32px;color:inherit;font-weight:600}
 
