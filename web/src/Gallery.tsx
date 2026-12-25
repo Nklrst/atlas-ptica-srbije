@@ -8,14 +8,16 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 
+// Velika datoteka sa iNaturalista stoji uz umanjenu, pod istom adresom.
+const original = (pic) => pic.url.replace('/large.', '/original.')
+
 export function PhotoCredit({ pic }) {
   return (
     <>
       <a className="source-link" href={pic.izvor} target="_blank" rel="noreferrer">
         {pic.autor
           .replace('(c)', '©')
-          .replace(', some rights reserved', '')
-          .replace('no rights reserved', 'Bez zadržanih prava')}
+          .replace(', some rights reserved', '')}
       </a>
       {pic.drzava && ' · ' + pic.drzava}
       {pic.napomena && ' · ' + pic.napomena}
@@ -196,6 +198,10 @@ export function Gallery({ photos, name }) {
           <DialogDescription aria-live="polite" aria-atomic="true">
             <span className="sr-only">{alt} · </span>
             <PhotoCredit pic={current} />
+            {' · '}
+            <a className="source-link" href={original(current)} target="_blank" rel="noreferrer">
+              Puna veličina ↗
+            </a>
           </DialogDescription>
         </DialogContent>
       </Dialog>

@@ -1,7 +1,8 @@
 'use strict'
 // Najnovije prijave ptica sa iNaturalista, pravo iz pregledača. Bez ključa i bez čuvanja kod nas.
-// Upotreba: <div data-uzivo></div>, ili <div data-uzivo="Pica pica"></div> za jednu vrstu.
-// UZIVO (uzivo-vrste.js) je spisak vrsta koje smeju da se prikažu. Sve van njega se preskače.
+// <div data-uzivo></div> su sve vrste, a UZIVO (uzivo-vrste.js) je spisak onih koje smeju da se prikažu.
+// <div data-nedavno="891696"></div> je jedna vrsta po broju sa iNaturalista (alati/inat_taksoni.py). Osetljive vrste
+// ga nemaju. Pretraga po nazivu tamo meša vrste, pa se ne koristi.
 {
   const API = 'https://api.inaturalist.org/v2/observations'
   const OPEN = 'cc0,cc-by,cc-by-nc'
@@ -32,6 +33,23 @@
 
   const plural = (n, one, few, many) =>
     n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many
+  // Prikaz stiže posle skoka na odeljak ispod njega, pa bi ga gurnuo sa ekrana.
+  // Dok posetilac sam ne pomeri stranu, vraćamo ga na odeljak koji je izabrao.
+  let aim
+  const jump = hash => (aim = document.getElementById(hash.startsWith('#polje-') ? 'izlet' : hash.slice(1)))
+  for (const type of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(type, () => (aim = null), { passive: true })
+  addEventListener('click', e => {
+    const a = e.target.closest?.('a[href^="#"]')
+    if (a) jump(a.hash)
+  })
+  addEventListener('hashchange', () => jump(location.hash))
+  jump(location.hash)
+  const steady = () => aim?.scrollIntoView({ behavior: 'instant' })
+  // Oznake sa iNaturalista: uginula ptica, ili samo pero, izmet, trag, kost, linjanje i jaje.
+  const NOT_LIVE = [19, 23, 25, 26, 27, 28, 30]
+  const live = o => !o.annotations?.some(x => NOT_LIVE.includes(x.controlled_value_id))
+  const openPhoto = o => o.photos.find(p => p.license_code && p.url.startsWith('https://inaturalist-open-data.s3.amazonaws.com/'))
+
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   // Broj odbroji do prave vrednosti. Čitaču ekrana i skrivenoj kartici odmah stoji konačan.
   function number(node, value) {
@@ -64,16 +82,32 @@
     return data
   }
 
+  // Sve strane jednog upita. Red po broju prijave je stalan, pa se na prelazu strana ništa ne gubi.
+  // Nepotpun zbir ne prikazujemo, pa tada nema odgovora.
+  async function every(params, fields) {
+    const all = []
+    for (let page = 1, total = 1; all.length < total; page++) {
+      if (page > MAX_PAGES) return
+      const data = await ask({ ...COMMON, ...params, order_by: 'id', order: 'asc', per_page: 200, page }, fields)
+      total = data.total_results
+      if (!data.results.length && all.length < total) return
+      all.push(...data.results)
+    }
+    return all
+  }
+
   function item(o, size) {
     const [pid, name] = UZIVO[binomial(o)]
-    const photo = o.photos.find(p => p.license_code && p.url.startsWith('https://inaturalist-open-data.s3.amazonaws.com/'))
+    const photo = openPhoto(o)
     if (!photo) return
     const li = make('li')
     const page = 'https://www.inaturalist.org/observations/' + Number(o.id)
     const a = make('a', undefined, { href: page, target: '_blank', rel: 'noopener', tabindex: -1, 'aria-hidden': 'true' })
     a.append(make('img', undefined, { src: photo.url.replace('/square.', '/' + size + '.'), alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }))
     const words = make('div')
-    words.append(make('a', name, { href: pid + '.html' }), make('small', day(o.observed_on), { translate: 'no' }))
+    const seenOn = make('small')
+    seenOn.append(make('span', 'Viđena'), ' ', make('span', day(o.observed_on), { translate: 'no' }))
+    words.append(make('a', name, { href: pid + '.html' }), seenOn)
     const place = typeof NEZNANJE === 'undefined' ? undefined : NEZNANJE.polja.find(f => f[0] === fieldOf(o))
     if (place) {
       const where = make('small')
@@ -89,20 +123,18 @@
   }
 
   async function latest(box) {
-    const species = box.dataset.uzivo
-    if (species && !UZIVO[species.toLowerCase()]) return box.remove()
     box.replaceChildren(make('p', 'Učitavamo sa iNaturalista…', { class: 'note' }))
     try {
       const data = await ask(
-        { ...COMMON, license: OPEN, photo_license: OPEN, order_by: 'created_at', order: 'desc', per_page: 80, ...(species ? { taxon_name: species } : {}) },
-        '(id:!t,observed_on:!t,obscured:!t,location:!t,positional_accuracy:!t,taxon:(name:!t),user:(login:!t,name:!t),photos:(url:!t,license_code:!t))')
+        { ...COMMON, license: OPEN, photo_license: OPEN, order_by: 'created_at', order: 'desc', per_page: 80 },
+        '(id:!t,observed_on:!t,obscured:!t,location:!t,positional_accuracy:!t,taxon:(name:!t),user:(login:!t,name:!t),photos:(url:!t,license_code:!t),annotations:(controlled_value_id:!t))')
       const seen = new Set()
       const people = new Map()
       const list = make('ol', undefined, { class: 'live' })
       for (const o of data.results) {
         const name = binomial(o)
         // Sakriveno mesto znači da posmatrač ili iNaturalist štite pticu, pa je ne ističemo.
-        if (list.children.length >= SHOWN || !UZIVO[name] || o.obscured || !o.observed_on || (!species && (seen.has(name) || people.get(o.user.login) >= PER_PERSON))) continue
+        if (list.children.length >= SHOWN || !UZIVO[name] || o.obscured || !o.observed_on || !live(o) || seen.has(name) || people.get(o.user.login) >= PER_PERSON) continue
         const li = item(o, list.children.length ? 'small' : 'medium')
         if (!li) continue
         seen.add(name)
@@ -110,15 +142,85 @@
         list.append(li)
       }
       box.replaceChildren(list.children.length ? list : make('p', 'Trenutno nema prijava koje možemo da prikažemo.', { class: 'note' }))
+      steady()
       const sum = document.getElementById('uzivo-mesec')
-      if (sum && !species) month(sum)
+      if (sum) month(sum)
     } catch {
       const p = make('p', undefined, { class: 'protected' })
       const again = make('button', 'Pokušaj ponovo', { type: 'button' })
       again.addEventListener('click', () => latest(box))
       p.append(make('span', 'iNaturalist trenutno ne odgovara. Ostatak strane radi bez njega.'), ' ', again)
       box.replaceChildren(p)
+      steady()
     }
+  }
+
+  // Jedna vrsta u poslednjih 12 meseci. Oba jezika su ovde, jer strane vrsta nemaju rečnik (docs/PREVOD.md).
+  const T = en
+    ? { load: 'Loading from iNaturalist…', none: 'No confirmed records in the past 12 months. This alone does not mean the bird is absent: few records from Serbia reach iNaturalist.',
+        other: 'None of the records from the past 12 months is of the kind we count here.', latest: 'Latest: ', photos: 'None of them has a photo we may show here.', all: 'All records on iNaturalist ↗', one: 'Record ↗', no: 'iNaturalist is not responding right now. The rest of the page works without it.', again: 'Try again',
+        sides: { severno: 'north', severoistočno: 'northeast', istočno: 'east', jugoistočno: 'southeast', južno: 'south', jugozapadno: 'southwest', zapadno: 'west', severozapadno: 'northwest' } }
+    : { load: 'Učitavamo sa iNaturalista…', none: 'Nema potvrđenih prijava u poslednjih 12 meseci. To samo po sebi ne znači da ptice nema: na iNaturalist iz Srbije stiže malo prijava.',
+        other: 'U poslednjih 12 meseci nema prijava koje ovde brojimo.', latest: 'Najnovija: ', photos: 'Nijedna nema fotografiju koju smemo da prikažemo.', all: 'Sve prijave na iNaturalistu ↗', one: 'Prijava ↗', no: 'iNaturalist trenutno ne odgovara. Ostatak strane radi bez njega.', again: 'Pokušaj ponovo' }
+  const date = text => day(text).replaceAll(' ', '\u00a0')
+  const counted = n => en ? n.toLocaleString('en') + (n === 1 ? ' confirmed record' : ' confirmed records')
+    : n.toLocaleString('sr-Latn') + ' ' + plural(n, 'potvrđena prijava', 'potvrđene prijave', 'potvrđenih prijava')
+  const placeOf = o => {
+    const near = typeof UZIVO_POLJA === 'undefined' ? undefined : UZIVO_POLJA[fieldOf(o)]
+    return near && near[0] + (near[1] ? ', ' + (T.sides?.[near[1]] ?? near[1]) : '')
+  }
+
+  async function recent(box) {
+    box.replaceChildren(make('p', T.load))
+    const from = new Date()
+    from.setFullYear(from.getFullYear() - 1)
+    const since = [from.getFullYear(), from.getMonth() + 1, from.getDate()].map(x => String(x).padStart(2, '0')).join('-')
+    const taxon = Number(box.dataset.nedavno)
+    try {
+      const all = await every({ taxon_id: taxon, d1: since },
+        '(id:!t,observed_on:!t,obscured:!t,license_code:!t,location:!t,positional_accuracy:!t,user:(login:!t,name:!t),photos:(url:!t,license_code:!t),annotations:(controlled_value_id:!t))')
+      if (!all) throw new Error('iNaturalist: nepotpun odgovor')
+      if (!all.length) {
+        box.replaceChildren(make('p', T.none))
+        return steady()
+      }
+      // Sakriveno mesto znači da posmatrač ili iNaturalist štite pticu, pa je ne ističemo. Broj i spisak su iz istog
+      // skupa: zbir koji daje iNaturalist ima i uginule ptice, pera i skrivena mesta.
+      const open = all.filter(o => !o.obscured && o.observed_on && live(o))
+        .sort((a, b) => b.observed_on.localeCompare(a.observed_on) || b.id - a.id)
+      const people = new Map()
+      const list = make('ol')
+      for (const o of open) {
+        const photo = openPhoto(o)
+        if (list.children.length === 4) break
+        if (!photo || !OPEN.split(',').includes(o.license_code) || !OPEN.split(',').includes(photo.license_code) || people.get(o.user.login) >= PER_PERSON) continue
+        people.set(o.user.login, (people.get(o.user.login) ?? 0) + 1)
+        const page = 'https://www.inaturalist.org/observations/' + Number(o.id)
+        const li = make('li')
+        const a = make('a', undefined, { href: page, target: '_blank', rel: 'noopener', tabindex: -1, 'aria-hidden': 'true' })
+        a.append(make('img', undefined, { src: photo.url.replace('/square.', '/medium.'), alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }))
+        li.append(a, make('b', date(o.observed_on)))
+        const place = placeOf(o)
+        if (place) li.append(make('small', place))
+        const by = make('small', (o.user.name || o.user.login) + ' · ' + (photo.license_code === 'cc0' ? 'CC0' : photo.license_code.toUpperCase().replace('CC-', 'CC ')) + ' · ')
+        by.append(make('a', T.one, { href: page, target: '_blank', rel: 'noopener' }))
+        li.append(by)
+        list.append(li)
+      }
+      const sum = make('p')
+      if (open.length) sum.append(make('b', counted(open.length)), '. ' + T.latest + date(open[0].observed_on).replace(/\.$/, '') + '. ' + (list.children.length ? '' : T.photos))
+      else sum.append(T.other)
+      const more = make('p')
+      more.append(make('a', T.all, { href: 'https://www.inaturalist.org/observations?' + new URLSearchParams({ place_id: COMMON.place_id, quality_grade: 'research', taxon_id: taxon }), target: '_blank', rel: 'noopener' }))
+      box.replaceChildren(sum, ...(list.children.length ? [list] : []), more)
+    } catch {
+      const again = make('button', T.again, { type: 'button' })
+      again.addEventListener('click', () => recent(box))
+      const p = make('p', T.no + ' ')
+      p.append(again)
+      box.replaceChildren(p)
+    }
+    steady()
   }
 
   // Koliko je mreža pokrila ovog meseca. Bez imena i bez rangiranja.
@@ -127,15 +229,8 @@
     const m = now.getMonth()
     const first = now.getFullYear() + '-' + String(m + 1).padStart(2, '0') + '-01'
     try {
-      const all = []
-      for (let page = 1, total = 1; all.length < total; page++) {
-        // Nepotpun zbir ne prikazujemo.
-        if (page > MAX_PAGES) return
-        const data = await ask({ ...COMMON, d1: first, order_by: 'id', order: 'asc', per_page: 200, page }, '(location:!t,obscured:!t,positional_accuracy:!t,taxon:(name:!t),user:(id:!t))')
-        total = data.total_results
-        if (!data.results.length && all.length < total) return
-        all.push(...data.results)
-      }
+      const all = await every({ d1: first }, '(location:!t,obscured:!t,positional_accuracy:!t,taxon:(name:!t),user:(id:!t))')
+      if (!all) return
       const known = new Map(NEZNANJE.polja.map(f => [f[0], f]))
       const fields = [...new Set(all.map(fieldOf))].map(id => known.get(id)).filter(Boolean)
       const names = new Set(all.map(binomial).filter(n => n.includes(' ')))
@@ -161,6 +256,7 @@
       } else parts.push(make('p', 'Nijedno polje sa manje od 10 eBird prijava za ovaj mesec još nije dobilo novu. Vaša može biti prva.'))
       box.replaceChildren(...parts)
       box.hidden = false
+      steady()
     } catch {}
   }
 
@@ -180,6 +276,7 @@
         span.append(b, ' ', make('span', label))
         return span
       }))
+      steady()
     } catch {}
   }
   const total = document.getElementById('do-sada')
@@ -190,8 +287,10 @@
     for (const e of entries) {
       if (!e.isIntersecting) continue
       watch.unobserve(e.target)
-      latest(e.target)
+      'nedavno' in e.target.dataset ? recent(e.target) : latest(e.target)
     }
   }, { rootMargin: '300px' })
-  document.querySelectorAll('[data-uzivo]').forEach(box => watch.observe(box))
+  // Profil u bazi nastaje kasnije, pa sam prijavljuje svoj prikaz (web/src/Recent.tsx).
+  window.nedavnoVidjeno = box => watch.observe(box)
+  document.querySelectorAll('[data-uzivo],[data-nedavno]').forEach(box => watch.observe(box))
 }

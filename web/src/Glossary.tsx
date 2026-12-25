@@ -8,11 +8,12 @@ const terms: [string, [string, string][]][] = [
     'Reči i skraćenice na sajtu',
     [
       ['Areal', 'Celo područje na kome vrsta živi, a ne samo Srbija. Stanište u celom arealu zato može da bude i savana.'],
+      ['Gnezdarica', 'Ptica koja se u Srbiji gnezdi: ovde polaže jaja i podiže mlade. Neke gnezdarice zimu provode drugde.'],
       ['Gnezdarica¹', 'Crvena knjiga (2018) ovde zajedno računa potvrđeno, verovatno i moguće gnežđenje do 2016. godine.'],
       ['Van gnežđenja', 'Ptice koje se ovde ne gnezde: prolaze na seobi ili zimuju. Crvena knjiga ih ocenjuje posebno, kao negnezdeću populaciju.'],
       ['Prijava', 'Jedan zapis posmatrača da je video ili čuo vrstu. Nije broj ptica: istu pticu može da prijavi više ljudi.'],
       ['Polje', 'Kvadrat na mapi, oko 27 × 28 km, u kome se sabiraju prijave.'],
-      ['Za proveru', 'Vrsta je pomenuta u nekom izvoru, ali nalaz u Srbiji još nije potvrđen. Ne ulazi u broj dokumentovanih vrsta.'],
+      ['Za proveru', 'Vrsta je pomenuta u nekom izvoru, ali nalaz u Srbiji nije potvrđen, ili je ptica pobegla iz uzgoja. Ne ulazi u broj dokumentovanih vrsta.'],
       ['CK', 'Crvena knjiga faune Srbije III, Ptice (2018). Procenjuje koliko je koja vrsta ugrožena u Srbiji.'],
       ['SK', 'Ptice Srbije: kritički spisak vrsta (Šćiban i sar. 2015). Navodi koje su vrste pouzdano zabeležene i koje su se gnezdile.'],
       ['eBird', 'Baza u koju posmatrači širom sveta upisuju spiskove viđenih ptica.'],

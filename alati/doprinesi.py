@@ -10,8 +10,12 @@ from html import escape
 import json
 import math
 
+from liste_ebird import read as read_lists
+from mesta import MINES
 from polja_meseci import check
 from portal_ebird import SEASONS, keys, read_extra
+import period
+import preuzimanja
 from prijave_inat import SEASON
 from putanje import GEO, PODACI, ROOT
 from redovi import redovi
@@ -35,6 +39,18 @@ QUIET_RISK = ('RE', 'CR', 'EN', 'VU')
 QUIET_IDS = ('PS-0156',)  # crna roda
 # Kolekcijski projekat atlasa: ptice, mesta 7147 i 10298, Research Grade i Needs ID.
 PROJECT = 'https://www.inaturalist.org/projects/atlas-ptica-srbije-bird-atlas-of-serbia'
+
+
+# Okvir „Ako je sretnete“. Isti tekst stoji na profilu, iznad mape u bazi i na Globusu.
+CAUTION = 'Posmatrajte iz daljine i ne tražite gnezdo. Tačno mesto ne objavljujte.'
+COLONY = 'Koloniju gledajte izdaleka i ne zaklanjajte ulaze u gnezda.'
+BURROW = 'Gnezdo je u rupi u obali. Gledajte izdaleka i ne zaklanjajte ulaz.'
+DIGGERS = {'PS-0214': COLONY, 'PS-0280': COLONY, 'PS-0215': BURROW}  # pčelarica, bregunica, vodomar
+
+
+def cautions(hush):
+    """Tekst okvira po vrsti. Osetljive vrste imaju stroži, pa on ima prednost."""
+    return {**DIGGERS, **dict.fromkeys(sorted(hush), CAUTION)}
 
 
 def link(url, text):
@@ -98,7 +114,8 @@ def load(rows, groups, protected, second):
             picks.sort(key=lambda pid: (-seen[pid] / len(near), -share[pid], pid))
             hints[cell, m] = [(pid, seen[pid], len(near), share[pid], first) for pid in picks]
     inat = {(cell, pid) for cell, _, pid in seen_there}
-    return dict(inat=inat, cells=cells, totals=totals, counts=counts, hints=hints, allowed=allowed, quiet=hush, date=source['preuzeto'][:10])
+    lists = {(c, m): read['polja'][f'{c}-{m + 1}'] for read in [read_lists()] for c in cells for m in range(12)}
+    return dict(lists=lists, inat=inat, cells=cells, totals=totals, counts=counts, hints=hints, allowed=allowed, quiet=hush, date=source['preuzeto'][:10])
 
 
 def elsewhen(data, cell, pid):
@@ -174,16 +191,19 @@ def best_gaps(data, pid):
 def card(data, pid):
     """Mala kartica na profilu vrste. Za osetljive vrste umesto poziva stoji molba."""
     if pid not in data['allowed']:
-        return ('<aside class="gapcard"><h2>Ako je sretnete</h2><p>Posmatrajte iz daljine i ne tražite gnezdo. '
-                'Tačno mesto ne objavljujte. Zato ovde ne pišemo gde prijave nedostaju. '
+        return (f'<aside class="gapcard"><h2>Ako je sretnete</h2><p>{CAUTION} Zato ovde ne pišemo gde prijave nedostaju. '
                 + link('ucestvujte.html#pravila', 'Zašto?') + '</p></aside>')
+    near_nest = ''
+    if pid in DIGGERS:
+        near_nest = (f'<aside class="gapcard"><h2>Ako je sretnete</h2><p>{DIGGERS[pid]} '
+                     + link('ucestvujte.html#pravila', 'Zašto?') + '</p></aside>')
     gaps = best_gaps(data, pid)
     if not gaps:
-        return ''
+        return near_nest
     items = ''.join(
-        f'<li><a href="ucestvujte.html#polje-{cell}-{m + 1}"><span translate="no">{escape(data["near"][cell][0])}</span> <span>{data["near"][cell][1]}</span> <b>{MONTHS[m]}</b></a>'
+        f'<li><a href="ucestvujte.html#polje-{cell}-{m + 1}"><span translate="no">{escape(data["near"][cell][0])}</span> <span>{data["near"][cell][1]}</span> <b>{MONTHS[m].capitalize()}</b></a>'
         f'<small>ima je u {seen} od {near} polja unaokolo</small></li>' for cell, m, seen, near in gaps)
-    return ('<aside class="gapcard"><h2>Gde njene prijave nedostaju?</h2>'
+    return (near_nest + '<aside class="gapcard"><h2>Gde njene prijave nedostaju?</h2>'
             '<p>U ovim poljima tog meseca nema nijedne eBird prijave, a u bar polovini okolnih polja ih ima. '
             'Možda je tu, a niko je nije upisao. A možda joj ovde stanište ne odgovara.</p>'
             f'<ul>{items}</ul></aside>')
@@ -255,8 +275,8 @@ def teaser(data, outline, missing):
     return f"""<section id="neznanje" class="unknown"><div><h2>Šta još ne znamo o pticama Srbije</h2>
 <p>Atlas pokazuje i rupe u podacima, da se zna gde trud istraživača i posmatrača najviše vredi.</p>
 <ul>{items}</ul><a class="cta" href="ucestvujte.html">Učestvujte u istraživanju</a></div>
-<figure><svg viewBox="0 0 325 455" role="img" aria-label="Mapa prijava ptica po poljima i mesecima. Bela polja nemaju nijednu prijavu.">{boxes}<path d="{frame(outline)}"/></svg>
-<figcaption><b id="neznanje-mesec">januar</b> <button type="button" id="neznanje-pusti" hidden>Pusti ponovo</button><span>Bela polja nemaju nijednu eBird prijavu u tom mesecu, od 2000. do 2025.</span></figcaption></figure></section>"""
+<figure><svg viewBox="0 0 325 455" role="img" aria-label="Mapa prijava ptica po poljima i mesecima. Prazna polja nemaju nijednu prijavu.">{boxes}<path d="{frame(outline)}"/></svg>
+<figcaption><b id="neznanje-mesec">Januar</b> <button type="button" id="neznanje-pusti" hidden>Pusti ponovo</button><span>Prazna polja nemaju nijednu eBird prijavu u tom mesecu, od 2000. do 2025.</span></figcaption></figure></section>"""
 
 
 def way(ident, time, title, text):
@@ -268,37 +288,56 @@ def when(*months):
     return '<span class="when" aria-hidden="true">' + ''.join('<i class="on"></i>' if m in months else '<i></i>' for m in range(1, 13)) + '</span>'
 
 
-def step(n, title, text):
-    return (f'<li><input type="checkbox" id="korak-{n}"><div><h3><label for="korak-{n}">{title}</label></h3><p>{text}</p></div></li>')
+def step(kind, n, title, text):
+    return (f'<li><input type="checkbox" id="{kind}-{n}"><div><h3><label for="{kind}-{n}">{title}</label></h3><p>{text}</p></div></li>')
+
+
+def follow(ident, *links):
+    """Ispod poslednjeg koraka: dokle je posetilac stigao i kuda može dalje."""
+    items = ''.join(f'<li>{link(url, text)}</li>' for url, text in links)
+    return f'<div class="next"><p id="{ident}" class="done" role="status" hidden></p><h3>Šta dalje?</h3><ul>{items}</ul></div>'
 
 
 def body(data, outline):
     y, m, d = map(int, data['date'].split('-'))
     options = ''.join(f'<option value="{c}">{escape(n)}</option>' for n, c in data['places'])
     empty, slots = almost_empty(data), f'{len(inner(data)) * 12:,}'.replace(',', '.')
-    steps = ''.join(step(n, *s) for n, s in enumerate((
+    steps = ''.join(step('korak', n, *s) for n, s in enumerate((
         ('Zabeležite pticu',
          'Slikajte je ili snimite glas. Slika ne mora da bude lepa, dovoljno je da se ptica vidi. Ne prilazite gnezdu.'),
         ('Otvorite nalog',
-         f'''Na sajtu {link('https://www.inaturalist.org/signup', 'iNaturalist')} ili u njihovoj aplikaciji. Za dete mlađe od 13 godina {link('https://help.inaturalist.org/en/support/solutions/articles/151000216150-how-can-i-make-an-account-for-my-child-who-is-under-13-years-of-age-', 'nalog otvara roditelj')}, uz proveru karticom od 1 USD.'''),
+         f'''Na sajtu {link('https://www.inaturalist.org/signup', 'iNaturalist')} ili u besplatnoj aplikaciji. Na iPhone-u i Androidu zove se „iNaturalist“, a „iNaturalist Next“ za Android je još probna. Nalog obično već ima licencu CC BY-NC: svako sme da koristi vašu prijavu i sliku uz vaše ime, ali ne za zaradu. To je dovoljno da prijava stigne do GBIF-a. Za dete mlađe od 13 godina {link('https://help.inaturalist.org/en/support/solutions/articles/151000216150-how-can-i-make-an-account-for-my-child-who-is-under-13-years-of-age-', 'nalog otvara roditelj')}, uz proveru karticom od 1 USD.'''),
         ('Dodajte snimak',
-         f'''Jedna prijava je jedna ptica ili jedno jato iste vrste. Više slika iste ptice stavite u istu prijavu. {link('https://help.inaturalist.org/en/support/solutions/articles/151000197160', 'Uputstvo za aplikaciju')} je na engleskom.'''),
+         f'''Jedna prijava je jedna ptica ili jedno jato iste vrste. Više slika iste ptice stavite u istu prijavu. {link('https://help.inaturalist.org/en/support/solutions/articles/151000192921-how-to-make-an-observation', 'Uputstvo za telefon i za sajt')} je na engleskom.'''),
         ('Proverite datum i mesto',
          'Treba da stoji kada i gde ste videli pticu, a ne gde ste sada. Oboje vide svi. Kod kuće, škole ili gnezda izaberite skriveno mesto (Obscured), jer iNaturalist ne skriva sam svaku retku vrstu.'),
         ('Upišite vrstu',
          'Ako je ne znate, upišite samo „Aves“, što znači ptice. Drugi će predložiti vrstu. Kada se dovoljno njih složi, prijava dobija oznaku „Research Grade“.'),
-        ('Proverite licencu',
-         'Novi nalog obično već ima CC BY-NC: svako sme da koristi podatak uz vaše ime, ali ne za zaradu. To je dovoljno. Odgovaraju i CC0 i CC BY. Nalazi se u podešavanjima naloga, pod Content &amp; Display. Bez jedne od te tri licence prijava ne stiže do GBIF-a.'),
+        ('Pošaljite',
+         'Dodirnite „Upload“, a na sajtu „Submit“. U novoj aplikaciji „Save“ čuva prijavu samo u telefonu. Obična aplikacija za Android šalje je sama kada ima interneta. Dok nije poslata, ne vidi je niko osim vas.'),
+    ), 1))
+    checklist = ''.join(step('lista', n, *s) for n, s in enumerate((
+        ('Pripremite aplikaciju',
+         f'''eBird je besplatan za {link('https://apps.apple.com/app/ebird/id988799279', 'iPhone')} i {link('https://play.google.com/store/apps/details?id=edu.cornell.birds.ebird', 'Android')}, a ima i srpski jezik. U podešavanjima preuzmite paket vrsta (Packs) za Srbiju, da spisak radi i bez interneta.'''),
+        ('Počnite listu',
+         'Kada krenete, dodirnite „Start checklist“. Aplikacija sama meri vreme i put.'),
+        ('Upišite sve vrste koje prepoznate',
+         'I vrapca i vranu, uz broj ptica. Ako ih niste brojali, umesto broja stavite X. Vrstu u koju niste sigurni izostavite.'),
+        ('Izaberite mesto',
+         'Dodirnite naziv mesta na vrhu liste i stavite tačku tamo gde ste gledali. Tačka određuje koje polje mape popunjavate. Vide je svi.'),
+        ('Završite i pošaljite',
+         'Dodirnite „Stop“. Na pitanje da li su to sve vrste koje ste prepoznali odgovorite iskreno, pa dodirnite „Submit“. Lista koja ostane pod „Not Submitted“ postoji samo u vašem telefonu.'),
     ), 1))
     return f"""<article class="know give"><div class="hero"><div class="call-in">
 <h1>Učestvujte u istraživanju</h1>
 <p>Svako obojeno polje popunio je neko ko je zastao, pogledao pticu i to upisao. Polja sa zlatnim okvirom još čekaju. Ne morate da budete stručnjak.</p>
 <div class="acts"><a class="cta" href="#posaljite">Pošaljite prvu fotografiju</a><a class="cta ghost" href="#izlet">Nađite prazno polje</a></div>
+<p class="fine">Fotografija ide na iNaturalist i ne popunjava polje. Polje popunjava {link('#lista', 'lista ptica na eBird-u')}.</p>
 <p id="do-sada" class="so-far" aria-live="off"></p></div>
 <svg id="polja" class="ptica" viewBox="0 0 325 455" role="img" aria-label="Polja sa mape Srbije. Polja sa zlatnim okvirom ovog meseca nemaju nijednu eBird prijavu.">{kingfisher(data)}<path d="{frame(outline)}"/></svg>
 <div id="polja-tekst" class="tale" hidden><div aria-live="polite"><h2 id="polja-naslov"></h2><div id="polja-opis"></div></div>
 <div class="acts"><button type="button" class="cta fill" id="polja-jedno">Popunite jedno polje</button><button type="button" class="cta ghost" id="polja-sva">Popunite sva</button></div>
-<p class="fine">Što je polje svetlije, to ima više prijava. Ovo je samo prikaz. Pravo polje se popuni kada neko pošalje listu ptica na eBird, jer ova mapa broji eBird prijave od 2000. do 2025.</p></div></div>
+<p class="fine">Ovde svetlije polje ima više prijava. Mapa niže na strani ima svoje boje i legendu. Ovo je samo prikaz. Pravo polje popunjava lista na eBird-u, i to tek kada stigne novi godišnji paket podataka. Današnji izlazak zato ne menja mapu odmah.</p></div></div>
 
 <h2 class="ways-title">Koliko vremena imate?</h2>
 <nav class="ways" aria-label="Koliko vremena imate?">
@@ -310,52 +349,61 @@ def body(data, outline):
 </nav>
 
 <section id="uzivo" tabindex="-1"><h2>Upravo stiglo iz Srbije</h2>
-<p>Najnovije potvrđene prijave sa iNaturalista, po jedna za svaku vrstu i najviše dve od iste osobe. Vaša može biti sledeća.</p>
+<p>Potvrđene prijave koje su poslednje stigle na iNaturalist, po jedna za svaku vrstu i najviše dve od iste osobe. Neko pošalje i staru fotografiju, zato uz svaku piše kada je ptica viđena. Vaša može biti sledeća.</p>
 <div data-uzivo></div>
 <noscript translate="no"><p>Prikaz traži JavaScript. Prijave su na sajtu <a href="https://www.inaturalist.org/observations?place_id=7147,10298&amp;taxon_id=3">iNaturalist</a>.</p></noscript>
 <div id="uzivo-mesec" class="month" hidden></div>
-<p class="note">Mesto je dato samo kao polje od oko 27 × 28 km. Grabljivice, sove, crnu rodu i ugrožene gnezdarice ovde ne prikazujemo. Slike i brojevi, i oni na vrhu strane, stižu pravo sa iNaturalista, koji pri tome vidi vašu IP adresu.</p></section>
+<p class="note">Mesto je dato samo kao polje od oko 27 × 28 km. Grabljivice, sove, crnu rodu i ugrožene gnezdarice ovde ne prikazujemo, a ni prijave označene kao uginula ptica. Slike i brojevi, i oni na vrhu strane, stižu pravo sa iNaturalista, koji pri tome vidi vašu IP adresu.</p></section>
 
 <section id="posaljite" tabindex="-1" class="trail"><div class="trail-side"><h2>Pošaljite prvu fotografiju</h2>
 <p>{link('https://www.inaturalist.org/', 'iNaturalist')} je besplatna svetska mreža na kojoj ljubitelji prirode i stručnjaci zajedno određuju vrste. Fotografiju ne šaljete nama, već tamo. Tako je drugi provere, a podatak ostaje sačuvan i za istraživače.</p>
-<p class="mark">Označite korak kada ga završite. Oznake ostaju samo u vašem pregledaču.</p><p id="koraci-stanje" class="done" role="status" hidden></p>
+<p class="mark">Označite korak kada ga završite. Oznake ostaju samo u vašem pregledaču.</p>
 <aside class="aha"><h3>Pridružite se Atlasu na iNaturalistu</h3><p>Projekat {link(PROJECT, 'Atlas ptica Srbije')} okuplja prijave ptica iz cele Srbije na jednom mestu. Vaše ulaze same, i ako se ne pridružite. Ako se pridružite, na prijavi se vidi oznaka projekta.</p></aside></div>
-<ol class="steps">{steps}</ol></section>
+<div><ol class="steps">{steps}</ol>
+{follow('koraci-stanje', (PROJECT, 'Pogledajte prijave u projektu Atlasa'), ('#kada', 'Kada vaša prijava stiže ovamo'), ('#izlet', 'Nađite prazno polje za sledeći izlazak'))}</div></section>
+
+<section id="lista" tabindex="-1" class="trail"><div class="trail-side"><h2>Pošaljite prvu listu</h2>
+<p>{link('https://ebird.org/', 'eBird')} je besplatna svetska baza za one koji ptice prepoznaju. Od tih lista nastaju mape i kalendar na ovom sajtu, i samo one popunjavaju prazna polja.</p>
+<p>Pre slanja pročitajte {link('#javno', 'šta je javno i kako da sačuvate gnezdo')}. {link('https://support.ebird.org/support/solutions/articles/48000957940', 'Zvanično uputstvo')} je na engleskom.</p>
+<p>Ako ste neku pticu i slikali, {link('https://support.ebird.org/en/support/solutions/articles/48000825713-uploading-media', 'dodajte sliku na istu listu')}.</p></div>
+<div><ol class="steps">{checklist}</ol>
+{follow('lista-stanje', ('#izlet', 'Nađite prazno polje za sledeći izlazak'), ('#kada', 'Kada vaša prijava stiže ovamo'))}</div></section>
 
 <section id="pet-minuta" tabindex="-1"><h2>Imate pet minuta</h2>
 <aside class="aha" id="javno"><h3>Pre nego što pošaljete</h3><ul class="rules">
 <li><b>Mesto i vreme vide svi.</b> Na iNaturalistu možete da izaberete skriveno mesto (Obscured). Na eBird-u tačku ne možete da sakrijete, samo {link('https://ebird.org/news/privacy-in-ebird-and-how-to-protect-your-data', 'ime ili celu listu')}. Ako ne želite da se vidi gde živite, ptice za eBird beležite u parku, a ne u dvorištu.</li>
 <li><b>Gnezdo i noćište ne otkrivajte.</b> Oba servisa sama skrivaju samo neke retke vrste. Za eBird sačekajte da ptice odu, pa listu pošaljite {link('https://support.ebird.org/en/support/solutions/articles/48000803210-sensitive-species-in-ebird', 'bez tačnog mesta')}, na primer samo sa imenom parka.</li>
 <li><b>eBird nije za mlađe od 13 godina.</b> Tako pišu {link('https://www.birds.cornell.edu/home/terms-of-use/', 'pravila korišćenja')}. Kada ptice beležite sa detetom, listu pošaljite sa svog naloga.</li></ul></aside><div class="help two-up">
-<article><h3>Prepoznali ste pticu</h3><p>Upišite je u {link('https://ebird.org/', 'eBird')}. Nalog i aplikacija su besplatni. Od tih podataka nastaju mape i kalendar na ovom sajtu.</p></article>
+<article><h3>Prepoznali ste pticu</h3><p>Upišite je u {link('https://ebird.org/', 'eBird')}. Nalog i aplikacija su besplatni. Od tih podataka nastaju mape i kalendar na ovom sajtu. {link('#lista', 'Pogledajte kako')}, korak po korak.</p></article>
 <article><h3>Imate fotografiju ili snimak</h3><p>Pošaljite ih na iNaturalist, i kada niste sigurni koja je ptica. {link('#posaljite', 'Pogledajte kako')}, korak po korak.</p></article>
-<article><h3>Imate beležnicu ili tabelu</h3><p>Stare beleške vrede ako imaju vrstu, datum i mesto. {link('kontakt.html#podaci', 'Pišite nam')} šta imate, a dogovorićemo se kako da ih sačuvamo.</p></article>
+<article><h3>Imate beležnicu ili tabelu</h3><p>Stare beleške vrede ako imaju vrstu, tačan datum i mesto. Možete sami da ih upišete u eBird: {link('https://support.ebird.org/en/support/solutions/articles/48000804866', 'listu po listu')} ili {link('https://support.ebird.org/en/support/solutions/articles/48000907878-upload-spreadsheet-data-to-ebird', 'kao tabelu')}. Mi ih ne unosimo, ali ako ne znate odakle da počnete, {link('kontakt.html#podaci', 'pišite nam')}.</p></article>
 <article id="greska"><h3>Našli ste grešku na sajtu</h3><p>{link('kontakt.html#greska', 'Pišite nam')} šta piše na sajtu i gde ste našli tačan podatak.</p><p>Pogrešnu pojedinačnu prijavu ispravite tamo gde je upisana, u eBird-u ili na iNaturalistu.</p></article>
 </div></section>
 
 <section id="izlet" tabindex="-1"><h2>Gde su potrebni posmatrači</h2>
-<p>Izaberite mesto i mesec. Što je polje bleđe, to je manje prijava ptica u tom mesecu, u zbiru za 26 godina. Od {slots} kombinacija polja i meseca, <b>{empty}</b> ima manje od deset prijava. Računamo samo polja kojima je bar polovina površine u obuhvatu mape. Ostala su oivičena isprekidanom linijom.</p>
+<p>Izaberite mesto i mesec. Što je boja slabija, to je manje prijava ptica u tom mesecu, u zbiru za 26 godina. Od {slots} kombinacija polja i meseca, <b>{empty}</b> ima manje od deset prijava. Računamo samo polja kojima je bar polovina površine u obuhvatu mape. Ostala su oivičena isprekidanom linijom.</p>
 <div class="tools"><label>Mesto <select id="mesto" translate="no"><option value="">—</option>{options}</select></label></div>
 <div class="gapmap"><div><svg id="mapa" role="img" aria-label="Mapa prijava po poljima za izabrani mesec. Isti podaci su u CSV datoteci."></svg><ul class="scale" id="skala"></ul></div>
 <div id="kartica"><h3 id="naslov"></h3><div class="count" aria-live="polite"><p id="stanje"></p><p id="prosek"></p></div>
 <div id="meseci" role="group" aria-label="Mesec"></div>
-<h4>Koje vrste ovde nedostaju?</h4><p class="note" id="objasnjenje"></p><div id="vrste"></div>
+<h4>Koje vrste ovde nedostaju?</h4><p class="note" id="objasnjenje"></p><div id="vrste"></div><p class="note">Grabljivice, sove, crnu rodu i ugrožene gnezdarice namerno skrivamo sa ovog spiska, radi zaštite ptica. To ne znači da ih ovde nema.</p>
 <h4>Najmanje prijava u blizini</h4><div class="seg" id="blizu"></div>
-<p class="note"><a id="osm" rel="noopener" target="_blank">Otvori polje na mapi OpenStreetMap ↗</a></p></div></div>
+<p class="note"><a id="granice-polja">Pogledajte granice polja na mapi</a>. Računa se tačka koju izaberete za listu, bilo gde unutar njih.</p></div></div>
 <noscript translate="no"><p>Mapa traži JavaScript. Isti podaci su u CSV datoteci ispod.</p></noscript>
 <aside class="aha"><h3>Kako nastaje spisak?</h3><p>Upoređujemo polje sa poljima oko njega, a gde su i ona prazna, uzimamo i sledeći krug. Vrstu predlažemo ako je tog meseca prijavljena u bar polovini tih polja, a ovde nijednom od 2000. do 2025. Preskačemo je i ako je iNaturalist ovde beleži u toj sezoni. To je trag, a ne dokaz. Na planini nećete naći barsku pticu, zato pogledajte i stanište. Pišemo ga samo kada imamo podatak za Srbiju.</p></aside>
-<p class="note" translate="no">eBird preko GBIF-a, presek od {d}. {m}. {y}. · Polje je veliko oko 27 × 28 km i nosi ime mesta u njemu ili najbližeg mesta. <a href="polja-meseci.csv" download>Preuzmi polja po mesecima (CSV)</a> · Položaj mesta: {link('https://www.geonames.org/', 'GeoNames')}, CC BY 4.0</p>
+<p class="note" translate="no">eBird preko GBIF-a, presek od {d}. {m}. {y}. · Polje je veliko oko 27 × 28 km i nosi ime mesta u njemu ili najbližeg mesta. <a href="polja-meseci.csv" download>Preuzmi polja po mesecima (CSV)</a>, CC BY 4.0, uz navođenje eBird-a i Atlasa · <a href="podaci.html#preuzimanje">Sve tabele</a> · Položaj mesta: {link('https://www.geonames.org/', 'GeoNames')}, CC BY 4.0</p>
 <h3>Pre nego što krenete</h3>
+<p>Polje popunjava lista poslata na eBird. {link('#lista', 'Pogledajte kako se šalje')}.</p>
 <ul class="rules"><li><b>Upišite sve vrste koje prepoznate</b>, i vrapca i vranu. Tek takva lista govori i šta nije bilo tu.</li>
 <li><b>Upišite i ako je bilo malo ptica.</b> Obilazak sa tri vrste u praznom polju vredi više od stote liste sa istog jezera.</li>
 <li><b>Tačno mesto gnezda i noćišta ne upisujte</b>, ni na eBird. {link('#javno', 'Šta je javno i šta servis skriva')}</li>
 <li><b>Ostanite na putevima i stazama.</b> Za privatno zemljište tražite dozvolu, a uz državnu granicu proverite pravila kod policije.</li>
-<li><b>Bujanovac: opasnost od mina.</b> U ovoj opštini još ima {link('https://arhiva.czrs.gov.rs/lat/minska-situacija.php', 'površina sumnjivih na mine')}. Raspitajte se lokalno pre izlaska i ne skrećite sa puta. Isto uradite i na Kosovu i Metohiji.</li></ul></section>
+<li>{MINES}</li></ul></section>
 
 <section id="redovno" tabindex="-1"><h2>Možete redovno</h2>
 <p>Najvredniji podatak je isto mesto, izbrojano na isti način, godinu za godinom. Popise organizuje Društvo za zaštitu i proučavanje ptica Srbije.</p><div class="year">
 <article><div class="season"><b>Januar</b>{when(1)}</div><div><h3>Zimski popis vodenih ptica</h3><p>Može da se priključi {link('https://www.021.rs/zivot/svet-zivotinja/431859/drustvo-za-zastitu-ptica-srbije-poziva-gradjane-prikljucite-se-popisu-ptica-vodenih-stanista', 'svako, bez obzira na predznanje')}. U 2026. trajao je od 8. do 31. januara. Za uputstva i termine za 2027. pišite na iwc@pticesrbije.rs.</p></div></article>
-<article><div class="season"><b>Decembar</b>{when(12)}</div><div><h3>Popis utina na zimovalištu</h3><p>Utine zimi dan provode u krošnjama, često usred grada. {link('https://inpress.rs/2026/12/05/pogledajte-u-krosnje-gradskih-parkova-pocinje-zimski-popis-sova-utina-u-srbiji-evo-kako-i-vi-mozete-da-ucestvujete/', 'Popis za 2026.')} traje tokom decembra. Brojte sa zemlje, tiho. Mesto pošaljite Društvu kroz njihov obrazac, a ne na mreže.</p></div></article>
+<article><div class="season"><b>Novembar–decembar</b>{when(11, 12)}</div><div><h3>Popis utina na zimovalištu</h3><p>Utine zimi dan provode u krošnjama, često usred grada. {link('https://pticesrbije.rs/pocinje-zimski-popis-utina-prikljucite-se/', 'Popis za 2026.')} trajao je od 23. novembra do 23. decembra, sa težištem na Vojvodini. Na toj strani je i obrazac za prijavu. Brojte sa zemlje, tiho. Mesto šaljite Društvu, a ne na mreže.</p></div></article>
 <article><div class="season"><b>April–jun</b>{when(4, 5, 6)}</div><div><h3>Popis čestih ptica</h3><p>Za one koji ptice prepoznaju i po glasu. Dva obilaska istog kvadrata svakog proleća. Koordinatori su na strani {link('https://pecbms.info/country/serbia/', 'evropskog programa')}.</p></div></article>
 <article><div class="season"><b>Proleće i leto</b>{when(3, 4, 5, 6, 7, 8)}</div><div><h3>Atlas gnezdarica Srbije</h3><p>Društvo prikuplja podatke o pticama koje se gnezde. {link('https://pticesrbije.rs/ucestvujte-u-izradi-prvog-atlasa-gnezdarica-srbije/', 'Poziv iz 2023')} navodi adresu podaci@pticesrbije.rs.</p></div></article>
 <article><div class="season"><b>Cele godine</b>{when(*range(1, 13))}</div><div><h3>Vaše mesto</h3><p>Izaberite park, baru ili put kojim ionako prolazite. Jednom mesečno zabeležite sve ptice i trajanje šetnje. Za godinu dana imate niz kakav za većinu mesta u Srbiji ne postoji.</p></div></article>
@@ -370,20 +418,23 @@ def body(data, outline):
 <section id="zastita" tabindex="-1"><h2>Zaštita ne traži predznanje</h2>
 <ul class="rules"><li>{link('pomoc.html#povredjena', 'Povređena ptica')} ili {link('pomoc.html#ptic', 'ptić na zemlji')}: šta da uradite i koga da zovete.</li>
 <li>{link('pomoc.html#otrov', 'Trovanje, krivolov i hvatanje ptica')}: ništa ne dirajte, zovite policiju.</li>
+<li>{link('prijava.html', 'Seča stabala sa gnezdima, svetla uz sove, uništavanje staništa')}: kome da prijavite i šta da napišete.</li>
 <li>{link('pomoc.html#zastita', 'Prozori, mačke, orezivanje i hranilice')}: šta možete da promenite u svom dvorištu.</li>
 <li>{link('sta-ne-znamo.html#prsten', 'Ptica sa prstenom')}: jedna prijavljena oznaka otkriva koliko je stara i odakle je.</li></ul></section></div>
 
 <section id="kada" tabindex="-1"><h2>Kada vaša prijava stiže ovamo?</h2>
 <p>Ne odmah, i ne svaka. Zato ovde stoje tačni uslovi.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Uslovi po izvoru"><table class="src"><thead><tr><th scope="col">Gde ste upisali</th><th scope="col">Šta je uslov</th><th scope="col">Kada je na GBIF-u</th><th scope="col">Gde je vidite na ovom sajtu</th></tr></thead><tbody>
-<tr><th scope="row">eBird</th><td>Lista je javna i ima tačno mesto. Neobičnu prijavu prvo {link('https://support.ebird.org/support/solutions/articles/48000795278', 'pregleda volonter')}. Licencu ne birate.</td><td>{link('https://support.ebird.org/en/support/solutions/articles/48000838205/', 'Jednom godišnje')}. Paket iz oktobra 2026. završava se sa 2025. godinom.</td><td>U kalendaru, na mapama i na ovoj strani, kada posle novog paketa osvežimo podatke. Ako se raspored ne promeni, prijava iz 2027. stiže u jesen 2028.</td></tr>
-<tr><th scope="row">iNaturalist</th><td>Nalaz ima datum, mesto i fotografiju ili snimak, vrstu su potvrdili drugi članovi („Research Grade“), a {link('https://help.inaturalist.org/en/support/solutions/articles/151000170346', 'licenca nalaza')} je CC0, CC BY ili CC BY-NC.</td><td>Novi paket izlazi svake nedelje.</td><td>Čim je potvrđena, može da se pojavi u prikazu {link('#uzivo', 'Upravo stiglo')}. Zatim u sloju „Svet“ na {link('Globus.html', 'Globusu')}, koji mape uzima pravo sa GBIF-a. U kalendaru i na mapama stoji kao poseban izvor, kada osvežimo podatke. Mapa „Gde su potrebni posmatrači“ broji samo eBird prijave.</td></tr>
-<tr><th scope="row">Popisi i atlas Društva</th><td>Pravila određuje Društvo.</td><td>Nismo našli njihovu zbirku na GBIF-u.</td><td>Samo kroz objavljene rezultate, uz navedeni izvor.</td></tr>
+<ul class="rules"><li><b>eBird: jednom godišnje.</b> Ako se raspored ne promeni, prijava iz 2026. stiže u jesen 2027, a prijava iz 2027. u jesen 2028. {link(period.WHY, 'Zašto?')}</li>
+<li><b>iNaturalist: čim je drugi potvrde</b>, može da se pojavi u prikazu {link('#uzivo', 'Upravo stiglo')}. Na mape stiže kada osvežimo podatke.</li></ul>
+<div class="scroll" tabindex="0" role="region" aria-label="Uslovi po izvoru"><table class="src uslovi"><thead><tr><th scope="col">Gde ste upisali</th><th scope="col">Šta je uslov</th><th scope="col">Kada je na GBIF-u</th><th scope="col">Gde je vidite na ovom sajtu</th></tr></thead><tbody>
+<tr><th scope="row">eBird</th><td><div class="lab">Šta je uslov</div>Lista je javna i ima tačno mesto. Neobičnu prijavu prvo {link('https://support.ebird.org/support/solutions/articles/48000795278', 'pregleda volonter')}. Licencu ne birate.</td><td><div class="lab">Kada je na GBIF-u</div>{link('https://support.ebird.org/en/support/solutions/articles/48000838205/', 'Jednom godišnje')}. Paket iz oktobra 2026. završava se sa 2025. godinom.</td><td><div class="lab">Gde je vidite na ovom sajtu</div>U kalendaru, na mapama i na ovoj strani, kada posle novog paketa osvežimo podatke.</td></tr>
+<tr><th scope="row">iNaturalist</th><td><div class="lab">Šta je uslov</div>Nalaz ima datum, mesto i fotografiju ili snimak, vrstu su potvrdili drugi članovi („Research Grade“), a {link('https://help.inaturalist.org/en/support/solutions/articles/151000170346', 'licenca nalaza')} je CC0, CC BY ili CC BY-NC.</td><td><div class="lab">Kada je na GBIF-u</div>Novi paket izlazi svake nedelje.</td><td><div class="lab">Gde je vidite na ovom sajtu</div>Čim je potvrđena, može da se pojavi u prikazu {link('#uzivo', 'Upravo stiglo')}. Zatim na {link('Globus.html', 'Globusu')}, u sloju „Prijave vrste u svetu · GBIF“, koji stiže pravo sa GBIF-a. Na profilu vrste je u delu „Nedavno viđeno“, osim kod osetljivih vrsta. U kalendaru i na mapama stoji kao poseban izvor, kada osvežimo podatke. Mapa „Gde su potrebni posmatrači“ broji samo eBird prijave.</td></tr>
+<tr><th scope="row">Popisi i atlas Društva</th><td><div class="lab">Šta je uslov</div>Pravila određuje Društvo.</td><td><div class="lab">Kada je na GBIF-u</div>Nismo našli njihovu zbirku na GBIF-u.</td><td><div class="lab">Gde je vidite na ovom sajtu</div>Samo kroz objavljene rezultate, uz navedeni izvor.</td></tr>
 </tbody></table></div></section>
 
 <section id="pravila" tabindex="-1"><h2>Dva pravila</h2>
 <div class="help two-up"><article><h3>„Nema prijava“ ne znači „nema ptica“</h3><p>Prazno polje govori o posmatračima. Ako ste vrstu tražili i niste je našli, i to je podatak: potpuna lista ga čuva.</p></article>
-<article class="stop"><h3>Gnezda ne tražimo</h3><p>Uznemirena ptica može da napusti jaja ili mlade. Zato na spisku nikad nema grabljivica, sova, crne rode ni vrsta kojima je gnezdeća populacija ranjiva ili ugrožena.</p><p>Osam vrsta eBird uopšte ne deli za Srbiju. Njihova praznina na mapi je zaštita, a ne propust. {link('podaci.html#osetljive', 'Koje su to vrste?')}</p><p>Ne puštajte snimke glasa da biste dozvali pticu i ne objavljujte mesto gnezda ili noćišta.</p></article></div></section></article>
+<article class="stop"><h3>Gnezda ne tražimo</h3><p>Uznemirena ptica može da napusti jaja ili mlade. Zato na spisku nikad nema grabljivica, sova, crne rode ni vrsta kojima je gnezdeća populacija ranjiva ili ugrožena.</p><p>Prijave osam vrsta eBird za Srbiju skriva. Njihova praznina na mapi je zaštita, a ne propust. {link('podaci.html#osetljive', 'Koje su to vrste?')}</p><p>Ne puštajte snimke glasa da biste dozvali pticu i ne objavljujte mesto gnezda ili noćišta.</p></article></div></section></article>
 <script src="doprinesi-podaci.js"></script><script src="uzivo-vrste.js"></script><script src="doprinesi.js"></script><script src="uzivo.js"></script><script src="ucestvujte.js"></script>"""
 
 
@@ -399,7 +450,7 @@ def build(dst, data, birds, outline, version, shell):
         f = data['fields'][c]
         hints = [None if lists[c, m] is None else [[index[p], *rest] for p, *rest in lists[c, m]] for m in range(12)]
         fields.append([c, round(f['lon'], 4), f['lat'], f['udeo'], *data['near'][c],
-                       [data['totals'][c, m] for m in range(12)], [len(data['counts'][c, m]) for m in range(12)], hints])
+                       [data['totals'][c, m] for m in range(12)], [len(data['counts'][c, m]) for m in range(12)], hints, [data['lists'][c, m] for m in range(12)]])
     payload = dict(okvir=outline, prag=MIN_SHARE, polja=fields,
                    vrste=[[pid, names[pid], habitat[pid], thumbs[pid]] for pid in used])
     text = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
@@ -408,6 +459,9 @@ def build(dst, data, birds, outline, version, shell):
     live = {b['naziv_lat'].lower(): [b['id'], b['naziv_sr']] for b in birds if b['id'] in data['allowed']}
     (dst / 'uzivo-vrste.js').write_text(f"const UZIVO = {json.dumps(live, ensure_ascii=False, separators=(',', ':'))}\n",
                                         encoding='utf8', newline='\n')
+    # Isti nazivi polja za „Nedavno viđeno“ na profilima, bez velike datoteke ove strane.
+    near = json.dumps(data['near'], ensure_ascii=False, separators=(',', ':'))
+    (dst / 'uzivo-polja.js').write_text(f'const UZIVO_POLJA = {near}\n', encoding='utf8', newline='\n')
     html = shell('Učestvujte u istraživanju · Atlas ptica Srbije',
                  'Gde i kog meseca u Srbiji nedostaju prijave ptica, i kako svako može da pomogne istraživanju i zaštiti.',
                  body(data, outline), version, page='ucestvujte.html')
@@ -418,9 +472,9 @@ def build(dst, data, birds, outline, version, shell):
         (dst / name).write_bytes((WEB / name).read_bytes())
     with (dst / 'polja-meseci.csv').open('w', encoding='utf-8-sig', newline='') as f:
         out = csv.writer(f)
-        out.writerow(['polje', 'najblize_mesto', 'zapad', 'jug', 'istok', 'sever', 'udeo_u_obuhvatu', 'mesec', 'prijave', 'vrste', 'izdanje'])
+        out.writerow(preuzimanja.header('polja-meseci.csv'))
         for c in data['cells']:
             p = data['fields'][c]
             for m in range(12):
                 out.writerow([c, ' '.join(data['near'][c]).strip(), round(p['lon'], 4), p['lat'], round(p['lon'] + 1 / 3, 4), p['lat'] + .25,
-                              p['udeo'], m + 1, data['totals'][c, m], len(data['counts'][c, m]), version])
+                              p['udeo'], m + 1, data['totals'][c, m], len(data['counts'][c, m]), data['lists'][c, m], version])

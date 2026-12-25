@@ -23,6 +23,12 @@ LICENSES = {'CC BY 4.0':'licenses/by/4.0/', 'CC0 1.0':'publicdomain/zero/1.0/',
             'CC BY-SA 4.0':'licenses/by-sa/4.0/'}
 
 
+HERE = ('Srbija','Kosovo i Metohija')
+# Kolona „skriveno“ u izbor.csv kaže šta iz Srbije postoji, a ne prikazujemo ga zbog mesta ptice.
+HIDDEN = {'foto':'Postoje i {}fotografije iz Srbije. Skrivene su radi zaštite, jer bi otkrile mesto ptice.',
+          'zvuk':'Postoje i snimci iz Srbije. Skriveni su radi zaštite, jer bi otkrili mesto ptice.'}
+
+
 def require(ok, detail):
     if not ok:
         raise ValueError(detail)
@@ -143,11 +149,17 @@ def attach(birds):
             require('&amp;' not in photo['autor'], (pid,fid,'HTML entitet u potpisu'))
             place=places.pop((pid,fid),None)
             require(place and place['nalaz']==photo['nalaz'],(pid,fid,'zemlja snimka'))
-            gallery.append(dict(photo,minijatura=path,**{k:place[k] for k in ('drzava','napomena') if place[k]}))
+            # Potpis CC0 slike sa API-ja je „no rights reserved“, bez imena. Ime posmatrača je u spisku.
+            require((photo['autor']=='no rights reserved')==bool(place['autor']),(pid,fid,'ime autora'))
+            gallery.append(dict(photo,minijatura=path,**{k:place[k] for k in ('drzava','napomena','autor') if place[k]}))
         # Muzejski holotip ima dva snimka istog primerka. Za iNaturalist tražimo
         # barem dva različita ID-ja nalaza i kad zadržavamo različite uglove sa jednog.
         require(pid=='PS-0090' or len({p['nalaz'] for p in gallery})>=2,(pid,'samo jedan nalaz'))
         bird['galerija']=gallery
+        # Bez ove napomene bi posetilac pomislio da ptice kod nas nema.
+        if hidden:=choices[pid]['skriveno']:
+            other='druge ' if any(p.get('drzava') in HERE for p in gallery) else ''
+            bird['skriveno']={k:HIDDEN[k].format(other) for k in hidden.split('|')}
     require(used==set(obj['slike']),'nepovezane slike')
     require(not places,'višak zemalja snimanja')
 

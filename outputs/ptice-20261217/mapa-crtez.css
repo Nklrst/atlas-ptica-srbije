@@ -1,0 +1,145 @@
+/* Sam crtež mape. Isti je na velikoj mapi (atlas.css) i u profilu ptice (mapa-profila.css). */
+#canvas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  user-select: none;
+}
+#canvas.zoomed {
+  touch-action: none;
+  cursor: grab;
+}
+#canvas.zoomed:active {
+  cursor: grabbing;
+}
+.panel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.panel svg {
+  width: 100%;
+  height: 100%;
+}
+.panel path,
+.panel circle {
+  vector-effect: non-scaling-stroke;
+}
+[data-key] {
+  cursor: pointer;
+}
+.panel path[data-key] {
+  stroke: var(--t-land, #fffdf2);
+  stroke-width: 0.9;
+}
+[data-key]:hover {
+  stroke: #172f2c;
+  stroke-width: 2.2;
+}
+.panel circle {
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+/* Svetla tačka na svetloj mapi traži taman obrub. */
+.panel circle.pale {
+  stroke: #3a2f14;
+}
+#canvas .chosen {
+  stroke: #192e28;
+  stroke-width: 3;
+}
+.land {
+  fill: var(--t-land, #fffdf2);
+}
+.borders,
+.rivers,
+.border,
+.trip {
+  pointer-events: none;
+  fill: none;
+  stroke: #b6bcaa;
+  stroke-width: 0.8;
+}
+.rivers {
+  stroke: #70b5cf;
+  stroke-width: 1.2;
+}
+.border {
+  stroke: #33584c;
+  stroke-width: 1.6;
+}
+.trip {
+  stroke: #61351c;
+  stroke-dasharray: 2 1;
+}
+.names {
+  display: none;
+  font: 7px 'Segoe UI', sans-serif;
+  text-anchor: middle;
+  fill: #18372e;
+}
+.labels .names {
+  display: block;
+}
+.names text {
+  paint-order: stroke;
+  stroke: var(--t-halo, #faf7e6);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.whole {
+  animation: whole 0.6s ease-out;
+}
+.panel .whole.status {
+  fill-opacity: 0.42;
+  stroke-width: 3;
+}
+@keyframes whole {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whole {
+    animation: none;
+  }
+}
+#canvas circle.inat {fill:#2b69a3;stroke:#fff;stroke-width:.9;pointer-events:none}
+#canvas circle.inat.few {fill:#dcebf6;stroke:#2b69a3;stroke-width:1.2}
+#canvas circle.inat.zero {fill:#7d898e}
+#canvas circle.inat.zero.few {fill:#fff;stroke:#7d898e}
+/* Na telefonu je cela mapa manja, pa bi najmanji krug bio tačka od dva piksela. */
+@media (max-width:540px) {#canvas circle.inat {r:calc(var(--r) * 1.6)}}
+#canvas .zastita path {fill:#49aa1f;fill-opacity:.55;stroke:#1f6b0a;stroke-width:1}
+/* Preko podataka o ptici zaštićeno područje je pre svega obris, da boje polja ostanu čitljive. */
+#canvas .zastita.over path {fill-opacity:.22;stroke-width:1.7}
+#canvas path.casing {fill:none;stroke:#fffdf2;stroke-width:5;pointer-events:none}
+#canvas path.over {stroke-width:2.6}
+#scale {
+  position: absolute;
+  border: solid var(--t-ink, #203930);
+  border-width: 0 1.5px 2px;
+  color: var(--t-ink, #203930);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#tooltip {
+  position: absolute;
+  z-index: 8;
+  max-width: 220px;
+  padding: 7px 11px;
+  border: 1px solid var(--t-line, #193b301c);
+  border-radius: 10px;
+  background: var(--t-card, #fffefa);
+  color: var(--t-ink, #17332b);
+  box-shadow: 0 3px 17px #142e2422;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}

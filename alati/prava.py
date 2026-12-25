@@ -20,12 +20,16 @@ KOD = {'cc0': 'CC0 1.0', 'cc-by': 'CC BY 4.0'}
 S3 = 'https://inaturalist-open-data.s3.amazonaws.com/photos/'
 INAT = 'https://www.inaturalist.org/'
 SAJT = {'BB': 'CC BY 4.0', 'AV': 'CC BY 4.0', 'NE': 'javno dobro',
-        'ANAGE': 'CC BY 3.0', 'SH18': 'CC0 1.0', 'WIKI': 'CC BY-SA 4.0',
+        'ANAGE': 'CC BY 3.0', 'USGS': 'javno dobro', 'SH18': 'CC0 1.0', 'WIKI': 'CC BY-SA 4.0',
         'IUCN': 'CC BY 4.0', 'EOX': 'CC BY-NC-SA 4.0', 'EOX-MAP': 'EOX Maps', 'WDPA': 'nekomercijalni prikaz',
         'NASA': 'NASA Earth', 'IBA-RS': 'urednički prikaz',
         'NATDA': 'CC BY 4.0', 'OFM': 'stil i ODbL', 'OSM': 'ODbL 1.0', 'JRC': 'Copernicus',
         'CESIUM': 'Apache-2.0 i druge', 'MAPLIBRE': 'BSD-3-Clause i druge'}
 ALBUM = {k: SAJT[k] for k in ('BB', 'AV', 'NE')}
+
+
+# Bez navedene licence: na sajt smeju samo pojedinačne činjenice uz navod izvora, nikad popis ni preuzimanje.
+CINJENICE = {'EURING', 'JP20', 'WWT83'}
 
 
 def redovi(path):
@@ -108,8 +112,9 @@ def izvori():
         zahtev(r['dokaz'].startswith('https://') and r['uslov'].strip()
                and r['url'].startswith('https://') and r['naziv'].strip(), f'{k} dokaz')
         for product, allowed in [('sajt', SAJT), ('album', ALBUM)]:
-            zahtev(r[product] in ('DA', 'NE') and
-                   (r[product] == 'NE' or allowed.get(k) == r['licenca']), f'{k} {product}')
+            zahtev((r[product] == 'ČINJENICE') == (product == 'sajt' and k in CINJENICE)
+                   and r[product] in ('DA', 'NE', 'ČINJENICE')
+                   and (r[product] != 'DA' or allowed.get(k) == r['licenca']), f'{k} {product}')
     for k, r in indeks(PODACI / 'izvori.csv', 'sifra').items():
         zahtev(rows[k]['url'] == r['url'] and rows[k]['naziv'] == r['naziv'], f'{k} izmenjen izvor')
     for k, ident in [('BB', '10.6084/m9.figshare.27051040.v1'), ('AV', '10.6084/m9.figshare.16586228.v7')]:

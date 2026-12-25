@@ -28,7 +28,7 @@ def body(count, numbers):
         for title, text, number, label, url, more in work)
     return f"""<article class="know"><div class="lead"><small>O sajtu</small>
 <h1>Šta podaci otkrivaju o pticama Srbije</h1>
-<p>Atlas ptica Srbije okuplja podatke o pticama, traži obrasce u njima i pokazuje gde podaci nedostaju ili greše.</p></div>
+<p>Atlas ptica Srbije okuplja podatke o pticama, traži obrasce u njima i pokazuje gde podaci nedostaju ili greše. Ovo je nezavisan projekat i ne pripada nijednoj ustanovi ni udruženju.</p></div>
 
 <section id="rad"><h2>Šta radimo sa podacima</h2>
 <ol class="work">{items}</ol></section>
@@ -43,6 +43,7 @@ def body(count, numbers):
 <li>Sajt nije zvaničan popis ptica i ne zamenjuje stručnu procenu na terenu.</li>
 <li>Baza nije potpuna. Neki podaci postoje samo u knjigama, beležnicama ili zatvorenim bazama.</li>
 <li>Mesta gnezda osetljivih vrsta ne objavljujemo.</li>
+<li>Posete brojimo bez kolačića, preko usluge <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>.</li>
 <li>Sajt je rađen uz pomoć savremenih digitalnih alata. Ako vas zanima kako su podaci prikupljeni i tekstovi pripremljeni, <a href="kontakt.html">pišite nam</a>.</li></ul></section>
 
 <section id="ukljucite-se"><h2>Kako da se uključite</h2>

@@ -1,0 +1,17 @@
+/* Domaće ptice (alati/domace.py). Dopunjuje znanje.css. */
+.dom-lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;align-items:center;padding-bottom:2rem}
+.dom figure img{height:auto;max-height:none;object-fit:cover}.dom figcaption{font-size:.82rem}
+.dom-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin:1rem 0 1.4rem}
+.dom .hbars li{grid-template-columns:15rem 1fr 6.5rem}.dom .hbars li:nth-child(2) .bar{background:var(--t-bar,#2e7457)}
+.dom-life{display:grid;gap:1.5rem;margin:1.4rem 0 1.6rem}
+.dom-life>div{display:grid;grid-template-columns:17rem minmax(0,1fr);column-gap:2rem;align-items:start}
+.dom-life h3{margin:0;font-size:1.1rem}.dom-life p{margin:.2rem 0;grid-column:1}.dom-life svg{grid-column:2;grid-row:1/span 3;display:block;width:100%;max-width:760px}
+.dom-life rect{fill:var(--t-empty,#dde5dc)}.dom-life .on{fill:#c57b21}
+.dom-birds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem 2.6rem}
+.dom-birds h3{font:1.7rem/1.2 Georgia,serif;margin:.9rem 0 .3rem}.dom-birds p{margin:.5rem 0}
+.dom-cage{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:3rem;align-items:center}
+.dom-cage svg{display:block;width:100%}.dom-cage .paper{fill:#fff;stroke:#687e71;stroke-width:1.5}.dom-cage .on{fill:#c57b21}
+.dom-stand{font:clamp(1.3rem,2.4vw,1.75rem)/1.35 Georgia,serif;max-width:38ch;margin:.4rem 0 1rem}
+@media(max-width:820px){.dom-lead,.dom-three,.dom-birds{grid-template-columns:minmax(0,1fr)}.dom-lead{gap:1rem}.dom-three{gap:1.1rem}
+.dom .hbars li{grid-template-columns:1fr auto}.dom-life>div{grid-template-columns:minmax(0,1fr)}.dom-life svg{grid-column:1;grid-row:auto;margin-top:.4rem}
+.dom-cage{grid-template-columns:minmax(0,1fr);gap:1rem}.dom-cage figure{max-width:190px;margin:auto}}

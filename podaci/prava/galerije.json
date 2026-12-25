@@ -51,7 +51,7 @@
   "PS-0014": [
    "485815276",
    "0",
-   "13096821",
+   "533896870",
    "681097372"
   ],
   "PS-0013": [
@@ -251,9 +251,9 @@
    "138126166"
   ],
   "PS-0150": [
-   "488841127",
-   "156529114",
-   "652644014"
+   "115121110",
+   "652644014",
+   "156529114"
   ],
   "PS-0148": [
    "0",
@@ -417,10 +417,12 @@
   "PS-0162": [
    "640921502",
    "0",
-   "348661360",
+   "487453649",
    "653110163"
   ],
   "PS-0163": [
+   "710545873",
+   "509861696",
    "66736966",
    "0"
   ],
@@ -665,9 +667,9 @@
    "183240580"
   ],
   "PS-0107": [
-   "93808919",
-   "0",
-   "275318318"
+   "723729150",
+   "125317830",
+   "93808919"
   ],
   "PS-0108": [
    "0",
@@ -710,7 +712,8 @@
    "591984278"
   ],
   "PS-0127": [
-   "301919822",
+   "193712095",
+   "155348397",
    "0",
    "67422167"
   ],
@@ -813,7 +816,7 @@
   ],
   "PS-0200": [
    "0",
-   "66539378",
+   "179595900",
    "164595701"
   ],
   "PS-0206": [
@@ -856,8 +859,8 @@
   ],
   "PS-0209": [
    "90981907",
+   "657299469",
    "0",
-   "79137710",
    "115750337"
   ],
   "PS-0204": [
@@ -916,7 +919,7 @@
   "PS-0184": [
    "341452324",
    "641408271",
-   "0",
+   "446206675",
    "771609899"
   ],
   "PS-0185": [
@@ -969,16 +972,16 @@
    "472741648"
   ],
   "PS-0189": [
+   "57994968",
+   "109638298",
    "392002804",
-   "2714994",
-   "0",
-   "205755988"
+   "2714994"
   ],
   "PS-0196": [
    "464512024",
-   "472743251",
+   "140120658",
    "0",
-   "341507067"
+   "345057501"
   ],
   "PS-0194": [
    "103263258",
@@ -988,7 +991,7 @@
   ],
   "PS-0195": [
    "266311137",
-   "29077112",
+   "131304404",
    "28553791"
   ],
   "PS-0197": [
@@ -1030,8 +1033,8 @@
    "347327856"
   ],
   "PS-0217": [
-   "137646050",
-   "0"
+   "280741721",
+   "7695812"
   ],
   "PS-0224": [
    "106915205",
@@ -1139,9 +1142,9 @@
    "668283986"
   ],
   "PS-0239": [
-   "333127797",
-   "0",
-   "28666722"
+   "331192059",
+   "120437378",
+   "0"
   ],
   "PS-0242": [
    "7870812",
@@ -1246,8 +1249,9 @@
    "30476040"
   ],
   "PS-0259": [
-   "0",
-   "236299360"
+   "502861240",
+   "236299360",
+   "0"
   ],
   "PS-0280": [
    "149907139",
@@ -1255,9 +1259,9 @@
    "26271643"
   ],
   "PS-0281": [
-   "167780667",
+   "652945455",
    "0",
-   "347458931"
+   "167780667"
   ],
   "PS-0282": [
    "657348411",
@@ -1332,13 +1336,13 @@
    "338614643"
   ],
   "PS-0279": [
-   "611005962",
-   "0",
+   "296303313",
+   "284184498",
    "660580566"
   ],
   "PS-0277": [
    "281352523",
-   "0",
+   "514130343",
    "133401969"
   ],
   "PS-0278": [
@@ -1481,8 +1485,8 @@
    "617005292"
   ],
   "PS-0309": [
-   "452861194",
-   "0"
+   "724210791",
+   "254825656"
   ],
   "PS-0308": [
    "P",
@@ -1539,8 +1543,7 @@
   ],
   "PS-0318": [
    "608194487",
-   "0",
-   "509548262"
+   "729609773"
   ],
   "PS-0317": [
    "256398718",
@@ -1702,7 +1705,8 @@
    "P"
   ],
   "PS-0357": [
-   "129132086",
+   "122731278",
+   "349323406",
    "0"
   ],
   "PS-0359": [
@@ -1769,7 +1773,7 @@
    "235959293"
   ],
   "PS-0370": [
-   "470962011",
+   "152716623",
    "0",
    "176585365"
   ],
@@ -1814,7 +1818,8 @@
    "470962289"
   ],
   "PS-0382": [
-   "417950836",
+   "178293477",
+   "13165435",
    "450039957"
   ],
   "PS-0381": [
@@ -2522,24 +2527,6 @@
    "sha256": "6c12b0aa20a57a9d580fc45db1f5d944967f6c5b93fa2e21835337336f677fb3",
    "sha256_izvora": "92ce2c7cf2f655b7735ae5f6005b2814bf65ae64f30bd311f7390e8f9b373549",
    "putanja": "fotografije/galerija/536434701.webp"
-  },
-  "13096821": {
-   "id": "PS-0014",
-   "takson": "Cygnus cygnus",
-   "foto": "13096821",
-   "autor": "(c) Austin 0201, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/13096821",
-   "nalaz": "https://www.inaturalist.org/observations/9600979",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13096821/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "7ca584fe97a18e00792cb9994ee12a335c253e021534c766213a8efde488124e",
-   "sha256_izvora": "1f90339ea4b73f692b74af7e3fff46ac18bc628589ee9debd7b23e4c6c9d897a",
-   "putanja": "fotografije/galerija/13096821.webp"
   },
   "485815276": {
    "id": "PS-0014",
@@ -3981,24 +3968,6 @@
    "sha256_izvora": "ef366f2372d9680b45dc811a665f260e2da2dfab96bd202be12bdf4710e08f4e",
    "putanja": "fotografije/galerija/652644014.webp"
   },
-  "488841127": {
-   "id": "PS-0150",
-   "takson": "Podiceps cristatus",
-   "foto": "488841127",
-   "autor": "(c) Diego González Dopico, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/488841127",
-   "nalaz": "https://www.inaturalist.org/observations/263911192",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/488841127/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 682,
-   "sha256": "2823c960eae7e5a49d9033c0c936edbdc0a52c4ec551ab74955c884cb2c68c04",
-   "sha256_izvora": "b6fa47a936e9d8886e06826f3924bed1190c7edd6cab4d831eedc2a98dbb61aa",
-   "putanja": "fotografije/galerija/488841127.webp"
-  },
   "660739068": {
    "id": "PS-0148",
    "takson": "Podiceps auritus",
@@ -5168,24 +5137,6 @@
    "sha256": "0793b1aec06a38160eec869b16e5307c994c7ebe1c8f354d0979010bb5546ba2",
    "sha256_izvora": "5f38210090a78e715cc9e1751184c2740508c2de6cc0b17338fa352b9f4962f2",
    "putanja": "fotografije/galerija/82245781.webp"
-  },
-  "348661360": {
-   "id": "PS-0162",
-   "takson": "Botaurus stellaris",
-   "foto": "348661360",
-   "autor": "(c) Christoph Moning, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/348661360",
-   "nalaz": "https://www.inaturalist.org/observations/197893270",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/348661360/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 640,
-   "visina_px": 1024,
-   "sha256": "0b789c158b65cdfb8ecdcd00eb85ecacaabe37d992a6bf36b670e3baa47dff95",
-   "sha256_izvora": "caab435b0b36024ec3f2c33701525f562d83116d45c4bfc62d60e2978372f83f",
-   "putanja": "fotografije/galerija/348661360.webp"
   },
   "640921502": {
    "id": "PS-0162",
@@ -6861,24 +6812,6 @@
    "sha256_izvora": "2d988e0093c62f71d7e1ecc862671bed8e780baf446e8e2c344d4f8955e9b080",
    "putanja": "fotografije/galerija/183240580.webp"
   },
-  "275318318": {
-   "id": "PS-0107",
-   "takson": "Tringa erythropus",
-   "foto": "275318318",
-   "autor": "(c) Adam J. Searcy, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/275318318",
-   "nalaz": "https://www.inaturalist.org/observations/159354077",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/275318318/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 768,
-   "visina_px": 1024,
-   "sha256": "000df911f2e2e91626deed5da0c49edfba6d70ea92eb85494e587370931fa58f",
-   "sha256_izvora": "3c71f32087cabb29492b62aa5c8ac89a2ffacafe1e2b15cd0fdf2b682a5d2b7e",
-   "putanja": "fotografije/galerija/275318318.webp"
-  },
   "93808919": {
    "id": "PS-0107",
    "takson": "Tringa erythropus",
@@ -7184,24 +7117,6 @@
    "sha256": "3377f3be849efdf8fa42046be388e2e1e1f00c85285b59014cca8e36cafd497d",
    "sha256_izvora": "22303f9f11751419c113b6282e9edc10af223426b0f8ba9cb2382519c5273403",
    "putanja": "fotografije/galerija/591984278.webp"
-  },
-  "301919822": {
-   "id": "PS-0127",
-   "takson": "Rissa tridactyla",
-   "foto": "301919822",
-   "autor": "no rights reserved",
-   "licenca": "CC0 1.0",
-   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "izvor": "https://www.inaturalist.org/photos/301919822",
-   "nalaz": "https://www.inaturalist.org/observations/173831300",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/301919822/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "f5e3033360144bc1d9079f20efa8cb45462c0c62aaedd33c9a17e8bbd9f04fe2",
-   "sha256_izvora": "2240c82f5f9b0e83eca14016c70f6f20015b752717c40ee604a4f126f39315bb",
-   "putanja": "fotografije/galerija/301919822.webp"
   },
   "67422167": {
    "id": "PS-0127",
@@ -7851,24 +7766,6 @@
    "sha256_izvora": "76e685c032e4896156f07dea3f71c95c8eb2836acc87cde7fdce49f5c7b5579d",
    "putanja": "fotografije/galerija/580222484.webp"
   },
-  "66539378": {
-   "id": "PS-0200",
-   "takson": "Tyto alba",
-   "foto": "66539378",
-   "autor": "(c) Andrew Bazdyrev, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/66539378",
-   "nalaz": "https://www.inaturalist.org/observations/41933118",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/66539378/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 768,
-   "sha256": "c911e42a415579fd70e4d746c4943a9c69fb92028dd8376fdda32a0ad16d931d",
-   "sha256_izvora": "aaffc59c1b11aaa47f1bcec94ad8a8b03bd9fa3076a9885b6dfa913eaa71afc8",
-   "putanja": "fotografije/galerija/66539378.webp"
-  },
   "164595701": {
    "id": "PS-0200",
    "takson": "Tyto alba",
@@ -8174,24 +8071,6 @@
    "sha256": "46deccc20b92e8aeb442f9de66f2be0029cc2526923f715575dd2c259bedabf8",
    "sha256_izvora": "78da764f4f0f65f060c10359cb19f68bffcc340c39ed3bdc7eadeb429ed306aa",
    "putanja": "fotografije/galerija/120601572.webp"
-  },
-  "79137710": {
-   "id": "PS-0209",
-   "takson": "Strix uralensis",
-   "foto": "79137710",
-   "autor": "(c) Jacek Pietruszewski, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/79137710",
-   "nalaz": "https://www.inaturalist.org/observations/49843999",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/79137710/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 768,
-   "visina_px": 1024,
-   "sha256": "f60cd99a69041fb5f750794014f73c1e5e31606b72b77075a43facef68339696",
-   "sha256_izvora": "b1f0d16c0ee28502d5494c326dfc8b8904864d27d291cb80db98494f947c3985",
-   "putanja": "fotografije/galerija/79137710.webp"
   },
   "115750337": {
    "id": "PS-0209",
@@ -8931,24 +8810,6 @@
    "sha256_izvora": "05e0df90290048eac32bfedac050ecb9afac6873fcbfa6bf0cbc73a88496afe9",
    "putanja": "fotografije/galerija/776200225.webp"
   },
-  "205755988": {
-   "id": "PS-0189",
-   "takson": "Astur gentilis",
-   "foto": "205755988",
-   "autor": "no rights reserved",
-   "licenca": "CC0 1.0",
-   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "izvor": "https://www.inaturalist.org/photos/205755988",
-   "nalaz": "https://www.inaturalist.org/observations/121581301",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/205755988/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 768,
-   "visina_px": 1024,
-   "sha256": "76765fc1ac099c0814bac880fb1f1cdba0b1e166d77fc83f6a2231184b59b8fa",
-   "sha256_izvora": "c0c0a582a49d8c8e4d277496846bc59db236f2834de29389eecd6e3ae967a39e",
-   "putanja": "fotografije/galerija/205755988.webp"
-  },
   "2714994": {
    "id": "PS-0189",
    "takson": "Astur gentilis",
@@ -8966,42 +8827,6 @@
    "sha256": "605cf049a313e4907404b18f82ec1cf802ec282e1b2be108787b5b9c33621327",
    "sha256_izvora": "3a339193e8f6f7644c9b21ad7196caadd0a593ee6f15fbb794759f63f0105189",
    "putanja": "fotografije/galerija/2714994.webp"
-  },
-  "341507067": {
-   "id": "PS-0196",
-   "takson": "Haliaeetus albicilla",
-   "foto": "341507067",
-   "autor": "(c) موسی مزینانیان Mousa Mazinanian, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/341507067",
-   "nalaz": "https://www.inaturalist.org/observations/194303221",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341507067/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 768,
-   "sha256": "d34860b7591373dae32d4154e767f7a2d86f2ccc99d6af2474f9e9fe896e7884",
-   "sha256_izvora": "b1d139a8165a6e19f0378331dce046487f0c274235bcb72fe15de51b7400bb50",
-   "putanja": "fotografije/galerija/341507067.webp"
-  },
-  "472743251": {
-   "id": "PS-0196",
-   "takson": "Haliaeetus albicilla",
-   "foto": "472743251",
-   "autor": "(c) Alexis Tinker-Tsavalas, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/472743251",
-   "nalaz": "https://www.inaturalist.org/observations/263174785",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/472743251/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 576,
-   "sha256": "b47a7cf1d39df2f6978ee0baf05cef00e43a6987d1a566fffef24a964540940e",
-   "sha256_izvora": "9824c5852d871d6151992d05c2ce816b102e7e5f94f130dffd63bf0a068f605a",
-   "putanja": "fotografije/galerija/472743251.webp"
   },
   "61895294": {
    "id": "PS-0194",
@@ -9056,24 +8881,6 @@
    "sha256": "ce7b49fce41717cf9b57af5fed742a75e196497c5d87646dca46f017baba191c",
    "sha256_izvora": "b3348b2be997493f978e7391faa50aeb160c9e03ca0ee0049719126edfdcf713",
    "putanja": "fotografije/galerija/103263258.webp"
-  },
-  "29077112": {
-   "id": "PS-0195",
-   "takson": "Milvus migrans",
-   "foto": "29077112",
-   "autor": "(c) Вячеслав Юсупов, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/29077112",
-   "nalaz": "https://www.inaturalist.org/observations/18966313",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29077112/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "10b74af98524fb7e0e782ad001f74b1b30c9f1770a7b52d5a67b34e189ca27ab",
-   "sha256_izvora": "aec5c5ef94effc9e50c56e205fc1f1f2a6d09f2e29d395cf871699b371afaa63",
-   "putanja": "fotografije/galerija/29077112.webp"
   },
   "28553791": {
    "id": "PS-0195",
@@ -9308,24 +9115,6 @@
    "sha256": "591034619fac766cff57dd40213fa684ef209a753ccf738bd70bff26c803be36",
    "sha256_izvora": "f7f4f85278882abc934e57ea67bb3c8488c1a0ea93d05619b245ca714b496337",
    "putanja": "fotografije/galerija/347327856.webp"
-  },
-  "137646050": {
-   "id": "PS-0217",
-   "takson": "Jynx torquilla",
-   "foto": "137646050",
-   "autor": "no rights reserved",
-   "licenca": "CC0 1.0",
-   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "izvor": "https://www.inaturalist.org/photos/137646050",
-   "nalaz": "https://www.inaturalist.org/observations/83791175",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/137646050/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 992,
-   "sha256": "5affd5c4bc1295e56b223fff25b9af17f9f1ec5e7ad3759a7ed02be962def4de",
-   "sha256_izvora": "8eb03eac6cf6686b5bcf5a9608079af2ac5d25fa3a64775beaf51f4ce725d1e1",
-   "putanja": "fotografije/galerija/137646050.webp"
   },
   "106915205": {
    "id": "PS-0224",
@@ -10029,42 +9818,6 @@
    "sha256_izvora": "52a551c9c3bee0fba070cfd908bf0278b8b8dc0ec4ae0274f437430ce24b97a0",
    "putanja": "fotografije/galerija/668283986.webp"
   },
-  "28666722": {
-   "id": "PS-0239",
-   "takson": "Lanius excubitor",
-   "foto": "28666722",
-   "autor": "(c) Вячеслав Юсупов, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/28666722",
-   "nalaz": "https://www.inaturalist.org/observations/18721582",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/28666722/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "8a731431f5de904e615cf315cd2dd18844225fdfa0cca3ebea6589bd690770b1",
-   "sha256_izvora": "91e46cb037f9ae70f54cf6943ee33aaa10a43773471ce33b25cb0d69c5a6f1ce",
-   "putanja": "fotografije/galerija/28666722.webp"
-  },
-  "333127797": {
-   "id": "PS-0239",
-   "takson": "Lanius excubitor",
-   "foto": "333127797",
-   "autor": "(c) Шальнов Кирилл, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/333127797",
-   "nalaz": "https://www.inaturalist.org/observations/190076843",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/333127797/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "fb9b7ceaa308184d2c0e480fd3e91365d006138438d0ba06c55c1f96f52638de",
-   "sha256_izvora": "5e489a71b5220642e2fc5c4fd770970ad309dc4403edad4367d3ab756aac8a93",
-   "putanja": "fotografije/galerija/333127797.webp"
-  },
   "637677880": {
    "id": "PS-0242",
    "takson": "Lanius senator",
@@ -10731,24 +10484,6 @@
    "sha256_izvora": "d5971f92864bf4fc30b8d5ac116541c725bcd462973b006b7efd6e32b473cb9a",
    "putanja": "fotografije/galerija/26271643.webp"
   },
-  "347458931": {
-   "id": "PS-0281",
-   "takson": "Ptyonoprogne rupestris",
-   "foto": "347458931",
-   "autor": "(c) Andrea Battisti, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/347458931",
-   "nalaz": "https://www.inaturalist.org/observations/197297080",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/347458931/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "89ec35ad0acc16c4a76b1de314514795bdf4afb9ddc85afd1a3876c3ed9a0c7a",
-   "sha256_izvora": "8a80d4cd884146f52d7e0e519d7bfd92834cc40e4fe425d871e47e157c6be96f",
-   "putanja": "fotografije/galerija/347458931.webp"
-  },
   "167780667": {
    "id": "PS-0281",
    "takson": "Ptyonoprogne rupestris",
@@ -11270,24 +11005,6 @@
    "sha256": "7040c7f0bbb9a562e141098ca5764377d9eefa332b5ad5dfbf31c40b5e0aa869",
    "sha256_izvora": "ae2bb38cdfeae3ca9d47a284587b6e46c2cfe4cad9a28d86752033ab285e8a4a",
    "putanja": "fotografije/galerija/338614643.webp"
-  },
-  "611005962": {
-   "id": "PS-0279",
-   "takson": "Locustella naevia",
-   "foto": "611005962",
-   "autor": "(c) Afsar Nayakkan, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/611005962",
-   "nalaz": "https://www.inaturalist.org/observations/336253589",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/611005962/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 834,
-   "sha256": "4f91538bcc745b13170485f6758da72a86aa2009b97ae30521349e2288778d9c",
-   "sha256_izvora": "191abce346379e7c7536da0e7b7ad828b138fe43837e332d1213b4fb43979825",
-   "putanja": "fotografije/galerija/611005962.webp"
   },
   "660580566": {
    "id": "PS-0279",
@@ -12369,24 +12086,6 @@
    "sha256_izvora": "f270e32d748e46bb15deef139e63aa60ea89d8c2a33c0d160f4ea4abd22ee79c",
    "putanja": "fotografije/galerija/617005292.webp"
   },
-  "452861194": {
-   "id": "PS-0309",
-   "takson": "Sitta europaea",
-   "foto": "452861194",
-   "autor": "(c) Diego González Dopico, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/452861194",
-   "nalaz": "https://www.inaturalist.org/observations/252956131",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/452861194/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "dd1b0acbfd59e60068c40ab8f1ca0bf1b2d3ce920e04d5dee7007891caed574b",
-   "sha256_izvora": "fae4a6458af9e465558d6a185f4fcd91e744fb605aa87d05837d0ae66a1babe3",
-   "putanja": "fotografije/galerija/452861194.webp"
-  },
   "188043668": {
    "id": "PS-0308",
    "takson": "Sitta neumayer",
@@ -12692,24 +12391,6 @@
    "sha256": "f4806235ff815f5bb5e91b82afd05e0f3131a659f1ef2210cd118c44feaf7376",
    "sha256_izvora": "77f2796656d3f82aa3101af211cc8713d9c83b8fd14d9690a6b56ed12ee792ca",
    "putanja": "fotografije/galerija/253516554.webp"
-  },
-  "509548262": {
-   "id": "PS-0318",
-   "takson": "Turdus philomelos",
-   "foto": "509548262",
-   "autor": "(c) Carminda Santos, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/509548262",
-   "nalaz": "https://www.inaturalist.org/observations/283568805",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/509548262/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 768,
-   "sha256": "7540145e3836175a2b003996d1e264027987544150ec57cb50fbf0b4c91d1c78",
-   "sha256_izvora": "4df4feec65f2515735727628a353e77c3fd339453e2b978e87dd12d402e2ed41",
-   "putanja": "fotografije/galerija/509548262.webp"
   },
   "608194487": {
    "id": "PS-0318",
@@ -13791,24 +13472,6 @@
    "sha256_izvora": "f9372416fb512e80e41c8069d4890029402a90cda0e42fad4a5607528b86b974",
    "putanja": "fotografije/galerija/278816331.webp"
   },
-  "129132086": {
-   "id": "PS-0357",
-   "takson": "Anthus campestris",
-   "foto": "129132086",
-   "autor": "(c) Yves Bas, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/129132086",
-   "nalaz": "https://www.inaturalist.org/observations/78808028",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/129132086/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 768,
-   "sha256": "1a804f5c914100e829864da8e6d87c054364245d426b9546c7b2185bfd08b904",
-   "sha256_izvora": "99dcc72f4cf5e6aff6298959241a0de63905fe25ef6669922bf6ebc6e2aeba79",
-   "putanja": "fotografije/galerija/129132086.webp"
-  },
   "493581845": {
    "id": "PS-0359",
    "takson": "Anthus trivialis",
@@ -14277,24 +13940,6 @@
    "sha256_izvora": "d324a9568e72a3e1eb7726c39e2bc044fbedf326a2f1f7e95e70334614ed0ae6",
    "putanja": "fotografije/galerija/7408364.webp"
   },
-  "470962011": {
-   "id": "PS-0370",
-   "takson": "Linaria cannabina",
-   "foto": "470962011",
-   "autor": "(c) SteveM4560, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/470962011",
-   "nalaz": "https://www.inaturalist.org/observations/262110578",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/470962011/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 768,
-   "sha256": "3ea03bde4c354c919a8696db885e1a7b7617e48efabe619a336e01fe4d9df1da",
-   "sha256_izvora": "e8a1afde53466f212326dae29d74f72090c86b7a1cb5209e04537fa2c5ebec2a",
-   "putanja": "fotografije/galerija/470962011.webp"
-  },
   "176585365": {
    "id": "PS-0370",
    "takson": "Linaria cannabina",
@@ -14618,24 +14263,6 @@
    "sha256": "ce6a4b35679d61acc247c428683013733ffca306c8ec48d8d16d32fcf3fd22b2",
    "sha256_izvora": "72feab655fb4923d6e93f15f0367993902eb9b7c34aa5af24f5f202126c0cd88",
    "putanja": "fotografije/galerija/470962289.webp"
-  },
-  "417950836": {
-   "id": "PS-0382",
-   "takson": "Emberiza cirlus",
-   "foto": "417950836",
-   "autor": "(c) Richard Littauer, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/417950836",
-   "nalaz": "https://www.inaturalist.org/observations/235044689",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/417950836/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 682,
-   "sha256": "e4b809ef9f4a76363d228c31b458b83ae973daf75ae6c001b6cd788bba43a802",
-   "sha256_izvora": "bc53b9f326114626ca68cdca338ce0a5aa14e53f02ea1580a9b1259ecc9f479a",
-   "putanja": "fotografije/galerija/417950836.webp"
   },
   "450039957": {
    "id": "PS-0382",
@@ -20342,6 +19969,618 @@
    "putanja": "fotografije/galerija/595871659.webp",
    "sirina_px": 1024,
    "visina_px": 1024
+  },
+  "723729150": {
+   "id": "PS-0107",
+   "takson": "Tringa erythropus",
+   "foto": "723729150",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/723729150",
+   "nalaz": "https://www.inaturalist.org/observations/394755146",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/723729150/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "e613e0be310b2a4333180a21c364a47e73b2e03f8774f06759c77bc84e7998e8",
+   "sha256_izvora": "5a2c48147050ffe6523556ea6ddf57476687565326556eb2247f74e3cf130ea2",
+   "putanja": "fotografije/galerija/723729150.webp",
+   "sirina_px": 1024,
+   "visina_px": 768
+  },
+  "125317830": {
+   "id": "PS-0107",
+   "takson": "Tringa erythropus",
+   "foto": "125317830",
+   "autor": "(c) Gergely Nigg, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/125317830",
+   "nalaz": "https://www.inaturalist.org/observations/76628771",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/125317830/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "a9ddf58ae475d9128d0e638be18379332f0de3529f57ba4d18790423c0a48a10",
+   "sha256_izvora": "0f53283ed23f7cd92fcfc6700eafdb720bf563b0b53704f7bbaf49d14b3c14e1",
+   "putanja": "fotografije/galerija/125317830.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "152716623": {
+   "id": "PS-0370",
+   "takson": "Linaria cannabina",
+   "foto": "152716623",
+   "autor": "(c) Paul Lewis, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/152716623",
+   "nalaz": "https://www.inaturalist.org/observations/92250997",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152716623/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "5484ea1604cf477ef6cc06f9516548561b663c8678e19fa2133519a50c691583",
+   "sha256_izvora": "f2388e297d1431cd6eb1f51e02c433cc01b911ef664a0a7a22a95a51899c0e11",
+   "putanja": "fotografije/galerija/152716623.webp",
+   "sirina_px": 1024,
+   "visina_px": 656
+  },
+  "296303313": {
+   "id": "PS-0279",
+   "takson": "Locustella naevia",
+   "foto": "296303313",
+   "autor": "(c) Константин Селивёрстов, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/296303313",
+   "nalaz": "https://www.inaturalist.org/observations/170802863",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/296303313/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "76cf60d44d152fb309d19b5f2882e677c3a1e2ba17cd109307685a6b27b96490",
+   "sha256_izvora": "d201f8a0b75c070394c439d91d66343a6f1cc205f936fe7c998df5dc16b4c655",
+   "putanja": "fotografije/galerija/296303313.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "284184498": {
+   "id": "PS-0279",
+   "takson": "Locustella naevia",
+   "foto": "284184498",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/284184498",
+   "nalaz": "https://www.inaturalist.org/observations/164260549",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/284184498/large.jpeg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "1bf0fc5e4dab3c179dc88cbf8989c3932cfcc8ac697d75935e72f599e58e224e",
+   "sha256_izvora": "91f0d738ca42560fc458e5597d1e4945bb88d8706e7622ddbf6c463583a4930a",
+   "putanja": "fotografije/galerija/284184498.webp",
+   "sirina_px": 1024,
+   "visina_px": 685
+  },
+  "122731278": {
+   "id": "PS-0357",
+   "takson": "Anthus campestris",
+   "foto": "122731278",
+   "autor": "(c) Katerina Kalogerini, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/122731278",
+   "nalaz": "https://www.inaturalist.org/observations/75047652",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/122731278/large.jpeg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "67ade03a071b896dc8c514f1d011bdaad9c5d0f1aa2ba17e7436c7a8201730ef",
+   "sha256_izvora": "9334a4e0486862388455741461066ede11f714464997be88374b9251e2e1258f",
+   "putanja": "fotografije/galerija/122731278.webp",
+   "sirina_px": 913,
+   "visina_px": 718
+  },
+  "349323406": {
+   "id": "PS-0357",
+   "takson": "Anthus campestris",
+   "foto": "349323406",
+   "autor": "(c) Andrew Simon, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/349323406",
+   "nalaz": "https://www.inaturalist.org/observations/198222499",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/349323406/large.jpeg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "2d4036fa8a7a593b61eafd2eb5d040ad0adde418ed000a8689ba48805a9df858",
+   "sha256_izvora": "ab3d941dd77580a84b32ee69c497442a3677d843da0b1e2408b47a95d263aa82",
+   "putanja": "fotografije/galerija/349323406.webp",
+   "sirina_px": 1024,
+   "visina_px": 768
+  },
+  "331192059": {
+   "id": "PS-0239",
+   "takson": "Lanius excubitor",
+   "foto": "331192059",
+   "autor": "(c) SteveM4560, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/331192059",
+   "nalaz": "https://www.inaturalist.org/observations/189112952",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/331192059/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "3507b309cd0000a2ccf0eff90d4e6133ce0f2fae5d0d0e38d074e538edbc0386",
+   "sha256_izvora": "7fad2f25e8d10f63cc2925785efda5102b7a81a437ad55f3abae37e365fed7b0",
+   "putanja": "fotografije/galerija/331192059.webp",
+   "sirina_px": 1024,
+   "visina_px": 768
+  },
+  "120437378": {
+   "id": "PS-0239",
+   "takson": "Lanius excubitor",
+   "foto": "120437378",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/120437378",
+   "nalaz": "https://www.inaturalist.org/observations/73745352",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120437378/large.jpeg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "04e7b7ad4b86f1467dc31ab52dd700ed6fedbf9309f5b7f5770e9cd2af9ea029",
+   "sha256_izvora": "bdd0b74049474d96d9473ac45b4d1ca78a5c09e14f99374d6aa1f1f7ab00e98c",
+   "putanja": "fotografije/galerija/120437378.webp",
+   "sirina_px": 1024,
+   "visina_px": 769
+  },
+  "502861240": {
+   "id": "PS-0259",
+   "takson": "Remiz pendulinus",
+   "foto": "502861240",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/502861240",
+   "nalaz": "https://www.inaturalist.org/observations/280008881",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/502861240/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "ddad00aee1e0c5be240b86781f27d67495cf0121f16f08dbd8f5864ed8dee63e",
+   "sha256_izvora": "2bf3ef9b11090f05ec1784539d8053e97e23658699afd1056bfc597da49f26c0",
+   "putanja": "fotografije/galerija/502861240.webp",
+   "sirina_px": 1024,
+   "visina_px": 684
+  },
+  "193712095": {
+   "id": "PS-0127",
+   "takson": "Rissa tridactyla",
+   "foto": "193712095",
+   "autor": "(c) Christoph Moning, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/193712095",
+   "nalaz": "https://www.inaturalist.org/observations/114739460",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/193712095/large.jpeg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "f8b51338bd679cf6385716b8e72f2b3e8f0c45b25f426b1ce8b7c95f1a2f395a",
+   "sha256_izvora": "3609e2e7217184f3ddef20a0995b911a1b4d17fe7cfd8809182a95d34db4d350",
+   "putanja": "fotografije/galerija/193712095.webp",
+   "sirina_px": 1024,
+   "visina_px": 640
+  },
+  "155348397": {
+   "id": "PS-0127",
+   "takson": "Rissa tridactyla",
+   "foto": "155348397",
+   "autor": "(c) Donald Davesne, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/155348397",
+   "nalaz": "https://www.inaturalist.org/observations/93708634",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155348397/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "451698748023a602a815ff9e9576043e149dfdb71bf90b67afabd51a444a46b8",
+   "sha256_izvora": "23f64f303619e14dd7380df5857ba9877c0e1fbb706d94799c471536a4349601",
+   "putanja": "fotografije/galerija/155348397.webp",
+   "sirina_px": 1024,
+   "visina_px": 681
+  },
+  "652945455": {
+   "id": "PS-0281",
+   "takson": "Ptyonoprogne rupestris",
+   "foto": "652945455",
+   "autor": "(c) Diego González Dopico, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/652945455",
+   "nalaz": "https://www.inaturalist.org/observations/357965383",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/652945455/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "c9bb97978b53b10cf59143147b3d7514f3ca222e69d5c0d1406140c622ae445b",
+   "sha256_izvora": "ede6d2cdac82bafe4957fac9f9e4f86209d7101410c8d49eee2d1a9facec4866",
+   "putanja": "fotografije/galerija/652945455.webp",
+   "sirina_px": 1024,
+   "visina_px": 640
+  },
+  "178293477": {
+   "id": "PS-0382",
+   "takson": "Emberiza cirlus",
+   "foto": "178293477",
+   "autor": "(c) Paul Lewis, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/178293477",
+   "nalaz": "https://www.inaturalist.org/observations/106163184",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/178293477/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "ca4fe6f32d0164dc5ffd82db4422d575298c3c6f76964d9cb1fac61223a35db0",
+   "sha256_izvora": "4258d8ac7d8695334e4f0c4d6a28d923ac943a27f6c032e4da5a626b7e7c93eb",
+   "putanja": "fotografije/galerija/178293477.webp",
+   "sirina_px": 1024,
+   "visina_px": 679
+  },
+  "13165435": {
+   "id": "PS-0382",
+   "takson": "Emberiza cirlus",
+   "foto": "13165435",
+   "autor": "(c) katunchik, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/13165435",
+   "nalaz": "https://www.inaturalist.org/observations/9640313",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13165435/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "245de4fb267af102277926d5f8fb52cef1701170de5d8f33355fb416a3bbb649",
+   "sha256_izvora": "e87a9a290429453095bfa66f4954f4c8f1fa547b661d400592044af702e9c338",
+   "putanja": "fotografije/galerija/13165435.webp",
+   "sirina_px": 1024,
+   "visina_px": 767
+  },
+  "280741721": {
+   "id": "PS-0217",
+   "takson": "Jynx torquilla",
+   "foto": "280741721",
+   "autor": "(c) Михаил Голомысов, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/280741721",
+   "nalaz": "https://www.inaturalist.org/observations/162370306",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/280741721/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "a8984b1dc0994d01e3b499dd9e6e16887c1702608655075d1abefa414ca877fe",
+   "sha256_izvora": "93a148ca2c9eda63dcbf053b88cf928cb9d00d7c51872bee8094e70ebd7e7a08",
+   "putanja": "fotografije/galerija/280741721.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "7695812": {
+   "id": "PS-0217",
+   "takson": "Jynx torquilla",
+   "foto": "7695812",
+   "autor": "(c) Donald Hobern, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/7695812",
+   "nalaz": "https://www.inaturalist.org/observations/6141847",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7695812/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "db6978f500feee567f1370f2ce31e841e621a60ac1a4bc0cf225bd34acb64ad0",
+   "sha256_izvora": "bf3defaf964782ce5ebe95cacde114a31dd969af4fcc5149f1abc846db76851b",
+   "putanja": "fotografije/galerija/7695812.webp",
+   "sirina_px": 1024,
+   "visina_px": 719
+  },
+  "724210791": {
+   "id": "PS-0309",
+   "takson": "Sitta europaea",
+   "foto": "724210791",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/724210791",
+   "nalaz": "https://www.inaturalist.org/observations/394997877",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/724210791/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "9a031504359e005cadd913d674c2f11036d597a57802e87b404b6c7f57310829",
+   "sha256_izvora": "1d4358a186fbef6b342b8543664822550cd2776b0f05a4b7f92dfcf5fcda2584",
+   "putanja": "fotografije/galerija/724210791.webp",
+   "sirina_px": 1024,
+   "visina_px": 596
+  },
+  "254825656": {
+   "id": "PS-0309",
+   "takson": "Sitta europaea",
+   "foto": "254825656",
+   "autor": "(c) Dr. Sven Gippner, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/254825656",
+   "nalaz": "https://www.inaturalist.org/observations/148024354",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254825656/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "7d531e1d35c6d27b16a79dc91b683c54126c61326f76e31faff865dbf3a7f542",
+   "sha256_izvora": "1bf6a1b10975a40e6893ab468984c6e633073ba06a81e3bb2943cfc1544e0642",
+   "putanja": "fotografije/galerija/254825656.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "446206675": {
+   "id": "PS-0184",
+   "takson": "Aquila heliaca",
+   "foto": "446206675",
+   "autor": "(c) Константин Шатилов, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/446206675",
+   "nalaz": "https://www.inaturalist.org/observations/249595728",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/446206675/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "4e89d6dcaa8dded502418e4c374c4d7fb021b2a398cb6bb643c543573b86f3e1",
+   "sha256_izvora": "7b76383dcb708f48330e96eca4b38a9d574f09d04ffbcc84f4bbb037cae58ffd",
+   "putanja": "fotografije/galerija/446206675.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "710545873": {
+   "id": "PS-0163",
+   "takson": "Botaurus minutus",
+   "foto": "710545873",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/710545873",
+   "nalaz": "https://www.inaturalist.org/observations/387994535",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/710545873/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "3e32ab464a4ee5bc8d5da0a4c15e6954fa62afb922f1022346895a7954a34351",
+   "sha256_izvora": "d74b04d5f098e4b2cff560d7a67322af3c8f56c6d572e0e6a82e31a2e7f8622e",
+   "putanja": "fotografije/galerija/710545873.webp",
+   "sirina_px": 1024,
+   "visina_px": 682
+  },
+  "509861696": {
+   "id": "PS-0163",
+   "takson": "Botaurus minutus",
+   "foto": "509861696",
+   "autor": "(c) Вячеслав Юсупов, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/509861696",
+   "nalaz": "https://www.inaturalist.org/observations/283743181",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/509861696/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "b1488f79174e2ba5ad92be76a9f62e29b3301301c2519a93f57b26861c4d3c8a",
+   "sha256_izvora": "75449f366a3532898a5f313cceb22047a01b225ce37720d5a9e6a380fe6b70a8",
+   "putanja": "fotografije/galerija/509861696.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "115121110": {
+   "id": "PS-0150",
+   "takson": "Podiceps cristatus",
+   "foto": "115121110",
+   "autor": "(c) Donald Davesne, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/115121110",
+   "nalaz": "https://www.inaturalist.org/observations/70778117",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/115121110/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "7e227035174b335634b97f0741c336b955c4ac5e47fe917694b188dc5cb0c493",
+   "sha256_izvora": "58cf8882a1976b6f0e540446d1b6c89d5d29debc4feaca621186ad9e96b7abb0",
+   "putanja": "fotografije/galerija/115121110.webp",
+   "sirina_px": 1024,
+   "visina_px": 782
+  },
+  "487453649": {
+   "id": "PS-0162",
+   "takson": "Botaurus stellaris",
+   "foto": "487453649",
+   "autor": "(c) Morgan Caygill, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/487453649",
+   "nalaz": "https://www.inaturalist.org/observations/271012364",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/487453649/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "09f5aaa0f67250a01d531c3408e955f6224176a1aa3e5aa12296cee29d102e10",
+   "sha256_izvora": "734d13ced2ac00cc819ec3c01d0895eee2758206f132f668d441f4ada685296c",
+   "putanja": "fotografije/galerija/487453649.webp",
+   "sirina_px": 1024,
+   "visina_px": 1022
+  },
+  "140120658": {
+   "id": "PS-0196",
+   "takson": "Haliaeetus albicilla",
+   "foto": "140120658",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/140120658",
+   "nalaz": "https://www.inaturalist.org/observations/85185426",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/140120658/large.jpeg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "d2345978d21ddcf2a416c636cde55efc86360ad03498d3dd790eb58b004ba465",
+   "sha256_izvora": "835deb61a94154aaffa50bdc6e3e29577991f15ab5bc561d4a3d90a72c0c3b64",
+   "putanja": "fotografije/galerija/140120658.webp",
+   "sirina_px": 1024,
+   "visina_px": 768
+  },
+  "345057501": {
+   "id": "PS-0196",
+   "takson": "Haliaeetus albicilla",
+   "foto": "345057501",
+   "autor": "(c) София Хохлачёва, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/345057501",
+   "nalaz": "https://www.inaturalist.org/observations/196049022",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/345057501/large.jpeg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "3abb147be664f985d30079694808b3ea68a692825d31ed14a055e3fa30010c44",
+   "sha256_izvora": "5de4fc0d8a35d55b5347ec54832ceb84c9b0ccc408861ab2467e72dd2ec448c4",
+   "putanja": "fotografije/galerija/345057501.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "657299469": {
+   "id": "PS-0209",
+   "takson": "Strix uralensis",
+   "foto": "657299469",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/657299469",
+   "nalaz": "https://www.inaturalist.org/observations/360224294",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/657299469/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "d6cf1b90ec8543a9404d8cafc689205832bd48fe75c2cfaa8509268c0b1bfcc8",
+   "sha256_izvora": "a4d5a545865d0a4935885d978198af221fa0ccee15596f518666fb3c5ac7a23a",
+   "putanja": "fotografije/galerija/657299469.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "179595900": {
+   "id": "PS-0200",
+   "takson": "Tyto alba",
+   "foto": "179595900",
+   "autor": "(c) Frank Sengpiel, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/179595900",
+   "nalaz": "https://www.inaturalist.org/observations/106853702",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/179595900/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "fa03b26672631bfe103ce20ee77592807b1aa55058c884951b862763cb84f2f6",
+   "sha256_izvora": "21ff048427247cb182687e4110bdb0f762bacb394f110a90a98b2ae93aa16acb",
+   "putanja": "fotografije/galerija/179595900.webp",
+   "sirina_px": 1024,
+   "visina_px": 768
+  },
+  "533896870": {
+   "id": "PS-0014",
+   "takson": "Cygnus cygnus",
+   "foto": "533896870",
+   "autor": "(c) Jan Ebr & Ivana Ebrová, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/533896870",
+   "nalaz": "https://www.inaturalist.org/observations/242131203",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/533896870/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "6ccfc2754286ccd21c3444fdcc9a99e207746f0d3d6f9fa14705bd952408311b",
+   "sha256_izvora": "dbb48a62441f455d0199569b69a295c3a7fc386362156ff61be41b89ecca8168",
+   "putanja": "fotografije/galerija/533896870.webp",
+   "sirina_px": 1024,
+   "visina_px": 1024
+  },
+  "57994968": {
+   "id": "PS-0189",
+   "takson": "Astur gentilis",
+   "foto": "57994968",
+   "autor": "(c) Andrey Gulivanov, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/57994968",
+   "nalaz": "https://www.inaturalist.org/observations/36668130",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57994968/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "af4c974a15752b1e111c4b4f6da8743ccafdb58110f4096511b97279c3c85172",
+   "sha256_izvora": "9017a69c1eeefcf4cd97a3f60e30a3eb913f057e3141219665d8969099c70d98",
+   "putanja": "fotografije/galerija/57994968.webp",
+   "sirina_px": 1024,
+   "visina_px": 768
+  },
+  "109638298": {
+   "id": "PS-0189",
+   "takson": "Astur gentilis",
+   "foto": "109638298",
+   "autor": "(c) Safina Rezeda, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/109638298",
+   "nalaz": "https://www.inaturalist.org/observations/67800556",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109638298/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "654a6d7a4a96301d514e689ba65894fcd76fbd5c93b899094b090356edecf236",
+   "sha256_izvora": "90ae905d726ae327016ccd598706229fde9ff0e37ca9b8d6ef66d416290b2ad1",
+   "putanja": "fotografije/galerija/109638298.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "131304404": {
+   "id": "PS-0195",
+   "takson": "Milvus migrans",
+   "foto": "131304404",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/131304404",
+   "nalaz": "https://www.inaturalist.org/observations/80129982",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/131304404/large.jpeg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "cc4bef2a8078c4f3e566e3383a581724f055f86f918b35b6cb5b3e20fa2f3f7b",
+   "sha256_izvora": "b9fb7d3f1639b50fdf896810f0fc76ea87bac7c803fee54bf499cce2235f27de",
+   "putanja": "fotografije/galerija/131304404.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
+  },
+  "729609773": {
+   "id": "PS-0318",
+   "takson": "Turdus philomelos",
+   "foto": "729609773",
+   "autor": "(c) Павел Кунгуров, some rights reserved (CC BY)",
+   "licenca": "CC BY 4.0",
+   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
+   "izvor": "https://www.inaturalist.org/photos/729609773",
+   "nalaz": "https://www.inaturalist.org/observations/397779578",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/729609773/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "653e6fc5fe35a5633eea2e750ac431fc7e405b3396484126e4732c63ae43c164",
+   "sha256_izvora": "e6598af376ffca1481965f97b77e85e68e40af2bf7f3d0e2c15a82ba2e6dcba9",
+   "putanja": "fotografije/galerija/729609773.webp",
+   "sirina_px": 1024,
+   "visina_px": 682
+  },
+  "514130343": {
+   "id": "PS-0277",
+   "takson": "Locustella fluviatilis",
+   "foto": "514130343",
+   "autor": "no rights reserved",
+   "licenca": "CC0 1.0",
+   "uslovi": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "izvor": "https://www.inaturalist.org/photos/514130343",
+   "nalaz": "https://www.inaturalist.org/observations/286013498",
+   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/514130343/large.jpg",
+   "datum": "2026-12-23",
+   "ocena": "research",
+   "sha256": "061c836c46c5489b39efdf9c0f78a6428f5838600b139823b559fac3f8a8f00d",
+   "sha256_izvora": "3be62b2b9ac96a609dd096fc94ac616242b53a32ac2980ca14cb1a9e48d43d06",
+   "putanja": "fotografije/galerija/514130343.webp",
+   "sirina_px": 1024,
+   "visina_px": 683
   }
  }
 }

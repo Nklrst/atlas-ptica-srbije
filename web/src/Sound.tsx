@@ -118,6 +118,37 @@ function Player({ b, z }) {
   )
 }
 
+// Samo dugme, za tabelu poređenja. Ceo snimak sa slikom i autorom je na profilu.
+export function Listen({ b }) {
+  const audio = useRef<HTMLAudioElement>(null)
+  const [on, setOn] = useState(false)
+  function toggle() {
+    const a = audio.current
+    if (!a) return
+    if (!a.paused) return a.pause()
+    if (playing && playing !== a) playing.pause()
+    playing = a
+    a.play().catch(() => setOn(false))
+  }
+  // Zatvaranje tabele prekida snimak.
+  useEffect(() => () => audio.current?.pause(), [])
+  return (
+    <span className="listen">
+      <button onClick={toggle} aria-label={(on ? 'Zaustavi' : 'Pusti') + ' snimak · ' + b.naziv_sr}>
+        {on ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+        {on ? 'Zaustavi snimak' : 'Pusti snimak'}
+      </button>
+      <audio
+        ref={audio}
+        src={b.zvuci[0].putanja}
+        preload="none"
+        onPlay={() => setOn(true)}
+        onPause={() => setOn(false)}
+      />
+    </span>
+  )
+}
+
 export function Sound({ b }) {
   const more = (
     <a
@@ -143,6 +174,7 @@ export function Sound({ b }) {
       {b.zvuci.map((z) => (
         <Player key={z.putanja} b={b} z={z} />
       ))}
+      {b.skriveno?.zvuk && <p className="note">{b.skriveno.zvuk}</p>}
       <p className="note">
         Slika prikazuje visinu glasa kroz vreme: što je svetla linija viša, ton je viši. {more}
       </p>

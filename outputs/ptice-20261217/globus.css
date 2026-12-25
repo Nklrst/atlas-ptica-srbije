@@ -1,41 +1,4 @@
-:root {
-  --glass: rgba(10, 22, 20, 0.89);
-  --line: rgba(255, 255, 255, 0.13);
-  --ink: #f3f1e7;
-  --soft: #b8c9c1;
-  --gold: #f5cd87;
-  --green: #2f8f6f;
-}
-* {
-  box-sizing: border-box;
-}
-html,
-body {
-  margin: 0;
-  height: 100%;
-  overflow: hidden;
-  background: #050b10;
-  color: var(--ink);
-  font:
-    14px/1.45 'Segoe UI',
-    system-ui,
-    sans-serif;
-}
-button,
-input,
-select {
-  font: inherit;
-  color: inherit;
-}
-button {
-  background: none;
-  border: 0;
-  cursor: pointer;
-  padding: 0;
-}
-a {
-  color: var(--gold);
-}
+/* Samo Globus. Zajednički izgled obe mape je u mape.css. */
 #globe {
   position: fixed;
   inset: var(--meni, 0px) 0 0;
@@ -46,153 +9,6 @@ a {
   left: auto !important;
   right: 6px;
 }
-body { background: #1a302d; }
-.glass {
-  position: fixed;
-  z-index: 5;
-  background: var(--glass);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
-}
-/* Ptica */
-#bird {
-  top: calc(14px + var(--meni, 0px));
-  left: 14px;
-  width: 340px;
-  padding: 14px 16px;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-#bird .home {
-  display: inline-flex;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--soft);
-}
-#bird .home:hover {
-  color: var(--gold);
-}
-#bird .head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-#photo {
-  position: relative;
-  flex: none;
-  border-radius: 9px;
-  line-height: 0;
-}
-#photo span {
-  position: absolute;
-  right: 3px;
-  bottom: 3px;
-  font-size: 12px;
-  line-height: 1;
-  padding: 2px 3px;
-  border-radius: 5px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-#photo:hover span,
-#photo:focus-visible span {
-  opacity: 1;
-}
-#photo:hover #pic {
-  filter: brightness(1.1);
-}
-#pick {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-  padding: 6px;
-  border-radius: 11px;
-}
-#pick:hover,
-#pick[aria-expanded='true'] {
-  background: rgba(255, 255, 255, 0.08);
-}
-#pic {
-  width: 58px;
-  height: 52px;
-  object-fit: cover;
-  border-radius: 9px;
-  flex: none;
-  background: #ffffff14;
-}
-#pick b {
-  display: block;
-  font: 21px/1.2 Georgia, serif;
-  font-weight: 400;
-}
-#pick i {
-  display: block;
-  color: var(--soft);
-  font-size: 13px;
-}
-#pick span:not(.chev) {
-  flex: 1;
-  min-width: 0;
-}
-.chev {
-  color: var(--gold);
-}
-.steps {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-}
-.steps button {
-  width: 34px;
-  height: 30px;
-  border-radius: 9px;
-  font-size: 22px;
-  line-height: 1;
-  padding-bottom: 3px;
-  background: rgba(255, 255, 255, 0.07);
-}
-.steps button:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: var(--gold);
-}
-#where {
-  flex: 1;
-  text-align: center;
-  font-size: 13px;
-  color: var(--soft);
-}
-#where b {
-  color: var(--ink);
-  font-weight: 600;
-}
-/* Spisak ptica */
-#browser {
-  top: var(--bird-bottom);
-  left: 14px;
-  bottom: 14px;
-  width: 340px;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  overflow-y: auto;
-  z-index: 9;
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
-}
-body.choosing #legend {visibility:hidden}
-body.choosing #bird {border-bottom-left-radius:0;border-bottom-right-radius:0}
-#browser #list {min-height:80px}
 .fly-region {border-top:1px solid var(--line); padding-top:14px}
 .fly-region i {display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .fly-box {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -201,363 +17,6 @@ body.choosing #bird {border-bottom-left-radius:0;border-bottom-right-radius:0}
 .fly-rate a {font-size:12px}
 .fly-rate small {color:var(--soft);font-size:12px}
 #legend.folded .fly-region {display:none}
-#legend .metrics:has([data-view]) {flex-wrap:wrap}
-#legend .metrics:has([data-view]) button {flex-basis:40%}
-#legend .metrics [data-view] {color:var(--gold)}
-#browser[hidden] {
-  display: none;
-}
-#search {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.07);
-}
-#search::placeholder {
-  color: var(--soft);
-}
-.filters {
-  margin: 8px 0;
-  display: grid;
-  gap: 7px;
-}
-select {
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.07);
-}
-select option {
-  color: #18372e;
-  background: #fff;
-}
-#kinds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  align-items: center;
-}
-#kinds span {
-  font-size: 12px;
-  color: var(--soft);
-  margin-right: 3px;
-}
-#kinds button,
-.chip {
-  padding: 3px 10px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  font-size: 12.5px;
-}
-#kinds button[aria-pressed='true'] {
-  background: var(--ink);
-  color: #10231e;
-}
-#list {
-  overflow: auto;
-  min-height: 120px;
-  margin: 0 -6px;
-  padding: 0 6px;
-  scrollbar-width: thin;
-}
-#list h5 {
-  position: sticky;
-  top: 0;
-  margin: 0;
-  padding: 8px 0 5px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
-  background: rgba(14, 28, 25, 0.96);
-  z-index: 1;
-}
-#list button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 5px 6px;
-  border-radius: 9px;
-  text-align: left;
-  font-weight: 600;
-}
-#list button:hover,
-#list button:focus-visible {
-  background: rgba(255, 255, 255, 0.09);
-  outline-offset: -3px;
-}
-#list button[aria-selected='true'] {
-  background: rgba(245, 205, 135, 0.16);
-  box-shadow: inset 3px 0 var(--gold);
-}
-#list img {
-  width: 42px;
-  height: 36px;
-  object-fit: cover;
-  border-radius: 6px;
-  flex: none;
-}
-#list i {
-  display: block;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--soft);
-}
-#list .nm {
-  flex: 1;
-  min-width: 0;
-}
-.dots {
-  display: flex;
-  gap: 4px;
-}
-.dots i,
-#kinds i {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-#kinds i {
-  margin-right: 5px;
-}
-.k-obs {
-  background: #e98a52;
-}
-.k-gn {
-  background: #79c28f;
-}
-.k-fly {
-  background: #8ab8e6;
-}
-.k-gps {
-  background: #c77dff;
-}
-/* Slojevi */
-#tabs {
-  top: calc(14px + var(--meni, 0px));
-  left: 368px;
-  max-width: calc(100vw - 450px);
-  overflow-x: auto;
-  display: flex;
-  padding: 4px;
-  gap: 2px;
-  border-radius: 99px;
-}
-#tabs button {
-  padding: 8px 16px;
-  border-radius: 99px;
-  font-weight: 600;
-  color: var(--soft);
-  white-space: nowrap;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-#tabs button:hover {
-  color: var(--ink);
-}
-/* Bez podataka je tab bleđi, ali iste širine, da se red ne pomera od ptice do ptice. */
-#tabs .empty:not([aria-pressed='true']) {
-  opacity: .62;
-}
-#tabs button[aria-pressed='true'] {
-  background: var(--ink);
-  color: #10231e;
-}
-#seasons {
-  top: calc(64px + var(--meni, 0px));
-  left: 368px;
-  max-width: calc(100vw - 450px);
-  overflow-x: auto;
-  display: flex;
-  padding: 3px;
-  gap: 2px;
-  border-radius: 99px;
-}
-#seasons:empty {
-  display: none;
-}
-#seasons button {
-  white-space: nowrap;
-  padding: 5px 12px;
-  border-radius: 99px;
-  font-size: 13px;
-  color: var(--soft);
-}
-#seasons button[aria-pressed='true'] {
-  background: rgba(245, 205, 135, 0.92);
-  color: #10231e;
-  font-weight: 600;
-}
-#seasons .play {
-  width: 30px;
-  padding: 5px 0;
-}
-/* Legenda */
-#legend {
-  left: 14px;
-  top: 160px;
-  width: 340px;
-  padding: 16px 16px 18px;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  border-top: 1px solid var(--line);
-}
-#legend .fold {
-  position: sticky;
-  float: right;
-  top: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--soft);
-}
-#legend .fold:hover {
-  color: var(--gold);
-}
-#legend.folded > :not(.fold):not(.eyebrow):not(h3):not(.glance) {
-  display: none;
-}
-/* Skupljena legenda zadržava jedan red: šta znače boje. */
-#legend:not(.folded) > .glance {display:none}
-#legend > .glance {margin:4px 0 0;font-size:13px;line-height:1.35}
-#legend .glance .keys {display:flex;flex-wrap:wrap;gap:2px 12px;margin:0}
-#open-profile {display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--gold)}
-/* Ritam legende: 6 px naslov, 10 px unutar celine, 14 px između pasusa, 20 px između celina. */
-#legend h3 {
-  margin: 6px 0 0;
-  font: 22px/1.25 Georgia, serif;
-  font-weight: 400;
-}
-#legend .stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-}
-#legend .stats small {
-  display: block;
-  font: 600 13px/1.4 'Segoe UI', system-ui, sans-serif;
-  color: var(--soft);
-}
-#legend .eyebrow {
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--gold);
-  font-weight: 600;
-}
-#legend p {
-  margin: 0;
-  color: #d5e0da;
-  font-size: 14px;
-  line-height: 1.5;
-}
-#legend > :is(p, div, dl, details, section):not(.eyebrow) {
-  margin-top: 14px;
-}
-#legend > .group {
-  margin-top: 20px;
-}
-#legend .group > * + * {
-  margin-top: 10px;
-}
-#legend .scale-title {
-  font-weight: 600;
-  color: var(--ink);
-}
-#legend p.soft,
-#legend .notes p {
-  font-size: 13px;
-  color: var(--soft);
-}
-#legend > .notes {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-.classes {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 3px;
-  font-size: 13px;
-  line-height: 1.3;
-  text-align: center;
-}
-.classes i {
-  display: block;
-  height: 10px;
-  border-radius: 3px;
-  margin-bottom: 6px;
-}
-.classes i.dot {
-  width: var(--d);
-  height: var(--d);
-  border-radius: 50%;
-  margin: calc((20px - var(--d)) / 2) auto calc((20px - var(--d)) / 2 + 4px);
-}
-.classes-note {
-  margin-top: 2px;
-  font-size: 11px;
-  color: var(--soft);
-  text-align: center;
-}
-.ramp {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--soft);
-  margin-top: 8px;
-}
-.ramp i {
-  flex: 1;
-  height: 9px;
-  border-radius: 9px;
-}
-.keys {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  font-size: 13px;
-  line-height: 1.4;
-}
-.keys span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.keys i {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-}
-/* Kvadratić stoji uz prvi red kad se objašnjenje prelomi. */
-#legend .extra-layers .keys {
-  display: grid;
-}
-#legend :is(.scale, .extra-layers) .keys span {
-  align-items: baseline;
-}
-.keys i.round {
-  border-radius: 50%;
-  border: 2px solid #fff;
-}
-.keys i.few {
-  border-color: #5b98cb;
-  align-self: center;
-}
-.keys i.few.zero {
-  border-color: #7d898e;
-}
-.keys i.arc {
-  height: 3px;
-  width: 18px;
-  border-radius: 3px;
-}
 .keys.tracks button {
   display: inline-flex;
   align-items: center;
@@ -575,42 +34,9 @@ select option {
   padding-left: 9px;
   border-left: 2px solid var(--gold);
 }
-#card .src {
-  margin-top: 8px;
-}
-#legend .src,
-#card .src {
-  font-size: 12.5px;
-  color: var(--soft);
-}
-#legend .src a,
-#card .src a {
-  color: inherit;
-}
-#card {
-  right: 72px;
-  bottom: 14px;
-  width: 340px;
-  max-height: 55dvh;
-  overflow: auto;
-  padding: 14px 16px;
-  animation: pop 0.2s ease-out;
-}
-#card.anchored {
-  right: auto;
-  bottom: auto;
-  width: 320px;
-  max-height: 46dvh;
-  animation: none;
-  cursor: grab;
-  touch-action: none;
-}
 #card.anchored.dragging {
   cursor: grabbing;
   opacity: 0.92;
-}
-#card.anchored h3 {
-  margin-left: 16px;
 }
 #card .grip {
   display: none;
@@ -623,86 +49,6 @@ select option {
   font-size: 14px;
   color: var(--soft);
   opacity: 0.7;
-}
-#card.anchored::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--ay, 30px) - 8px);
-  width: 0;
-  height: 0;
-  border: 8px solid transparent;
-}
-#card.anchored[data-side='right']::before {
-  left: -16px;
-  border-right-color: var(--glass);
-}
-#card.anchored[data-side='left']::before {
-  right: -16px;
-  border-left-color: var(--glass);
-}
-#card h3 {
-  margin: 0 22px 6px 0;
-  font: 20px/1.15 Georgia, serif;
-  font-weight: 400;
-}
-#card p {
-  margin: 6px 0;
-  font-size: 13.5px;
-  color: #d5e0da;
-}
-#card .x {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  font-size: 22px;
-  color: var(--soft);
-}
-/* Alati */
-#tools {
-  top: calc(14px + var(--meni, 0px));
-  right: 14px;
-  display: grid;
-  padding: 4px;
-  gap: 2px;
-  border-radius: 14px;
-}
-#tools button {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  font-size: 20px;
-  font-weight: 600;
-  display: grid;
-  place-items: center;
-}
-#tools #dim {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-}
-#tools button:hover,
-#tools button[aria-expanded='true'] {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--gold);
-}
-#panel {
-  top: calc(14px + var(--meni, 0px));
-  right: 72px;
-  width: 300px;
-  max-height: calc(100vh - 28px);
-  overflow-y: auto;
-  padding: 12px;
-  animation: pop 0.2s ease-out;
-}
-#panel .toggle + h4 {
-  margin-top: 12px;
-}
-#panel h4 {
-  margin: 2px 0 8px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
 }
 #hint {
   position: fixed;
@@ -721,216 +67,16 @@ select option {
 #card:not([hidden]) ~ #hint {
   opacity: 0;
 }
-.tooltip {
-  position: fixed;
-  z-index: 8;
-  pointer-events: none;
-  padding: 5px 9px;
-  border-radius: 8px;
-  background: rgba(10, 22, 20, 0.85);
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.98);
-  }
-}
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-.enter {
-  animation: enter 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-/* Telefon: ptica gore, slojevi dole, legenda sklopiva */
-@media (max-width: 760px) {
-  #bird {
-    left: 8px;
-    right: 8px;
-    top: calc(8px + var(--meni, 0px));
-    width: auto;
-    padding: 6px 8px;
-  }
-  #bird .home {
-    display: none;
-  }
-  #pic {
-    width: 44px;
-    height: 40px;
-  }
-  #pick b {
-    font-size: 18px;
-  }
-  .steps {
-    position: absolute;
-    right: 8px;
-    top: 10px;
-    margin: 0;
-  }
-  #where {
-    display: none !important;
-  }
-  #browser {
-    left: 8px;
-    right: 8px;
-    top: var(--bird-bottom);
-    width: auto;
-    z-index: 9;
-  }
-  #tabs {
-    top: auto;
-    bottom: 34px;
-    left: 8px;
-    right: 8px;
-    transform: none;
-    overflow-x: auto;
-  }
-  #tabs button {
-    padding: 7px 11px;
-    font-size: 13px;
-  }
-  #seasons {
-    top: auto;
-    bottom: 82px;
-    left: 8px;
-    right: 8px;
-    transform: none;
-    overflow-x: auto;
-  }
-  #seasons button {
-    padding: 5px 9px;
-    font-size: 12.5px;
-  }
-  #legend {
-    left: 8px;
-    right: 8px;
-    width: auto;
-    top: auto;
-    bottom: 126px;
-    padding: 12px 14px 14px;
-    border-radius: 16px;
-    max-height: 34dvh;
-    overflow: auto;
-  }
-  .metrics button {
-    min-height: 38px;
-  }
-  #tools {
-    top: calc(86px + var(--meni, 0px));
-    right: 8px;
-  }
-  #panel {
-    top: calc(86px + var(--meni, 0px));
-    right: 64px;
-    left: 8px;
-    width: auto;
-  }
-  #card {
-    left: 8px;
-    right: 8px;
-    width: auto;
-    bottom: 126px;
-    z-index: 7;
-  }
-  #hint {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .enter,
-  #browser,
-  #panel,
-  #card {
-    animation: none;
-  }
-}
-#where:not([hidden]) {
-  display: flex;
-  gap: 6px;
-  justify-content: center;
-  white-space: nowrap;
-  overflow: hidden;
-}
-#where span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Uvećana fotografija */
-#lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: rgba(4, 10, 14, 0.82);
-  backdrop-filter: blur(6px);
-  animation: pop 0.2s ease-out;
-}
-#lightbox[hidden] {
-  display: none;
-}
-#lightbox figure {
-  margin: 0;
-  max-width: min(1100px, 100%);
-}
-#bigpic {
-  display: block;
-  max-width: 100%;
-  max-height: calc(100vh - 140px);
-  border-radius: 14px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-}
-#lightbox figcaption {
-  margin-top: 12px;
-  color: #fff;
-}
-#lightbox figcaption b {
-  font: 24px/1.2 Georgia, serif;
-  font-weight: 400;
-}
-#lightbox figcaption i {
-  color: var(--soft);
-}
-#bigcredit {
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--soft);
-}
-#bigcredit a {
-  color: inherit;
-}
-#lbclose {
-  position: fixed;
-  top: 16px;
-  right: 18px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  font-size: 18px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-}
-#lbclose:hover {
-  background: rgba(255, 255, 255, 0.22);
-}
-
 /* Vremenska traka praćenih ptica */
 #timeline {
-  left: 50%;
+  left: calc(var(--edge) + var(--side) + 14px);
+  right: var(--right);
   bottom: 46px;
-  transform: translateX(-50%);
+  margin-inline: auto;
   display: flex;
   align-items: center;
   gap: 10px;
-  width: min(680px, calc(100vw - 320px));
+  max-width: 680px;
   min-width: 0;
   flex-wrap: wrap;
   justify-content: center;
@@ -987,17 +133,7 @@ select option {
   max-height: 150px;
   overflow-y: auto;
 }
-
-#legend details.src summary {
-  cursor: pointer;
-}
-#legend details.src p {
-  margin: 4px 0 0;
-}
 /* Klizač po mesecima u traci sezona */
-#seasons {
-  align-items: center;
-}
 #seasons .month-range {
   width: 220px;
   margin: 0 10px;
@@ -1008,95 +144,6 @@ select option {
   font-size: 13px;
   font-weight: 600;
   color: var(--gold);
-}
-/* Kartica kvadrata: prijave po mesecima */
-#card .picks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 6px 0;
-}
-#card .picks button {
-  padding: 4px 9px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--ink);
-  font-size: 12.5px;
-}
-#card .picks button:hover {
-  background: rgba(245, 205, 135, 0.3);
-}
-#card .picks small {
-  color: var(--soft);
-}
-/* Status vrste */
-#legend dl.status {
-  display: grid;
-  grid-template-columns: 130px minmax(0, 1fr);
-  gap: 12px;
-  line-height: 1.5;
-  font-size: 13px;
-}
-#legend dl.status dt {
-  color: var(--soft);
-}
-#legend dl.status dd {
-  margin: 0;
-}
-#legend .rl {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-}
-#legend .rl b {
-  flex: none;
-  min-width: 30px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--rl);
-  color: #10231e;
-  text-align: center;
-  font-size: 12px;
-}
-#legend .rl.none,
-#legend .muted {
-  color: var(--soft);
-  font-size: 12.5px;
-}
-#legend .pop {
-  padding: 12px 14px;
-  border-left: 3px solid var(--gold);
-  background: rgba(255, 255, 255, 0.05);
-  font-size: 13px;
-}
-#legend .pop p {
-  margin: 4px 0 0;
-}
-#legend .trend {
-  font-weight: 600;
-}
-#legend .trend.raste {
-  color: #8fe388;
-}
-#legend .trend.opada {
-  color: #ff9a76;
-}
-#legend .trend.stabilna,
-#legend .trend.fluktuira {
-  color: var(--gold);
-}
-#card p.near {
-  padding: 6px 8px;
-  border-radius: 6px;
-  background: rgba(245, 205, 135, 0.14);
-  color: var(--gold);
-}
-#legend {
-  max-height: calc(100dvh - 180px);
-  overflow-y: auto;
-}
-#legend .eyebrow {
-  padding-right: 30px;
 }
 /* Traka meseci u legendi: visina stuba = prijave (ili vrste) tog meseca u celoj Srbiji */
 #legend .mstrip {
@@ -1163,18 +210,8 @@ select option {
     box-shadow: 0 0 16px rgba(245, 205, 135, 0.9);
   }
 }
-/* Dugme za puštanje pulsira dok traje animacija */
-#seasons .play[aria-label='Pauziraj'] {
-  animation: play-pulse 1.6s ease-in-out infinite;
-}
-@keyframes play-pulse {
-  50% {
-    box-shadow: 0 0 0 5px rgba(245, 205, 135, 0.25);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  #legend .mstrip i,
-  #seasons .play {
+  #legend .mstrip i {
     animation: none !important;
     transition: none;
   }
@@ -1326,32 +363,10 @@ select option {
   width: 100%;
   accent-color: var(--gold);
 }
-#nav.flat #north,
-#nav.flat .spin,
-#nav.flat .tilt {
-  display: none;
-}
 @media (prefers-reduced-motion: reduce) {
   #north.off {
     animation: none;
   }
-}
-/* Kako čitati prikaz (sklopivo) i sažetak praćene ptice */
-#legend details.how {
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 13px;
-}
-#legend details.how summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--gold);
-}
-#legend details.how p {
-  margin: 10px 0 0;
-  font-size: 13px;
 }
 dl.trip {
   display: grid;
@@ -1372,7 +387,6 @@ p.origins {
   font-size: 12px;
   color: var(--soft);
 }
-
 body.loading > :not(#fallback):not(.meni), body:not(.loading) #fallback {
   display: none !important;
 }
@@ -1395,58 +409,12 @@ body.loading > :not(#fallback):not(.meni), body:not(.loading) #fallback {
 #prelaz.krug rect { transition: transform .8s cubic-bezier(.6, 0, .2, 1); transition-delay: 0s !important; transform: translate(var(--gx), var(--gy)); }
 #prelaz.krug { animation: prelaz-nestane .6s .9s both; }
 @keyframes prelaz-nestane { to { opacity: 0; transform: scale(1.25); } }
-@media (prefers-reduced-motion: reduce) { #slaganje rect { transition: none; animation: none; } }
-#panel { z-index: 8; }
-#close-list { align-self: end; padding: 6px 8px; color: var(--gold); }
+@media (prefers-reduced-motion: reduce) {
+  #slaganje rect { transition: none; animation: none; }
+}
 #tools #compass { display: none; }
-:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: -2px;
-}
-#legend .caution, #card .caution {
-  display: block;
-  color: var(--gold);
-  font-size: 13px;
-  padding-right: 24px;
-}
-#legend.folded > strong.caution:first-of-type { display: block; }
-#legend .metrics {
-  display: flex;
-  padding: 3px;
-  border: 1px solid #869b95;
-  border-radius: 12px;
-  background: #0003;
-}
-.metrics button {
-  flex: 1 1 auto;
-  min-height: 32px;
-  padding: 4px 8px;
-  font-weight: 600;
-  border-radius: 8px;
-}
-.metrics button:hover { background: #ffffff14; }
-.metrics button:disabled { opacity: .45; cursor: not-allowed; background: none; }
-.metrics button[aria-pressed=true] { background: var(--gold); color: #192922; }
-#legend label, #legend output {
-  display: block;
-  font-size: 14px;
-}
-#legend .comparison {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 24px;
-  cursor: pointer;
-}
 #legend .split input { display: block; width: 100%; margin: 6px 0 0; }
-#legend .comparison input { width: 17px; height: 17px; margin: 0; }
-#legend input { vertical-align: middle; accent-color: var(--gold); }
-#legend .classes span { min-width: 0; }
 #legend .mstrip button { min-width: 0; }
-#legend .fold { z-index: 2; }
-#legend.folded .metrics, #legend.folded label, #legend.folded output { display: none; }
-#card details { margin: 10px 0; }
-#card summary { cursor: pointer; }
 body.compare #globe::after {
   content: '';
   position: fixed;
@@ -1458,242 +426,59 @@ body.compare #globe::after {
   box-shadow: 0 0 4px #183830;
   pointer-events: none;
 }
-@media (min-width: 761px) {
-  #tabs, #seasons { scrollbar-width: thin; }
-}
-@media (max-width: 760px) {
-  #globe {top:calc(var(--bird-bottom,64px) + 48px);bottom:152px;min-height:110px}
-  body.collapsed #globe {bottom:196px}
-  body.tracking #globe {bottom:calc(var(--timeline-space,146px) + 44px)}
-  body.compare #globe::after { position: absolute; }
-  .cesium-viewer-bottom { position: fixed !important; bottom: 2px !important; }
-  #bird { border-radius: 14px; }
-  #bird .head { padding-right: 70px; }
-  #pick { padding: 2px; gap: 4px; }
-  #pick b, #pick i { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
-  #pick b { font-size: 16px; }
-  .steps { gap: 2px; }
-  #tabs, #seasons { max-width: none; scrollbar-width: none; }
-  #seasons .play { min-width: 26px; }
-  #seasons button {padding-inline:7px}
-  #tabs button {padding-inline:9px}
-  #seasons .month-range { width: auto; min-width: 70px; flex: 1; margin: 0 4px; }
-  #seasons .month-name { min-width: 68px; }
-  #tools {
-    display: flex;
-    top:calc(var(--bird-bottom,64px) + 6px);
-    padding: 2px;
-  }
-  #tools button, #tools #compass { display: grid; width: 36px; height: 34px; }
-  #panel, #nav.open {
-    top: calc(116px + var(--meni, 0px));
-    right: 8px;
-    max-height: max(54px, calc(66dvh - 256px));
-    overflow: auto;
-  }
-  #nav:not(.open) { display: none; }
-  #legend .fold { width: 32px; height: 32px; background-color: #29423e; }
-  #nav.open { bottom: auto; }
-  #legend {
-    max-height: min(34dvh, max(68px, calc(100dvh - 250px)));
-    border-radius: 14px;
-  }
-  #legend h3 { font-size: 18px; padding-right: 20px; }
-  #legend .mstrip { gap: 1px; }
-  #timeline {
-    left: 8px;
-    right: 8px;
-    width: auto;
-    min-width: 0;
-    transform: none;
-    bottom: 124px;
-    padding: 4px 8px;
-    gap: 3px;
-    flex-wrap: wrap;
-  }
-  .tl-speed { width: 100%; justify-content: space-between; }
-  #card { max-height: min(52dvh, calc(100dvh - 202px)); }
-  body.tracking #card { bottom: 200px; max-height: calc(100dvh - 277px); }
-  .cesium-viewer-bottom { max-width: 100%; }
-}
-
-/* Izbor vrste i zbirna mapa imaju odvojenu navigaciju. */
-#tabs[hidden], .rich-mode #bird .head, .rich-mode #bird .steps, .rich-mode #open-profile, #panel [hidden] {display:none}
-.bird-nav {display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 12px}
-#rich-view {white-space:nowrap; font-size:13px; color:var(--gold); font-weight:600; padding:5px 10px; border-radius:20px; background:#ffffff0e}
-#rich-view:hover {background:#ffffff24}
-#all-heading {margin:0}
-#all-heading b {display:block; font:600 22px/1.2 Georgia,serif}
-#all-heading span {color:var(--soft);font-size:13px}
-#tools #layers {font-size:10px; line-height:1; font-weight:600;gap:2px;padding:3px 0;color:var(--gold)}
 #layers.network-error::after {content:'!'; color:#ffaf75; position:absolute;right:4px}
-#panel {width:316px;padding:16px; max-height:calc(100dvh - 54px)}
-#close-layers {float:right; font-size:23px; line-height:20px; width:32px;height:28px; margin:-7px -8px 0 0}
-#panel h4 {font-size:12px; margin:0 0 10px}
-#panel label {display:flex;align-items:center;gap:9px;cursor:pointer;padding:9px 0;line-height:1.35}
-#panel input {accent-color:var(--gold);margin:0;width:17px;height:17px;cursor:pointer}
 #panel .ruler {flex-wrap:wrap;justify-content:space-between;gap:3px}
 #panel .ruler input {width:100%;height:20px}
 #panel output {color:var(--gold); font-variant-numeric:tabular-nums}
 #panel .maps {display:flex;padding:3px;background:#0003;border-radius:11px;margin-bottom:8px}
 #panel .maps button {flex:1; font-weight:600;padding:7px;border-radius:8px}
 #panel .maps [aria-pressed=true]{background:var(--gold);color:#15271d}
-#panel h4:not(:first-of-type), #panel details {border-top:1px solid #ffffff29;padding-top:12px;margin-top:10px}
-#panel details {margin-bottom:12px}
-#panel summary {cursor:pointer}
-#panel p {color:var(--soft);font-size:13px;margin:6px 0 10px}
 #panel #layers-state {color:var(--gold)}
 #iba-list {width:100%;background:#18362d;padding:6px;border-radius:7px;margin:3px 0}
 #iba-info a {font-size:12px}
 #iba-info {padding-bottom:8px}
-@media (min-width:761px) {
-  #tabs,#seasons {left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 736px)}
-  .rich-mode #seasons {top:calc(14px + var(--meni,0px))}
-  .cesium-viewer-bottom {max-width:calc(100vw - 30px)}
-}
-/* Red stoji na sredini slobodnog dela mape, između kartice i alata, pa staju svi tabovi. */
-@media (min-width:1171px) {
-  #tabs,#seasons {left:calc(50% + 145px);max-width:calc(100vw - 460px)}
-}
-@media (min-width:761px) and (max-width:1170px) {
-  #tabs,#seasons {max-width:calc(100vw - 166px)}
-  #bird {top:calc(116px + var(--meni,0px))}
-}
-@media (max-width:760px) {
-  .bird-nav {position:fixed;bottom:26px;left:10px;margin:0}
-  #bird {backdrop-filter:none;-webkit-backdrop-filter:none;background:#122923f5}
-  #rich-view {position:fixed;top:calc(var(--bird-bottom,64px) + 8px);left:8px;padding:9px 10px;background:#142b26;font-size:12px}
-  #tools {right:8px}
-  #tools button, #tools #compass {width:33px}
-  #tools #layers {width:39px;font-size:10px;gap:0}
-  #tools #layers svg {width:18px;height:18px}
-  #tabs,#seasons {justify-content:safe center}
-  .rich-mode #globe {bottom:106px}
-  .rich-mode.collapsed #globe {bottom:150px}
-  #all-heading {margin:0 6px}
-  #all-heading b {font-size:17px}
-  #panel {top:calc(8px + var(--meni,0px));bottom:auto;left:auto;right:8px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 60px - var(--meni,0px));background:#112922;z-index:10}
-  .cesium-viewer-bottom {max-width:calc(100vw - 12px);font-size:10px}
-  #legend #compare {margin-left:0}
-}
-@media (max-width:380px) {
-  #tools button,#tools #compass {width:26px}
-  #tools #layers {width:35px}
-  #rich-view {font-size:11.5px;padding:10px 7px}
-}
-@media (max-width:760px) {
-  .cesium-viewer-bottom .cesium-credit-textContainer {font-size:10px}
-  #tabs {bottom:62px}
-  #seasons {bottom:108px}
-  #legend {bottom:152px;max-height:min(34dvh,max(68px,calc(100dvh - 394px)))}
-  .rich-mode #seasons {bottom:62px}
-  .rich-mode #legend {bottom:106px}
-  body.tracking #timeline {bottom:146px}
-}
-.sr-only,.skip:not(:focus) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
-.skip:focus {position:fixed;top:4px;left:4px;z-index:80;background:#152e27;padding:12px}
-#search, #group, #iba-list, #kinds button {border-color:#869b95}
-.working {display:flex;align-items:center;gap:8px;min-height:30px;color:var(--ink)}
-.working input {width:20px;height:20px;accent-color:var(--gold);margin:0}
-#legend .fold, #card .x {min-width:32px;min-height:32px}
-#legend .fold {margin-left:6px}
-.tl-speed button, #kinds button, #bird .home, #nav .spin button {min-height:26px}
+#iba-list {border-color:#869b95}
+.tl-speed button, #nav .spin button {min-height:26px}
 #nav .spin button {min-width:28px}
-#list button {scroll-margin-top:32px}
-/* Rezerviši mesto za glavne komande i za stvarnu visinu tajmera. */
-body:has(#panel:not([hidden])) :is(#nav,#hint,#card) {visibility:hidden}
 body.choosing #timeline {visibility:hidden}
-@media (min-width:761px) {
-  #panel {top:calc(118px + var(--meni,0px));max-height:calc(100dvh - 120px - var(--meni,0px) - var(--timeline-space,44px))}
-  #tabs, #seasons {scrollbar-width:none}
-  #timeline {bottom:46px}
-  #nav {bottom:84px}
+#nav {bottom:84px}
+.cesium-viewer-bottom {max-width:calc(100vw - 30px)}
+@media (min-width:761px) and (max-width:1100px) {
+  #timeline {right:158px}
 }
-@media (max-height:550px) and (min-width:761px) {
+@media (max-height:550px) and (min-width:500px) {
   #hint {display:none}
-  #bird, #legend, #browser {width:280px;left:8px}
-  #bird {top:calc(8px + var(--meni,0px));padding:6px 10px}
-  #bird .bird-nav {margin-bottom:4px;gap:4px}
-  #bird .home, #rich-view {font-size:12px;white-space:nowrap}
-  #rich-view {padding-inline:5px}
-  .steps {margin-top:6px}
-  #pic {height:40px;width:44px}
-  #pick b {font-size:17px}
-  #where {font-size:11px}
-  #tabs,#seasons {left:300px;transform:none;max-width:calc(100vw - 370px)}
-  #tools {top:calc(8px + var(--meni,0px));right:8px}
-  #tools button {width:34px;height:32px}
   #tools #compass {display:grid}
   #nav:not(.open) {display:none}
-  #nav.open {right:62px;top:calc(112px + var(--meni,0px));bottom:auto;max-height:calc(100dvh - 112px - var(--meni,0px) - var(--timeline-space,44px));overflow:auto}
-  #timeline {width:calc(100vw - 144px);bottom:40px;padding:5px;gap:4px}
-  #panel {right:62px}
-  #legend {padding:8px 10px}
-  #legend h3 {font-size:17px}
+  #nav.open {right:var(--right);top:calc(8px + var(--meni,0px));bottom:auto;max-height:calc(100dvh - 16px - var(--meni,0px));overflow:auto}
+  #timeline {right:var(--right);bottom:34px;padding:4px 8px;gap:2px 6px}
 }
-@media (max-width:760px) {
-  body:has(#panel:not([hidden])) :is(#bird,#tools,#tabs,#seasons,#timeline,#legend) {visibility:hidden}
-  body.choosing :is(#tools,#tabs,#seasons,#nav,#rich-view) {visibility:hidden}
-  #nav.open, body.tracking #nav.open {top:calc(var(--bird-bottom,64px) + 52px);max-height:calc(100dvh - var(--bird-bottom,64px) - 116px)}
-  body:has(#nav.open) :is(#legend,#timeline,#tabs,#seasons) {visibility:hidden}
-  body.tracking #legend {bottom:var(--timeline-space,146px)}
-  body.tracking #legend:not(.folded) {max-height:min(32dvh,calc(100dvh - var(--timeline-space,146px) - 120px))}
-  #legend.folded .eyebrow {display:none}
-  #legend.folded .stats small {display:inline;font-size:13px;margin-left:0}
-  #legend.folded .stats span + span {margin-left:12px}
-  #legend.folded h3 {display:block;font-size:15px;line-height:32px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0}
-  #legend.folded {padding:5px 10px}
+@media (max-width:499px), (max-width:760px) and (min-height:551px) {
+  /* Navođenje podloge na Globusu ide u dva reda. */
+  :root {--foot:38px}
+  /* Mapa ide malo ispod lista, da se vidi iza njegovih zaobljenih uglova. */
+  #globe {position:absolute;top:var(--map-top);bottom:calc(var(--sheet) - 16px);min-height:110px}
+  body.tracking:has(#timeline:not([hidden])) {--sheet:calc(var(--timeline-space) + 4px)}
+  body.compare #globe::after {position:absolute}
+  #hint {display:none}
+  #seasons .month-range {width:auto;min-width:70px;flex:1;margin:0 4px}
+  #seasons .month-name {min-width:68px}
+  #zin, #zout {display:none!important}
+  #tools #compass {display:grid}
+  #nav:not(.open) {display:none}
+  #nav.open {top:calc(var(--map-top) + 8px);right:68px;bottom:auto;max-height:calc(100dvh - var(--map-top) - 16px);overflow:auto}
+  #legend .mstrip {gap:1px}
+  #timeline {left:10px;right:10px;bottom:var(--seasons-bottom);max-width:none;padding:4px 0;gap:2px 8px;border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .tl-speed {width:100%;justify-content:space-between}
+  /* Izabrana praćena ptica: povratak na sve stoji uz mapu, jer je dole vremenska traka. */
+  body.tracking #seasons {position:static;height:auto;margin:0 10px;padding:4px;border-radius:14px;background:var(--solid)}
+  .cesium-viewer-bottom {position:fixed!important;z-index:5;left:10px!important;right:10px;bottom:6px!important;max-width:none;background:none;text-align:center;font-size:10px}
+  .cesium-viewer-bottom .cesium-credit-textContainer {font-size:10px}
 }
-@media (max-width:760px) and (max-height:550px) {
-  #legend:not(.folded),body.tracking #legend:not(.folded) {max-height:calc(100dvh - 126px);bottom:54px;z-index:8;background:#112922}
-  body:not(.collapsed,.choosing):not(:has(#panel:not([hidden]),#nav.open)) :is(#timeline,#tabs,#seasons,#tools,#rich-view) {visibility:hidden}
-  #legend.folded {max-height:44px}
-  #tabs {bottom:42px}
-  #seasons {bottom:88px}
-  #legend {bottom:134px}
-  .rich-mode #seasons {bottom:42px}
-  .rich-mode #legend {bottom:88px}
-  body.tracking #timeline {bottom:130px}
-  body.rich-mode.collapsed #globe {bottom:132px}
-  body.collapsed #globe {bottom:178px}
+@media (max-width:499px) and (max-height:620px) {
+  #compass, .tl-speed {display:none!important}
+  body.tracking #seasons {align-self:flex-start}
 }
-@media (max-width:760px) and (max-height:550px) and (min-width:500px) {
-  #bird {right:auto;width:42vw}
-  #tools {top:calc(12px + var(--meni,0px))}
-  #rich-view {top:calc(74px + var(--meni,0px));left:auto;right:10px}
-  #legend {left:8px;width:42vw;right:auto}
-  #legend.folded,.rich-mode #legend.folded {top:calc(var(--bird-bottom) + 4px);bottom:auto}
-  #globe,body.collapsed #globe,body.rich-mode.collapsed #globe {bottom:90px;top:calc(54px + var(--meni,0px))}
-  body.tracking.collapsed #globe,
-  body.tracking #globe {bottom:var(--timeline-space)}
-  #timeline .tl-speed {width:auto}
-  #tabs,#seasons,.rich-mode #seasons {left:8px;right:8px}
-  #nav.open,body.tracking #nav.open {top:calc(62px + var(--meni,0px));max-height:calc(100dvh - 124px)}
-  body:has(#nav.open) #rich-view {visibility:hidden}
-}
-@media (max-width:760px) and (max-height:550px) and (min-width:625px) {
-  #rich-view {top:calc(14px + var(--meni,0px));left:calc(42vw + 15px);right:auto}
-}
-@media (min-width:761px) and (max-width:1150px) {
-  #tabs button {padding-inline:9px;font-size:13px}
-}
-
-/* Više slojeva na mapi. */
-#legend .other-layers section {margin:8px 0 10px}
-#legend .other-layers section p {margin:3px 0 6px}
-.open-layer {color:var(--gold);font-weight:600;font-size:14px;min-height:28px;text-align:left}
-.open-layer:hover {text-decoration:underline;text-underline-offset:3px}
-#card .also-here {border-top:1px solid #ffffff29;margin-top:12px;padding-top:10px}
-#card .also-here h4 {margin:0 0 4px;font-size:14px}
-#panel .ls-tune input {width:auto}
+.fly-season p {margin-top:4px}
+.fly-season p span {white-space:nowrap}
 #panel #iba-info, #panel #park-note {margin-left:25px}
-
-/* Skupljena legenda na telefonu ima i red sa značenjem boja, pa mapa počinje iznad nje. */
-@media (max-width:760px) and (min-height:551px) {
-  body.collapsed:not(.tracking):has(#legend .glance:not(:empty)) #globe {bottom:228px}
-  body.rich-mode.collapsed:has(#legend .glance:not(:empty)) #globe {bottom:182px}
-}
-@media (max-height:550px) {
-  #legend.folded > .glance {display:none}
-  #open-profile {margin-top:4px;font-size:12px}
-}

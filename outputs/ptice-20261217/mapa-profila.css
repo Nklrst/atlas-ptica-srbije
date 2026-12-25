@@ -1,0 +1,379 @@
+/* Mapa u profilu ptice (Atlas.html?profil=1): bez leve kartice, sa kratkim izborima iznad i legendom ispod mape. */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--t-card, #fffef8);
+  color: var(--t-ink, #17332b);
+  font: 15px/1.45 'Segoe UI', system-ui, sans-serif;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #ecac47;
+  outline-offset: -2px;
+}
+[hidden],
+.skip,
+.sr-only,
+#scope,
+.head,
+#open-profile,
+#question,
+#ways,
+#oprez,
+#browser,
+#on-map,
+#add-menu,
+#back,
+#views,
+#layers,
+#about,
+#panel,
+#credit .prijava-greske,
+#na-globusu,
+#lightbox {
+  display: none !important;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+/* Izbori su u kartici i traci velike mape. Ovde njihovi okviri nestaju, a redovi idu jedan ispod drugog. */
+#bird,
+#ask,
+#top {
+  display: contents;
+}
+#tabs,
+#seasons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px 4px;
+}
+#seasons {
+  gap: 2px;
+  padding-block: 2px 6px;
+}
+#tabs button,
+#seasons button {
+  min-height: 34px;
+  padding: 5px 13px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#tabs button {
+  border: 1px solid var(--t-line, #18372e2e);
+}
+#seasons button {
+  font-weight: 500;
+}
+:is(#tabs, #seasons) button:hover {
+  background: var(--t-soft2, #d8e5da);
+}
+#tabs button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--t-btn, #17493c);
+  color: #fff;
+}
+#seasons button[aria-pressed='true'] {
+  background: var(--t-soft2, #d8e5da);
+  font-weight: 700;
+}
+#sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px 22px;
+  padding: 2px 12px 10px;
+}
+.choice {
+  position: relative;
+  display: grid;
+  gap: 3px;
+}
+.choice > span {
+  padding-left: 2px;
+  color: var(--t-mute, #4b5f57);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.segments {
+  display: flex;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid var(--t-line, #18372e2e);
+  border-radius: 10px;
+  background: var(--t-soft, #f0f4e9);
+}
+.segments button {
+  flex: auto;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.segments button:hover {
+  background: var(--t-soft2, #d8e5da);
+}
+.segments button[aria-pressed='true'] {
+  background: var(--t-btn, #17493c);
+  color: #fff;
+}
+.segments button[aria-disabled] {
+  background: none;
+  color: var(--t-mute, #18372e8c);
+  cursor: not-allowed;
+}
+.choice p {
+  display: none;
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 5px);
+  left: 0;
+  width: max-content;
+  max-width: 240px;
+  margin: 0;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: #16342b;
+  color: #fff;
+  font-size: 12.5px;
+}
+.choice:has([aria-disabled]:is(:hover, :focus)) p {
+  display: block;
+}
+#why {
+  padding: 9px 16px;
+  border-top: 1px solid var(--t-line, #d7ddce);
+  background: var(--t-soft, #eef4e8);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+#why p {
+  margin: 2px 0 0;
+}
+/* Koliko mesta ima sama mapa, nezavisno od veličine legende ili orijentacije ekrana. */
+#viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--t-around, #e7ebdf);
+  container-type: size;
+}
+/* Red sa izvorom stoji ispod juga Srbije, a ne preko njega. */
+#canvas {
+  bottom: 22px;
+}
+#scale {
+  bottom: 9px;
+  left: 14px;
+}
+#credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 3px 9px;
+  font-size: 11px;
+  pointer-events: none;
+}
+#tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--t-line, #193b301c);
+  border-radius: 12px;
+  background: var(--t-card, #fffefa);
+  box-shadow: 0 3px 17px #142e2422;
+}
+#tools button {
+  width: 40px;
+  height: 40px;
+  border-top: 1px solid var(--t-line, #16372d29);
+  font-size: 19px;
+  font-weight: 600;
+}
+#tools #homebtn {
+  border-top: 0;
+}
+#tools #names {
+  font-size: 14px;
+}
+#tools button:hover {
+  background: var(--t-soft2, #d8e5da);
+}
+#tools button:disabled,
+#names[aria-pressed='false'] {
+  color: var(--t-mute, #18372e8c);
+}
+#card {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  left: 12px;
+  width: min(300px, calc(100% - 75px));
+  max-height: calc(100% - 25px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--t-line, #193b301c);
+  border-radius: 12px;
+  background: var(--t-card, #fffefa);
+  box-shadow: 0 3px 17px #142e2422;
+  font-size: 14px;
+}
+#card h3 {
+  margin: 0;
+  padding-right: 20px;
+  font: 20px/1.2 Georgia, serif;
+}
+#card p {
+  margin: 8px 0;
+}
+#card .numbers {
+  font-weight: 600;
+}
+#card a {
+  color: var(--t-link, #0c655b);
+  font-weight: 600;
+}
+#card .x {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  width: 34px;
+  height: 34px;
+  font-size: 25px;
+  line-height: 1.2;
+}
+#card .also-here {
+  border-top: 1px solid var(--t-line, #d7ddce);
+  margin-top: 10px;
+  padding-top: 8px;
+}
+#card .also-here h4 {
+  margin: 0;
+  font-size: 15px;
+}
+#skriveno {
+  position: absolute;
+  z-index: 3;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: min(300px, calc(100% - 120px));
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid #ebcc8e;
+  border-radius: 12px;
+  background: rgba(16, 32, 28, 0.93);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+#skriveno b {
+  display: block;
+  color: #ebcc8e;
+}
+#legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px 12px;
+  min-height: 54px;
+  max-height: 190px;
+  overflow: auto;
+  padding: 9px;
+  border-top: 1px solid var(--t-line, #d7ddce);
+  font-size: 14px;
+  line-height: 1.38;
+  text-align: center;
+}
+#legend:empty {
+  display: none;
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.key i {
+  flex: none;
+  width: 16px;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #17332b21;
+}
+.key .pin-key {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #3a2f14;
+  border-radius: 50%;
+}
+.key .hatch-key {
+  background: repeating-linear-gradient(-45deg, #dcebd9 0 3px, #4f8a5b 3px 6px);
+}
+.explanation {
+  flex-basis: 100%;
+  font-weight: 500;
+}
+.key i.inat-key {background:#2b69a3;border-radius:50%;box-shadow:none}
+.key i.inat-key.zero {background:#7d898e}
+.key i.blank-key {background:var(--t-land, #fffdf2);border:1px solid #8b8f7c}
+.key i.few-key {background:repeating-linear-gradient(45deg, #e0f5ee 0 3px, #23856d 3px 4.5px);border:1px solid #23856d}
+.key i.few-key.zero {background:repeating-linear-gradient(45deg, #f1f2f2 0 3px, #87939a 3px 4.5px);border-color:#87939a}
+.key i.few-key.round {width:12px;height:12px;background:#dcebf6;border:1.5px solid #2b69a3;border-radius:50%}
+.key i.few-key.round.zero {width:9px;height:9px;background:#fff;border-color:#7d898e}
+/* U niskom okviru dugmad su u redu, da ne pokriju istok zemlje. */
+@container (max-height: 280px) {
+  #tools {top:6px;right:6px;display:flex}
+  #tools button {width:32px;height:32px;border-top:0}
+}
+@media (max-width:540px) {
+  #tabs {gap:4px;padding:8px 6px 2px}
+  #tabs button {padding:4px 9px;font-size:13px}
+  #seasons {padding-inline:4px}
+  #seasons button {min-height:30px;padding:3px 7px;font-size:12.5px}
+  #sources {gap:6px;padding:2px 8px 8px}
+  .choice {width:100%}
+  .segments button {padding:0 6px}
+  #tools button {width:36px;height:36px}
+  #legend {max-height:min(172px, 34dvh);font-size:13px}
+  /* Red sa izvorom je ovde širok skoro kao mapa. */
+  #scale {bottom:27px}
+}
+@media (max-height:540px) {
+  #legend {max-height:min(150px, 34dvh)}
+}
+@media (max-width:340px) {
+  .segments button {padding:0 3px;font-size:12px}
+  #tabs button {padding:4px 6px;font-size:12px}
+  #seasons {flex-wrap:nowrap;gap:0}
+  #seasons button {padding:3px 5px;font-size:12px;white-space:nowrap}
+}

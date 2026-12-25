@@ -1,0 +1,61 @@
+/* Tamna tema. Svetla boja stoji u svakom stilu kao rezerva, na primer var(--t-card, #fff),
+   pa svetla tema ne zavisi od ovog fajla. Ovde su samo tamne vrednosti. Opis je u docs/IZDANJE.md, „Tamna tema“. */
+.meni-tema{display:none}
+[data-tema] .meni-tema{display:flex;align-items:center;justify-content:center;gap:.6rem;flex:none;min-width:40px;min-height:40px;padding:0;border:1px solid #d3ded4;border-radius:99px;background:none;color:#fff;font:inherit;font-size:.94em;cursor:pointer}
+.meni-tema:hover{color:#ebcc8e;border-color:#ebcc8e}.meni-tema svg{width:19px;height:19px;flex:none}
+.meni-tema .sunce,[data-tema=tamna] .meni-tema .mesec{display:none}[data-tema=tamna] .meni-tema .sunce{display:block}
+/* Dugme nosi naziv teme na koju prelazi. Na računaru se vidi samo znak. */
+.meni-tema .na-svetlu,[data-tema=tamna] .meni-tema .na-tamnu{display:none}[data-tema=tamna] .meni-tema .na-svetlu{display:block}
+@media(min-width:1200px){.meni-tema span{position:absolute;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:1199px){[data-tema] .meni-tema{min-height:44px;padding:0 1rem;margin-right:.7rem}[data-tema] .meni :is(.meni-tema,.jezik){display:inline-flex;vertical-align:middle;margin-bottom:.5rem}}
+
+@media screen{
+[data-tema=tamna]{color-scheme:dark;
+--t-page:#0f1a17;--t-card:#182622;--t-soft:#1f312b;--t-soft2:#2b4139;--t-empty:#263832;
+--t-ink:#e8efe9;--t-mute:#abbeb4;--t-gold:#ebc27c;--t-link:#8fd3bd;
+--t-line:#2e423a;--t-edge:#5f796e;
+--t-btn:#2a775d;--t-btn2:#338a6d;--t-btn-line:#4fa88b;--t-bar:#4fa88b;
+--t-warn:#2c2616;--t-warn-ink:#f0dfb4;--t-warn-line:#7a6230;--t-pick:#54421a;
+--t-hot:#3a2019;--t-hot-ink:#f7c9b6;--t-good:#1f4a3a;--t-good-ink:#cdeedd;
+--t-blue:#92c0ec;--t-blue-bg:#1b2d3e;
+/* Skala prijava: na tamnoj podlozi najviše prijava ima najsvetlije polje, kao u zaglavlju strane „Učestvujte“. */
+--t-k0:#14211d;--t-k1:#23443a;--t-k2:#2f6d5b;--t-k3:#5bae95;--t-k4:#c3eedd;--t-s2:#28574a;--t-s3:#296653;--t-k-ink:#0c211b;--t-k-blue:#1c4668;
+/* 2D mapa: Srbija ostaje prigušeno svetla, da boje polja znače isto kao u svetloj temi i na Globusu. */
+--t-around:#121e1a;--t-land:#94a192;--t-halo:#e6ece2;--t-pine:#24604c}
+
+
+/* Mesta gde jedna boja ima dve uloge, pa je pokazuje poseban red. */
+[data-tema=tamna] :is(#slika,.door,.susedi a){box-shadow:0 0 0 1px var(--t-line)}
+[data-tema=tamna] .door:hover{box-shadow:0 0 0 1px var(--t-edge),0 12px 28px #0008}
+[data-tema=tamna] .steps input:checked{color:#0e2f28}
+[data-tema=tamna] .steps li:not(:last-child):before{background-color:var(--t-line)}
+[data-tema=tamna] .dont{border-color:#d0633f}
+[data-tema=tamna] a:hover:where(:not([class],.meni a,.meni-strane a,.door,.tale a,.svako a)){color:var(--t-gold)}
+[data-tema=tamna] .search input::placeholder{color:var(--t-mute)}
+/* Plavi iNaturalist broj u tabeli: svetao na tamnijim poljima, taman na najsvetlijim. */
+[data-tema=tamna] :is(.shade2,.shade3) .inat{color:#c3defa}
+/* Znakovi na mapi mesta i u njenoj legendi, iste boje kao u mesta.js. */
+[data-tema=tamna] .z-np{--z:#45b374}[data-tema=tamna] .z-rez{--z:#e8755a}[data-tema=tamna] .z-pp{--z:#a9d04f}[data-tema=tamna] .z-pio{--z:#efb944}[data-tema=tamna] .z-zs{--z:#b892e2}[data-tema=tamna] .z-sp{--z:#a9adb5}[data-tema=tamna] .z-ramsar{--z:#56a5e4}
+[data-tema=tamna] .dot{border-color:#fff3}[data-tema=tamna] .dot.z-mesta{border-color:#ebcc8e}[data-tema=tamna] .dot.z-iba{--z:#0000;border-color:#fff}
+[data-tema=tamna] .diamond:before{background:#56a5e4}
+[data-tema=tamna] .mapbox{background:var(--t-around)}
+[data-tema=tamna] .maplibregl-ctrl-group{background:var(--t-card)}[data-tema=tamna] .maplibregl-ctrl-group button+button{border-color:var(--t-line)}[data-tema=tamna] .maplibregl-ctrl-icon{filter:invert(1)}
+[data-tema=tamna] .maplibregl-ctrl.maplibregl-ctrl-attrib{background:#182622d9;color:var(--t-ink)}[data-tema=tamna] .maplibregl-ctrl-attrib a{color:inherit}
+/* Izabrano dugme u bazi mora da se izdvoji od podloge. */
+[data-tema=tamna] :is(.switch button,.season-numbers button,.map-entry)[aria-pressed=true]{background:var(--t-soft2);color:var(--t-ink)}
+/* Podmeni iznad strane. Na mapama je iste boje. */
+[data-tema=tamna] .meni-stavka.siri .meni-pod{background:var(--t-card);box-shadow:0 0 0 1px var(--t-edge),0 18px 44px -8px #000c}
+@media(min-width:1200px){[data-tema=tamna] .meni .meni-pod a{color:var(--t-ink)}[data-tema=tamna] .meni .meni-pod a:is(:hover,[aria-current]){background:var(--t-soft2)}[data-tema=tamna] .meni-pod small{color:var(--t-mute)}[data-tema=tamna] .sa-menijem .meni .meni-pod [aria-current]{background:var(--t-btn);color:#fff}}
+/* 2D mapa. Leva traka je tamna i u svetloj temi. */
+[data-tema=tamna] :is(#map,dialog,select option){--ink:var(--t-ink);color:var(--t-ink)}
+[data-tema=tamna] #canvas{color:#14231e}
+[data-tema=tamna] .borders{stroke:#75826f}[data-tema=tamna] .rivers{stroke:#256f8d}[data-tema=tamna] .border{stroke:#e3eadf;stroke-width:1.2}
+[data-tema=tamna] .choice p{background:#e8efe9;color:#14231e}
+[data-tema=tamna] #compare{background-color:var(--t-card);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23e8efe9' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")}
+[data-tema=tamna] .segments button[aria-disabled]{color:#e8efe98c}
+[data-tema=tamna] #legend .key i:not(.pin-key,.few-key,.inat-key){border-color:#e8efe966}
+[data-tema=tamna] #profile .oprez{background:var(--t-warn);color:var(--t-warn-ink)}
+[data-tema=tamna] #tabs button[aria-pressed=true]{border-color:var(--t-gold)}
+[data-tema=tamna] .key .pin-key{background:#cfdcd2}[data-tema=tamna] .key .pin-key:before{background:#14231e}
+}
+/* Uz štampu ostaje svetla tema. */

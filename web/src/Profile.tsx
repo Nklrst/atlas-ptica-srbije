@@ -2,6 +2,7 @@ import React from 'react'
 import { Comparison, Status } from './Comparison'
 import { MapReadout } from './MapReadout'
 import { Life } from './Life'
+import { Recent, Until } from './Recent'
 import { Threat } from './Threat'
 import {
   ArrowLeft,
@@ -15,7 +16,7 @@ import { Button } from '@/components/ui/button'
 import { Gallery, PhotoCredit } from './Gallery'
 import { Sound, SoundCredit } from './Sound'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import { months, monthNames, explain, cap, skExplain } from './catalog.mjs'
+import { months, monthNames, explain, cap, skExplain, shown } from './catalog.mjs'
 import { YearFields, usualMonths } from './YearFields'
 
 const labels = { g: 'Gnežđenje', m: 'Mesto na seobi', z: 'Zima' }
@@ -73,7 +74,11 @@ function Bio({ b, data }) {
                 <summary>
                   <span>{v.naziv}</span>
                   <strong>
-                    {cap(v.vrednost)} {v.jedinica}
+                    {v.prikaz || (
+                      <>
+                        {cap(v.vrednost)} {v.jedinica}
+                      </>
+                    )}
                     {v.napomena?.includes('interpolacijom') ? ' (procena)' : ''}
                   </strong>
                   <ChevronDown size={16} />
@@ -114,12 +119,19 @@ function Bio({ b, data }) {
           <h3>Vrednosti za proveru</h3>
           <p>Ovi podaci su izdvojeni zbog nejasnog raspona ili načina merenja.</p>
           {b.checks.map((v) => (
-            <p key={v.osobina}>
-              <Link url={v.url}>
-                {data.oznake[v.osobina] || v.osobina} · {v.donja ?? '—'} / {v.gornja ?? '—'} ·{' '}
-                <span translate="no">{v.polja}</span>
-              </Link>
-            </p>
+            <details className="trait" key={v.osobina}>
+              <summary>
+                <span>{data.oznake[v.osobina] || v.osobina}</span>
+                <strong>Nejasno u izvoru</strong>
+                <ChevronDown size={16} />
+              </summary>
+              <div>
+                <Link url={v.url}>{data.sources.BB?.naziv}</Link>
+                <p translate="no">
+                  {v.donja ?? '—'} / {v.gornja ?? '—'} · {v.polja}
+                </p>
+              </div>
+            </details>
           ))}
         </section>
       )}
@@ -140,7 +152,7 @@ function Calendar({ b, data }) {
       <section>
         <h3>Kalendar posmatranja</h3>
         <p className="protected">
-          <b>Zaštićeno u izvoru.</b> {m.obuhvat}{' '}
+          <b>Skriveno radi zaštite.</b> {m.obuhvat}{' '}
           <a href="podaci.html#osetljive">Zašto?</a>
         </p>
       </section>
@@ -184,10 +196,15 @@ function Calendar({ b, data }) {
           </p>
         </>
       )}
+      <Until data={data} />
+      {b.inat_bez_mesta && (
+        <p className="note">{'iNaturalist prijave sa zamagljenim ili nepreciznim mestom: ' + b.inat_bez_mesta + '. Ne računamo ih, pa ovo ne znači da ptica nije prijavljena.'}</p>
+      )}
       <p className="note">
         Jedna ptica može biti prijavljena više puta. Crta označava da nema podatka. Mesec bez
         prijava ne dokazuje odsustvo.
       </p>
+      {source !== 'inat' && data.raspored && <p className="note">{data.raspored}</p>}
       {source !== 'inat' && <YearFields b={b} data={data} />}
       <div className="months">
         {months.map((k, i) => (
@@ -214,7 +231,7 @@ function Calendar({ b, data }) {
                   <div className="inat" style={{ height: (100 * second[k]) / secondPeak + '%' }} />
                 )}
               </div>
-              <span aria-hidden>{cap(k)}</span>
+              <span aria-hidden>{k}</span>
             </div>
           </Link>
         ))}
@@ -223,6 +240,12 @@ function Calendar({ b, data }) {
         {source !== 'inat' && 'eBird · ' + months.filter((k) => m[k] > 0).length + ' od 12 meseci sa prijavama. '}
         {source !== 'ebird' &&
           'iNaturalist · ' + months.filter((k) => second[k] > 0).length + ' od 12 meseci sa prijavama.'}
+      </p>
+      <p>
+        {months.reduce((n, k) => n + (m[k] || 0), 0) < 100 && 'Broj nezavisnih nalaza nije utvrđen. '}
+        <a className="source-link" href={'brojke.html?vrsta=' + b.id + '#istorija'}>
+          Pogledaj prijave po godinama i mesecima
+        </a>
       </p>
       {m.url && <Link url={m.url}>GBIF · izvor i metod</Link>}
       {m.nazivi_gbif && (
@@ -310,6 +333,14 @@ function UsualMonths({ b, data }) {
     </p>
   )
 }
+function otherNames(b, ...languages) {
+  // Na engleskoj strani glavni engleski naziv je već u naslovu.
+  const names = (b.sinonimi || [])
+    .filter(([name, , language]) => languages.includes(language) && name !== shown(b.naziv_sr))
+    .map(([name]) => name)
+  return names.length > 0 && <span translate="no">{names.join(', ')}</span>
+}
+
 export function Profile({ b, data, saved, mark, back, favorites, related }) {
   const frame = React.useRef<HTMLIFrameElement>(null)
   const jump = () => {
@@ -347,7 +378,7 @@ export function Profile({ b, data, saved, mark, back, favorites, related }) {
         <div>
           <div className="title">
             <div className="kicker">
-              {b.id} &nbsp; · &nbsp; {b.osnova}
+              {b.id}
             </div>
             <h1>{b.naziv_sr}</h1>
             <Status b={b} />
@@ -379,6 +410,7 @@ export function Profile({ b, data, saved, mark, back, favorites, related }) {
             )}
           </div>
           <Gallery photos={b.galerija} name={b.naziv_sr} />
+          {b.skriveno?.foto && <p className="note">{b.skriveno.foto}</p>}
           <Sound key={b.id} b={b} />
           <Life b={b} data={data} />
           <div className="identify-profile">
@@ -395,6 +427,8 @@ export function Profile({ b, data, saved, mark, back, favorites, related }) {
             )}
           </div>
           <MapReadout b={b} frame={frame} />
+          <Until data={data} />
+          <Recent key={'nedavno' + b.id} b={b} data={data} />
           <Tabs defaultValue="bio" className="profile-tabs">
             <TabsList variant="line">
               <TabsTrigger value="bio">Osobine</TabsTrigger>
@@ -417,12 +451,9 @@ export function Profile({ b, data, saved, mark, back, favorites, related }) {
                 items={[
                   ['Status', (b.status || '').replace('¹', '')],
                   ['Osnova zapisa', b.osnova],
-                  [
-                    'Drugi nazivi',
-                    b.sinonimi && (
-                      <span translate="no">{b.sinonimi.map(([name]) => name).join(', ')}</span>
-                    ),
-                  ],
+                  ['Drugi srpski nazivi', otherNames(b, 'sr', 'hr')],
+                  ['Engleski nazivi', otherNames(b, 'en')],
+                  ['Stariji naučni nazivi', otherNames(b, 'la')],
                   ['Zimski nalazi', b.zimski_nalazi],
                   ['Van gnežđenja', b.van_gnezdjenja],
                   ['Avibase (raniji pregled)', avibase[b.avibase] || b.avibase],
@@ -537,10 +568,21 @@ export function Profile({ b, data, saved, mark, back, favorites, related }) {
               3D atlas <ExternalLink size={15} />
             </a>
           </div>
+          {b.oprez && (
+            <p className="protected">
+              <b>Ako je sretnete.</b> <span>{b.oprez}</span>
+              {data.javno === true && (
+                <>
+                  {' '}
+                  <a className="source-link" href="ucestvujte.html#pravila">Zašto?</a>
+                </>
+              )}
+            </p>
+          )}
           <iframe
             allowFullScreen
             ref={frame}
-            src={'Atlas.html?profil=1#' + b.id}
+            src={(document.documentElement.lang === 'en' ? 'en-' : '') + 'Atlas.html?profil=1#' + b.id}
             title={'Rasprostranjenost — ' + b.naziv_sr}
           />
           <p className="note">

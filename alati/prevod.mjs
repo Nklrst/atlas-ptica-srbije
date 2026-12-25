@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import '../web/portal/prevod.js'
 
-const { translator, tidy, page } = globalThis.PREVOD
+const { translator, tidy, page, serbian } = globalThis.PREVOD
 const root = fileURLToPath(new URL('..', import.meta.url))
 const source = join(root, 'podaci/prevod')
 const report = join(root, 'rad/prevod-nedostaje.json')
@@ -45,8 +45,8 @@ const domestic = Object.fromEntries(data.birds.map((b) => [b.id, b.naziv_sr]))
 for (const b of data.birds) {
   if (!english[b.id]) throw new Error('Nedostaje engleski naziv ' + b.id + ' u podaci/prevod/imena.csv')
   names[b.naziv_sr] = english[b.id]
-  // Naučni nazivi i autori snimaka ostaju isti.
-  for (const latin of [b.naziv_lat, b.red, b.porodica, b.rod, b.naziv_ck, b.naziv_sk, ...(b.zvuci ?? []).map((z) => z.autor)]) if (latin) words[latin] ??= latin
+  // Naučni nazivi, autori snimaka i imena uz CC0 fotografije ostaju isti.
+  for (const latin of [b.naziv_lat, b.red, b.porodica, b.rod, b.naziv_ck, b.naziv_sk, ...(b.zvuci ?? []).map((z) => z.autor), ...b.galerija.filter((f) => f.licenca.startsWith('CC0')).map((f) => f.autor)]) if (latin) words[latin] ??= latin
 }
 // Nazivi lokaliteta ostaju domaći ako u rečniku nema prevoda.
 const load = (file, name) => new Function(read(join(dst, file)) + ';return ' + name)()
@@ -126,7 +126,7 @@ function segment(parts) {
   return parts.map((p) => (p[0] === '<' ? attributes(p) : encode(t(decode(p))))).join('')
 }
 function html(text) {
-  const tokens = text.match(/<!--[\s\S]*?-->|<(script|style|svg)\b[\s\S]*?<\/\1\s*>|<[^>]+>|[^<]+/g)
+  const tokens = text.match(/<!--[\s\S]*?-->|<pre\b[^>]*translate="no"[^>]*>[\s\S]*?<\/pre>|<(script|style|svg)\b[\s\S]*?<\/\1\s*>|<[^>]+>|[^<]+/g)
   let out = ''
   let run = []
   const flush = () => {
@@ -135,7 +135,7 @@ function html(text) {
   }
   for (const k of tokens) {
     const name = /^<\/?([\w-]+)/.exec(k)?.[1]
-    if (/^<(!|script|style|svg)/.test(k)) {
+    if (/^<(!|script|style|svg)/.test(k) || /^<pre\b[^>]*translate="no"/.test(k)) {
       flush()
       out += k.startsWith('<svg') ? k.replace(/<svg[^>]*>/, attributes) : k
     } else if (!name || INLINE.has(name)) run.push(k)
@@ -145,7 +145,8 @@ function html(text) {
     }
   }
   flush()
-  return out
+  return out.replace(/<a ([^>]*href="([^"]+)"[^>]*)>([\s\S]*?)<\/a>/g, (all, tag, href, text) =>
+    serbian(href, text) && !tag.includes('hreflang') ? `<a hreflang="sr" ${tag}>${text}</a>` : all)
 }
 
 // ------------------------------------------------------------------ strane
@@ -210,7 +211,7 @@ for (const file of files) {
     text = text.replace(/(<ul class="list">)([\s\S]*?)(<\/ul>)/, (_, open, list, close) =>
       open + list.match(/<li>.*?<\/li>/g).sort((a, b) => a.replace(/<[^>]+>/g, '').localeCompare(b.replace(/<[^>]+>/g, ''), 'en')).join('') + close)
     // Prvi sadržajni skript se izvršava posle rečnika, a imena se menjaju pre koda strane.
-    const anchor = { 'Globus.html': /<script src="status-vrsta\.js"><\/script>/, 'Atlas.html': /<script src="atlas-spisak\.js"><\/script>/, 'index.html': /<script src="pregled\.js"><\/script>/, 'brojke.html': /<script src="godine\.js"><\/script>/, 'sta-ne-znamo.html': /<script src="znanje-podaci\.js"><\/script>/, 'ucestvujte.html': /<script src="doprinesi-podaci\.js"><\/script>/, 'mesta.html': /<script src="mesta-podaci\.js"><\/script>/ }[file]
+    const anchor = { 'Globus.html': /<script src="status-vrsta\.js"><\/script>/, 'Atlas.html': /<script src="atlas-spisak\.js"><\/script>/, 'index.html': /<script src="pregled\.js"><\/script>/, 'brojke.html': /<script src="godine\.js"><\/script>/, 'sta-ne-znamo.html': /<script src="znanje-podaci\.js"><\/script>/, 'ucestvujte.html': /<script src="doprinesi-podaci\.js"><\/script>/, 'upiti.html': /<script src="upiti-podaci\.js"><\/script>/, 'mesta.html': /<script src="mesta-podaci\.js"><\/script>/ }[file]
     // Sever na kompasu.
     if (file === 'Globus.html') text = text.replace('<span class="needle"><b>S</b>', '<span class="needle"><b>N</b>')
     if (anchor) {
@@ -246,17 +247,45 @@ if (typeof ZNANJE !== 'undefined') for (const r of ZNANJE.praznine) r.ime = IMEN
 copyFileSync(join(root, 'web/portal/prevod.js'), join(dst, 'prevod.js'))
 copyFileSync(join(root, 'web/portal/jezik.js'), join(dst, 'jezik.js'))
 
-where = 'meseci.csv'
-const table = csv(read(join(dst, 'meseci.csv')))
-const months = 'jan feb mar apr maj jun jul avg sep okt nov dec'.split(' ')
+// Tabele za preuzimanje. Zaglavlja i kolone sa tekstom određuje opis-kolona.csv (alati/preuzimanja.py).
 const cell = (x) => (/[",\n]/.test(x) ? '"' + x.replaceAll('"', '""') + '"' : x)
-writeFileSync(
-  join(dst, 'en-meseci.csv'),
-  '\uFEFF' + [
-    ['id', 'english_name', 'serbian_name', 'scientific_name', 'jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec', 'coverage', 'edition'],
-    ...table.map((r) => [r.id, english[r.id], r.naziv_sr, r.naziv_lat, ...months.map((m) => r[m]), t(r.obuhvat), r.izdanje]),
-  ].map((r) => r.map((x) => cell(String(x))).join(',')).join('\n') + '\n',
-)
+const save = (file, rows) => writeFileSync(join(dst, 'en-' + file), '\uFEFF' + rows.map((r) => r.map((x) => cell(String(x))).join(',')).join('\n') + '\n')
+const columns = csv(read(join(dst, 'opis-kolona.csv')))
+const convert = {
+  tekst: (x) => t(x),
+  spisak: (x) => x.split('; ').map((y) => t(y)).join('; '),
+  // Ime mesta ostaje, a strana sveta se prevodi: „Šid jugozapadno“.
+  mesto: (x) => x.replace(/ (\S*(?:severo|jugo|sever|juž|istoč|zapad)\S*no)$/, (_, side) => ' ' + t(side)),
+}
+for (const file of new Set(columns.map((c) => c.fajl))) {
+  where = file
+  const own = columns.filter((c) => c.fajl === file)
+  // Engleski naziv vrste dodaje se tamo gde već stoji srpski.
+  const named = own.some((c) => c.kolona === 'naziv_sr')
+  const swap = file === 'opis-kolona.csv'
+  const rows = swap ? columns.flatMap((c) => [
+    ...(c.kolona === 'naziv_sr' ? [{ fajl: 'en-' + c.fajl, kolona: 'english_name', kolona_en: '', tip: 'naziv', opis: 'Engleski naziv vrste.' }] : []),
+    { ...c, fajl: 'en-' + c.fajl, kolona: c.kolona_en, kolona_en: c.kolona },
+  ]) : csv(read(join(dst, file)))
+  save(file, [
+    own.flatMap((c) => (named && c.kolona === 'naziv_sr' ? ['english_name', c.kolona_en] : [c.kolona_en])),
+    ...rows.map((r) => own.flatMap((c) => {
+      const value = r[c.kolona] && convert[c.tip] ? convert[c.tip](r[c.kolona]) : r[c.kolona]
+      return named && c.kolona === 'naziv_sr' ? [english[r.id], value] : [value]
+    })),
+  ])
+}
+where = 'obrazac-terenski-popis.csv'
+const form = csv(read(join(dst, where)))
+save(where, [Object.keys(form[0]), ...form.map((r) => Object.entries(r).map(([k, x]) => (['samplingProtocol', 'samplingEffort', 'sampleSizeUnit', 'locality', 'recordedBy'].includes(k) ? t(x) : x)))])
+where = 'izdanje.json'
+const edition = JSON.parse(read(join(dst, where)))
+const KEYS = { verzija: 'edition', obuhvat: 'coverage', broj_profila: 'profiles', prijave: 'records', pocetak_upita: 'query_start', kraj_upita: 'query_end', doi_izvora: 'source_doi', doi_obrade: 'own_doi',
+  ukupno: 'all_records', radni_profili: 'records_of_profiles_under_review', izuzeti: 'excluded', po_izvornom_nazivu: 'matched_by_original_name' }
+writeFileSync(join(dst, 'en-' + where), JSON.stringify(Object.fromEntries(Object.entries(edition).map(([k, x]) => {
+  if (!KEYS[k]) throw new Error('Nema engleskog naziva za ' + k)
+  return [KEYS[k], k === 'obuhvat' ? t(x) : k === 'izuzeti' ? Object.fromEntries(Object.entries(x).map(([n, v]) => [n.replace('širi takson', 'broader taxon'), v])) : x]
+}))))
 
 // Engleski Globus koristi isto odstupanje od CSP pravila kao srpski.
 const headers = read(join(dst, '_headers'))

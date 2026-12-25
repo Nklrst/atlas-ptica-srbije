@@ -7,7 +7,7 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
   const eox = (name,ext) => 'https://tiles.maps.eox.at/wmts/1.0.0/'+name+'_3857/default/g/{z}/{y}/{x}.'+ext
   const wdpa = 'https://data-gis.unep-wcmc.org/server/rest/services/ProtectedSites/The_World_Database_of_Protected_Areas/MapServer'
   const area = Cesium.Rectangle.fromDegrees(18.4,41.5,23.5,46.6)
-  const link = (url,label) => '<a href="'+url+'" target="_blank" rel="noopener">'+label+'</a>'
+  const link = (url,label) => '<a href="'+url+'" target="_blank" rel="noopener">'+label+' ↗</a>'
   const cartography = link('https://maps.eox.at/','Rendering © EOX')+' · MapServer · © '+link('https://www.openstreetmap.org/copyright','OpenStreetMap')+' '+link('https://maps.eox.at/#data','i drugi')
   const sources = {
     karta: [eox('terrain-light','jpg'),17,cartography],
@@ -18,7 +18,8 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
     nazivi: [eox('overlay_bright','png'),16,cartography],
     vode: ['https://storage.googleapis.com/global-surface-water/tiles2021/occurrence/{z}/{x}/{y}.png',13,
       link('https://global-surface-water.appspot.com/','Source: EC JRC/Google')],
-    svet: ['https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@2x.png?srs=EPSG:3857&taxonKey=SPECIES&bin=hex&hexPerTile=48&style=classic-noborder.poly',14,link('https://www.gbif.org','GBIF')],
+    // Nivo 4: šestougao je kod nas širok oko 37 km. Svaki sledeći nivo ga prepolovi, a nivo 14 bi otkrio mesto na oko 36 m.
+    svet: ['https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@2x.png?srs=EPSG:3857&taxonKey=SPECIES&bin=hex&hexPerTile=48&style=classic-noborder.poly',4,link('https://www.gbif.org','GBIF')],
     zastita: [wdpa+'/export?bbox={westProjected},{southProjected},{eastProjected},{northProjected}&bboxSR=3857&imageSR=3857&size=512,512&layers=show:0,1&transparent=true&format=png32&f=image',15,
       link('https://www.protectedplanet.net/','UNEP-WCMC i IUCN · Protected Planet')],
   }
@@ -43,7 +44,7 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
   const active = {}
   const errors = new Set()
   const sitePins = []
-  let species = null, all = false
+  let species = null, all = false, secret = false
   function message() {
     get('layers-state').textContent = errors.size ? 'Neke pločice nisu učitane. Proveri vezu ili promeni podlogu.' : ''
     get('layers').classList.toggle('network-error',errors.size>0)
@@ -62,7 +63,9 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
       url:url.replace('SPECIES',taxon), maximumLevel:level, tileWidth:width, tileHeight:width,
       ...(name==='zastita'?{rectangle:area,minimumLevel:5}:{}),
       credit:new Cesium.Credit(name==='svet'
-        ? link('https://www.gbif.org/occurrence/search?taxon_key='+encodeURIComponent(taxon),'GBIF · svetske prijave i izvori')
+        // Osetljive vrste (GEO.tiho) ne vode na pretragu sa tačnim tačkama. checklistKey je GBIF-ova stara sistematika, kojoj pripadaju naši ključevi.
+        ? GEO.tiho?.some(k=>String(SPISAK.keys?.[k])===String(taxon)) ? link('https://www.gbif.org','GBIF · vezu ka prijavama skrivamo radi zaštite ptica')
+          : link('https://www.gbif.org/occurrence/search?checklistKey=d7dddbf4-2cf0-4f39-9b2a-bb099caae36c&taxon_key='+encodeURIComponent(taxon),'GBIF · svetske prijave i izvori')
         : credit,true),
     })
     const layer = new Cesium.ImageryLayer(provider,{alpha,
@@ -87,7 +90,9 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
     const layer=active.base.layer, f=state.mute/100
     layer.saturation=1-f
     layer.contrast=1-.48*f
-    layer.brightness=1+.10*f
+    // Uz tamnu temu svetla mapa je prigušena, da ne blešti oko tamnih kartica. Satelit i noć su već tamni.
+    const dark=document.documentElement.dataset.tema==='tamna' && state.base==='karta'
+    layer.brightness=(1+.10*f)*(dark?.6:1)
     get('mute').value=state.mute
     get('mute-percent').textContent=state.mute+'%'
     for (const t of ['vode','zastita','svet']) if (active[t]) active[t].layer.alpha=state.alpha[t]/100
@@ -113,21 +118,23 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
       e.point.outlineColor=Cesium.Color.WHITE.withAlpha(a)
     }
   }
-  function sync(taxon=species,rich=all) {
+  // hide: osetljiva vrsta čije prijave ne prikazujemo ni u Srbiji ni u svetu.
+  function sync(taxon=species,rich=all,hide=secret) {
     species=taxon
     all=rich
+    secret=hide
     install('base',state.base)
     install('nazivi',state.nazivi?'nazivi':null,.94)
     install('vode',state.vode?'vode':null)
     install('zastita',state.zastita?'zastita':null)
-    const world=state.svet && !all && species
+    const world=state.svet && !all && !secret && species
     install('svet',world?'svet':null,1,world?species:'')
     raise()
     tone()
     pins()
     const rows=bird.state()
     for (const t of ['vode','zastita','iba']) rows[t]={on:state[t]}
-    rows.svet={on:state.svet,hidden:all,available:!!species,why:'nema svetske karte prijava'}
+    rows.svet={on:state.svet,hidden:all,available:!!species && !secret,why:secret?'mesta prijava ne prikazujemo, radi zaštite':'nema svetske karte prijava'}
     for (const t in rows) rows[t].alpha=state.alpha[t]
     update(rows,state.order,bird.heading())
     get('iba-info').hidden=!state.iba
@@ -138,7 +145,14 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
   }
   for(const btn of document.querySelectorAll('[data-base]')) btn.onclick=()=>{state.base=btn.dataset.base;sync()}
   get('nazivi').onchange=()=>{state.nazivi=get('nazivi').checked;sync()}
+  document.addEventListener('tema',()=>sync())
   get('mute').oninput=()=>{state.mute=+get('mute').value;sync()}
+  // Uključi ili isključi više slojeva odjednom: { iba: true, svet: false }.
+  function set(values,notify=true) {
+    Object.assign(state,values)
+    sync()
+    if (notify) onToggle()
+  }
   const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
   const row=(id,name,input,extra)=>({id,name,input:input||'sloj-'+id,swatch:id,extra,surface:ORDER.includes(id)})
   const update=createLayerList(get('layer-list'),[
@@ -153,9 +167,7 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
   ],{
     toggle(id,on) {
       if (!toggles.includes(id)) return bird.toggle(id,on)
-      state[id]=on
-      sync()
-      onToggle()
+      set({[id]:on})
     },
     alpha(id,value) {
       state.alpha[id]=value
@@ -192,5 +204,5 @@ function createMapLayers(viewer, sites, onLocate, onToggle, bird) {
     if(!Array.isArray(result.results))throw Error('Protected Planet')
     return result.results.map(s=>({name:s.value,type:document.documentElement.lang.startsWith('en') && s.attributes['English Designation'] || s.attributes.Designation,site:s.attributes['Site ID']}))
   }
-  return {state,sync,raise,identify,active,alpha:id=>state.alpha[id]/100}
+  return {state,sync,set,raise,identify,active,alpha:id=>state.alpha[id]/100}
 }

@@ -17,6 +17,7 @@ function show(next) {
   box.querySelector('.potpis').replaceChildren(
     ...[...credits[index].childNodes].map((n) => n.cloneNode(true)),
   )
+  box.querySelector('.original').href = link.dataset.original
   box.querySelector('.broj').textContent = index + 1 + ' / ' + links.length
 }
 

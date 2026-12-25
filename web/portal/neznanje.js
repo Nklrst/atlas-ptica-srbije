@@ -5,7 +5,7 @@
   const cells = [...box.querySelectorAll('rect')]
   const label = document.getElementById('neznanje-mesec')
   const again = document.getElementById('neznanje-pusti')
-  const names = 'januar februar mart april maj jun jul avgust septembar oktobar novembar decembar'.split(' ')
+  const names = 'Januar Februar Mart April Maj Jun Jul Avgust Septembar Oktobar Novembar Decembar'.split(' ')
   const now = new Date().getMonth()
   const show = m => {
     for (const c of cells) c.setAttribute('class', 'k' + c.dataset.l[m])

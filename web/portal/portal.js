@@ -1,6 +1,6 @@
 'use strict'
 const byId = id => document.getElementById(id)
-const months = 'januar februar mart april maj jun jul avgust septembar oktobar novembar decembar'.split(' ')
+const months = 'Januar Februar Mart April Maj Jun Jul Avgust Septembar Oktobar Novembar Decembar'.split(' ')
 const fmt = n => n.toLocaleString('sr-Latn')
 const base = months.map((_, i) => PTICE.reduce((n, b) => n + b.m[i], 0))
 const secondBase = months.map((_, i) => PTICE.reduce((n, b) => n + b.i[i], 0))
@@ -45,7 +45,7 @@ function render() {
     heading.append(link)
     tr.append(heading)
     if (b.z) {
-      wide(tr, 'Zaštićeno u izvoru · eBird ne deli prijave ove osetljive vrste za Srbiju')
+      wide(tr, 'Skriveno radi zaštite · eBird ne deli prijave ove osetljive vrste za Srbiju')
       continue
     }
     // Spojene su samo eBird prijave. iNaturalist razlikuje ove dve vrste, pa njegov red ostaje.
@@ -115,6 +115,7 @@ function annual() {
     line.append(label)
     let total = 0
     let all = 0
+    let lists = 0
     for (let m = 0; m < 12; m++) {
       const i = y * 12 + m
       const cell = line.insertCell()
@@ -125,11 +126,13 @@ function annual() {
       cell.setAttribute('aria-label', cell.title)
       total += n
       all += GODINE.total[i]
+      lists += GODINE.liste[i]
     }
     line.insertCell().textContent = all ? fmt(total) : '–'
     line.insertCell().textContent = fmt(all)
+    line.insertCell().textContent = fmt(lists)
   }
-  byId('period').textContent = 'Tamnije polje označava više prijava unutar izabrane vrste. Nula znači da ove vrste nema među prijavama, iako je neko tada prijavio druge ptice. Crtica znači da tada nema prijava nijedne ptice. Preuzeto ' + GODINE.end.slice(0,10) + '.'
+  byId('period').textContent = 'Jača boja označava više prijava unutar izabrane vrste. Nula znači da ove vrste nema među prijavama, iako je neko tada prijavio druge ptice. Crtica znači da tada nema prijava nijedne ptice. Preuzeto ' + GODINE.end.slice(0,10) + '.'
 }
 selector.addEventListener('change', () => { remember('vrsta', 'PS-0282'); annual() })
 annual()

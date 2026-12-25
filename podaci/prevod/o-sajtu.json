@@ -33,5 +33,6 @@
  "Zašto to radimo": "Why we do it",
  "Želimo da pomognemo da se ptice Srbije bolje upoznaju, prouče i zaštite, zajedno sa staništima i prirodom od kojih zavise.": "We want to help the birds of Serbia become better known, better studied and better protected, together with the habitats and nature they depend on.",
  "Sajt je za istraživače, za ljubitelje prirode i za svakoga ko se zapitao koja mu to ptica peva pod prozorom. <1>Baza</1> ima # dokumentovanih profila, a podatke možete i da <2>preuzmete</2>.": "The site is for researchers, for nature lovers and for anyone who has ever wondered which bird is singing outside the window. The <1>database</1> has # documented profiles, and you can also <2>download</2> the data.",
- "Prijave poređane po mesecima, godinama i krajevima pokazuju kada se i gde koja vrsta beleži i kako se to menja sa seobom.": "Records arranged by month, year and area show when and where each species is recorded, and how that changes with migration."
+ "Prijave poređane po mesecima, godinama i krajevima pokazuju kada se i gde koja vrsta beleži i kako se to menja sa seobom.": "Records arranged by month, year and area show when and where each species is recorded, and how that changes with migration.",
+ "Posete brojimo bez kolačića, preko usluge <1>Cloudflare Web Analytics</1>.": "We count visits without cookies, using <1>Cloudflare Web Analytics</1>."
 }

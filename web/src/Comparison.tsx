@@ -9,6 +9,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { cap, explain, skExplain } from './catalog.mjs'
+import { Listen } from './Sound'
 import { WeightFields, weightNote } from './Weight'
 
 export function Thumbnail({ b }) {
@@ -39,7 +40,7 @@ export function Status({ b }) {
 function trait(b, key) {
   const t = b.traits[key]
   if (!t?.vrednost) return ''
-  return [cap(t.vrednost), t.jedinica, t.napomena?.includes('interpolacijom') && '(procena)']
+  return [t.prikaz || cap(t.vrednost), t.prikaz ? '' : t.jedinica, t.napomena?.includes('interpolacijom') && '(procena)']
     .filter(Boolean)
     .join(' ')
 }
@@ -47,10 +48,13 @@ function trait(b, key) {
 export function Comparison({ birds, label }) {
   const [differences, setDifferences] = useState(false)
   const fields = [
+    ...(birds.some((b) => b.izgled) ? [['Izgled', birds.map((b) => b.izgled?.opis || '')]] : []),
+    ...(birds.some((b) => b.glas || b.zvuci)
+      ? [['Glas', birds.map((b) => b.glas?.opis || (b.zvuci ? ' ' : ''))]]
+      : []),
     ...(birds.some((b) => b.traits.masa)
       ? [['Masa', birds.map((b) => trait(b, 'masa'))]]
       : []),
-    ...(birds.some((b) => b.izgled) ? [['Izgled', birds.map((b) => b.izgled?.opis || '')]] : []),
     ['Porodica', birds.map((b) => b.porodica)],
     ['Status', birds.map((b) => b.status)],
     ['Gnežđenje · Kritički spisak 2015', birds.map((b) => skExplain(b).breed.join('; '))],
@@ -59,7 +63,7 @@ export function Comparison({ birds, label }) {
       'Meseci sa prijavama',
       birds.map((b) =>
         b.kalendar?.zasticeno
-          ? 'Zaštićeno u izvoru'
+          ? 'Skriveno radi zaštite'
           : b.kalendar?.spojeno
             ? 'Spojeno sa srodnom vrstom'
             : b.facets.mesec.join(', ') || 'Bez prijava u izboru',
@@ -115,7 +119,7 @@ export function Comparison({ birds, label }) {
                   <th key={b.id} scope="col">
                     <a href={'#' + b.id} target="_blank" rel="noreferrer">
                       <Thumbnail b={b} />
-                      {b.naziv_sr} ↗
+                      {b.naziv_sr}
                     </a>
                     <i>{b.naziv_lat}</i>
                     {!b.documented && <strong>Za proveru</strong>}
@@ -125,7 +129,7 @@ export function Comparison({ birds, label }) {
               </tr>
             </thead>
             {fields.map(([name, values]) => {
-              if (!values.some(Boolean) || (differences && new Set(values).size === 1)) return null
+              if (!values.some(Boolean) || (differences && name !== 'Glas' && new Set(values).size === 1)) return null
               return (
                 <tbody key={name}>
                   <tr>
@@ -139,6 +143,12 @@ export function Comparison({ birds, label }) {
                       <td key={birds[i].id}>
                         {name === 'Masa' && <WeightFields b={birds[i]} birds={birds} />}
                         {value || '—'}
+                        {name === 'Glas' && birds[i].glas && (
+                          <a className="source-link compare-voice" href={birds[i].glas.clanak[1]} target="_blank" rel="noreferrer">
+                            Wikipedia
+                          </a>
+                        )}
+                        {name === 'Glas' && birds[i].zvuci && <Listen b={birds[i]} />}
                       </td>
                     ))}
                   </tr>

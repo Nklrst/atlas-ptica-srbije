@@ -12,7 +12,11 @@ import json
 
 from shapely.geometry import box, shape
 
+from liste_ebird import read as read_lists
 from portal_ebird import SEASONS, keys, read_extra
+import period
+import preuzimanja
+from prijave_inat import SEASON
 from putanje import GEO, PODACI, ROOT
 from zivot import oblik
 
@@ -205,19 +209,21 @@ def body(rows, src, fields, missing, tracks, years, protected, geo_regions):
     return f"""<article class="know"><div class="lead"><small>Izvori, provera i greške</small>
 <h1>Od posmatranja do mape</h1>
 <p>Nijedan izvor ne zna sve. Ovde piše ko prikuplja podatke o pticama Srbije, kako od njih nastaje zaključak na ovom sajtu i gde smo pogrešili.</p>
-<nav aria-label="Na ovoj stranici"><a href="#gbif">Šta je GBIF?</a><a href="#izvori">Izvori</a><a href="#sinteza">Od zapisa do zaključka</a><a href="#provera">Kako proveravamo</a><a href="#propusti">Zamke u podacima</a></nav></div>
+<nav aria-label="Na ovoj stranici"><a href="#gbif">Šta je GBIF?</a><a href="#godina">Zašto nema {period.LAST + 1}?</a><a href="#izvori">Izvori</a><a href="#sinteza">Od zapisa do zaključka</a><a href="#provera">Kako proveravamo</a><a href="#propusti">Zamke u podacima</a></nav></div>
 
 <section id="gbif" tabindex="-1"><h2>Šta je GBIF?</h2>
 <p><b>GBIF je svetski katalog zapisa o živom svetu.</b> Skraćenica znači Globalni informacioni sistem o biodiverzitetu (Global Biodiversity Information Facility). Niko ne posmatra ptice „za GBIF“. Muzeji, istraživači i aplikacije kao što je eBird objavljuju svoje zapise po istom pravilniku, a GBIF omogućava da se svi pretraže na jednom mestu. Mrežu finansiraju države, a podaci su besplatni.</p>
 <ol class="flow">
 {step(1, 'Neko vidi pticu', 'Posmatrač upiše vrstu, mesto i vreme u eBird ili pošalje fotografiju na iNaturalist.')}
 {step(2, 'Zapis se proverava', 'Neobične prijave u eBird-u pregledaju lokalni poznavaoci. Na iNaturalistu vrstu potvrđuju drugi članovi.')}
-{step(3, 'GBIF ga uvrsti u katalog', 'eBird podatke šalje povremeno, u velikim paketima. Zato današnja prijava ovde stiže tek sa sledećim paketom.')}
+{step(3, 'GBIF ga uvrsti u katalog', 'eBird podatke šalje jednom godišnje, u velikom paketu. Zato današnja prijava ovde stiže tek sa paketom za tu godinu.')}
 {step(4, 'Mi ga saberemo', 'Ovaj sajt prikazuje zbirove po mesecu i polju mape. Imena posmatrača i tačna mesta ne prikazujemo.')}
 </ol>
 <p><b>Zapis nije ptica.</b> Ako deset ljudi istog dana vidi istu rodu, nastaje deset zapisa. Ako rodu niko ne prijavi, nema nijednog.</p>
 <p class="note">GBIF danas ima oko {str(round(src['svet'] / 1e9, 1)).replace('.', ',')} milijardi zapisa o svim živim bićima.</p>
 </section>
+
+{period.section()}
 
 <section id="izvori" tabindex="-1"><h2>Ko je objavio podatke o pticama Srbije?</h2>
 <p>Na GBIF-u ima {num(src['ukupno'])} zapisa o pticama Srbije, zajedno sa Kosovom i Metohijom, iz {len(src['zbirke'])} zbirki. Među njima je {num(sum(src['odsustvo'].values()))} zapisa koji kažu da vrsta <b>nije</b> nađena.</p>
@@ -243,7 +249,7 @@ def body(rows, src, fields, missing, tracks, years, protected, geo_regions):
 <section id="sinteza" tabindex="-1"><h2>Od zapisa do zaključka</h2>
 <p>Primer: <b>kako stoji orao krstaš?</b> Četiri izvora daju četiri različita odgovora. Nijedan nije pogrešan.</p>
 <ol class="chain">
-<li><b>0</b><div><h3>eBird</h3><p>Nula prijava. Vrsta je osetljiva, pa eBird njene podatke za Srbiju ne deli.</p></div></li>
+<li><b>0</b><div><h3>eBird</h3><p>Nula prijava. Vrsta je osetljiva, pa eBird njene prijave za Srbiju skriva.</p></div></li>
 <li><b>{src['inat_vrste']['PS-0184']}</b><div><h3>iNaturalist</h3><p>Potvrđeni nalazi. Dokaz da je vrsta tu, ali ne i koliko je ima.</p></div></li>
 <li><b>5–8</b><div><h3>Crvena knjiga</h3><p>Broj gnezdećih parova u periodu 2011–2013.</p></div></li>
 <li><b>29</b><div><h3>{link('https://pticesrbije.rs/od-jednog-para-do-rekordne-populacije-decenija-zastite-krstasa-donela-rezultate/', 'DZPPS, 2026.')}</h3><p>Teritorijalni parovi. Gnežđenje je započelo 27, a uspelo je 16.</p></div></li>
@@ -271,7 +277,7 @@ def body(rows, src, fields, missing, tracks, years, protected, geo_regions):
 
 <section id="propusti" tabindex="-1"><h2>Zamke u samim podacima</h2>
 <p>Ovo ne možemo da ispravimo sami, jer dolazi iz izvora ili podatak ne postoji. Otvorite svaku stavku za objašnjenje.</p>
-{issue('info', 'Osam osetljivih vrsta izgledalo je kao da ih nema', 'Krstaš, suri orao, sivi i stepski soko, buljina, dugorepa sova, tetreb i leštarka sa nula prijava.', 'eBird ne objavljuje njihove prijave za Srbiju da ptice ne bi bile uznemiravane.', 'Piše „Zaštićeno u izvoru“. ' + link('podaci.html#osetljive', 'Više o osetljivim vrstama'))}
+{issue('info', 'Osam osetljivih vrsta izgledalo je kao da ih nema', 'Krstaš, suri orao, sivi i stepski soko, buljina, dugorepa sova, tetreb i leštarka sa nula prijava.', 'eBird ne objavljuje njihove prijave za Srbiju da ptice ne bi bile uznemiravane.', 'Piše „Skriveno radi zaštite“. ' + link('podaci.html#osetljive', 'Više o osetljivim vrstama'))}
 {issue('info', 'Mapa prikazuje posmatrače, a ne ptice', f'Tamna mrlja oko Beograda kod skoro svake vrste. Jedno polje, od Beograda do Pančeva, nosi {pct(busiest, total)} svih prijava, a deset najposećenijih polja {pct(sum(ranked[:10]), total)}.', 'Prijave nastaju tamo gde ljudi žive i izlaze.', 'Globus nudi udeo prijava po polju, a oba atlasa imaju mapu pokrivenosti. Ni udeo ne rešava problem potpuno.')}
 {issue('info', 'Snežna sova ima zapise u Srbiji, a niko je nije video', f'Pretraga GBIF-a za Srbiju i Kosovo daje {src["snezna_sova"]["zapisa"]} zapisa snežne sove.', 'Prvi evropski atlas gnezdarica (1972–1995) za svako polje je upisao i vrste koje nisu nađene. Svi ovi zapisi nose oznaku „absent“, odnosno odsutna, i nula jedinki.', 'Mape i kalendar uzimaju samo zapise sa oznakom „present“. Šćiban i sar. (2015) navode tri stara nalaza snežne sove bez dokaza i ne smatraju je delom faune Srbije. Ako sami preuzimate podatke sa GBIF-a, uključite filter „Occurrence status: present“.')}
 {issue('info', 'Rast broja prijava liči na rast populacije', f'Godine 2013. bilo je {num(sum(years["total"][13 * 12:14 * 12]))} prijava, a 2025. {num(sum(years["total"][25 * 12:]))}.', 'Više ljudi koristi eBird. Broj ptica za to nije odgovoran.', 'Uz vrstu uvek prikazujemo i zbir svih ptica za istu godinu. Trend brojnosti preuzimamo samo iz stručnih popisa.')}
@@ -288,11 +294,11 @@ def body(rows, src, fields, missing, tracks, years, protected, geo_regions):
 <section id="praznine" tabindex="-1"><h2>Za koje gnezdarice nam nedostaju podaci?</h2>
 <p>Proverili smo {len(missing)} vrsta koje Šćiban i sar. (2015) vode kao redovne gnezdarice. Spisak pokazuje šta nedostaje <b>u ovoj bazi</b>. Neki od ovih podataka postoje u knjigama, beležnicama ili zatvorenim bazama, ali ih nismo našli u otvorenom obliku.</p>
 <p><b>Malo prijava ne znači uvek da je vrsta slabo istražena.</b> Neke ptice su retke, pa je i prijava malo. Zato pored broja prijava stoji i procena brojnosti.</p>
-<div class="seg" id="filter" role="group" aria-label="Vrsta praznine"><button type="button" value="malo">Manje od {FEW} prijava <b>{few}</b></button><button type="button" value="procena">Bez procene brojnosti <b>{no_estimate}</b></button><button type="button" value="oblasti">Bez mape gnežđenja <b>{no_area}</b></button><button type="button" value="zasticeno">Zaštićeno u izvoru <b>{hidden}</b></button></div>
+<div class="seg" id="filter" role="group" aria-label="Vrsta praznine"><button type="button" value="malo">Manje od {FEW} prijava <b>{few}</b></button><button type="button" value="procena">Bez procene brojnosti <b>{no_estimate}</b></button><button type="button" value="oblasti">Bez mape gnežđenja <b>{no_area}</b></button><button type="button" value="zasticeno">Skriveno radi zaštite <b>{hidden}</b></button></div>
 <div class="scroll gaps" tabindex="0" role="region" aria-label="Vrste sa prazninama"><table><thead><tr><th scope="col">Vrsta</th><th scope="col">eBird prijave, 2000–2025.</th><th scope="col">Procena brojnosti na gnežđenju</th><th scope="col">U koliko oblasti se gnezdi, od {len(geo_regions)}</th></tr></thead><tbody id="vrste"></tbody></table></div>
-<p class="note">„Zaštićeno“ znači da eBird namerno ne deli prijave te vrste. „Spojeno“ znači da GBIF njene prijave ne razdvaja od srodne vrste. Procena brojnosti i oblasti su iz Crvene knjige (stanje do 2016), a „cela Srbija“ iz Kritičkog spiska.</p>
-<p class="note">Procena brojnosti u bazi postoji za {len(missing) - no_estimate} ovih vrsta, uglavnom ugroženih, i gotovo sve su iz perioda 2008–2013. Izvor najčešće broji parove, a ponekad odrasle ptice. Ostale su većinom česte vrste. Njihove procene dala je knjiga Puzovića i saradnika (2015), koju nismo našli na mreži. <a href="praznine-vrste.csv" download>Preuzmi spisak (CSV)</a></p>
-<p>Gde i kog meseca nedostaju prijave svih ptica pokazuje mapa {link("ucestvujte.html#izlet", "Gde su potrebni posmatrači")}. <a href="pokrivenost-polja.csv" download>Preuzmi polja po sezonama (CSV)</a></p></section>
+<p class="note">„Skriveno“ znači da eBird skriva prijave te vrste, radi zaštite ptica. „Spojeno“ znači da GBIF njene prijave ne razdvaja od srodne vrste. Procena brojnosti i oblasti su iz Crvene knjige (stanje do 2016), a „cela Srbija“ iz Kritičkog spiska. Srbija ima 30 oblasti: 29 okruga i Beograd. Pet okruga je na Kosovu i Metohiji.</p>
+<p class="note">Procena brojnosti u bazi postoji za {len(missing) - no_estimate} ovih vrsta, uglavnom ugroženih, i gotovo sve su iz perioda 2008–2013. Izvor najčešće broji parove, a ponekad odrasle ptice. Ostale su većinom česte vrste. Njihove procene dala je knjiga Puzovića i saradnika (2015), koju nismo našli na mreži. <a href="praznine-vrste.csv" download>Preuzmi spisak (CSV)</a>. Broj prijava je CC BY 4.0, uz navođenje eBird-a i Atlasa. Za procene i oblasti {link("podaci.html#preuzimanje", "važe uslovi knjiga")}.</p>
+<p>Gde i kog meseca nedostaju prijave svih ptica pokazuje mapa {link("ucestvujte.html#izlet", "Gde su potrebni posmatrači")}. <a href="pokrivenost-polja.csv" download>Preuzmi polja po sezonama (CSV)</a>, CC BY 4.0, uz navođenje eBird-a i Atlasa. {link("podaci.html#preuzimanje", "Sve tabele")}</p></section>
 
 <section id="zemlja" tabindex="-1"><h2>Šta nedostaje celoj zemlji</h2>
 <ul class="rules"><li><b>Dug niz istih popisa.</b> Popis čestih ptica po evropskom postupku počeo je {link('https://pecbms.info/international-census-plots-the-beginning-of-common-bird-monitoring-in-serbia/', '2021. godine')}. Raniji program, započet 2010, nije nastavljen. Za pouzdan trend potrebno je mnogo godina na istim mestima.</li>
@@ -336,18 +342,20 @@ def body(rows, src, fields, missing, tracks, years, protected, geo_regions):
 <script src="znanje-podaci.js"></script><script src="znanje.js"></script>"""
 
 
-def write_csv(path, header, lines):
-    with path.open('w', encoding='utf-8-sig', newline='') as f:
-        out = csv.writer(f)
-        out.writerow(header)
-        out.writerows(lines)
+def by_season(visits):
+    """Broj lista po polju i sezoni iz broja po polju i mesecu."""
+    out = {}
+    for key, n in visits.items():
+        cell, m = key.rsplit('-', 1)
+        out.setdefault(cell, [0] * 4)[SEASON[int(m) - 1]] += n
+    return out
 
 
 def template(path):
     common = ['primer-1', '2027-05-12', '06:10', 'linijski transekt', '1 popisivač, 60 minuta', 1, 'kilometre',
               '44.0000', '21.0000', 'WGS84', 100, 'RS', 'IZMIŠLJEN PRIMER, obrisati']
     end = ['Ime Prezime', 'CC_BY_4_0']
-    write_csv(path, FIELDS, [common + ['primer-1-1', 'HumanObservation', 'Lanius collurio', 2, 'present'] + end,
+    preuzimanja.write_csv(path, FIELDS, [common + ['primer-1-1', 'HumanObservation', 'Lanius collurio', 2, 'present'] + end,
                              common + ['primer-1-2', 'HumanObservation', 'Perdix perdix', 0, 'absent'] + end])
 
 
@@ -373,15 +381,12 @@ def build(dst, rows, geo, tracks, years, protected, version, shell):
     (dst / 'znanje-podaci.js').write_text(f'const ZNANJE = {text}\n', encoding='utf8', newline='\n')
     for name in ('znanje.css', 'znanje.js'):
         (dst / name).write_bytes((WEB / name).read_bytes())
-    write_csv(dst / 'pokrivenost-polja.csv',
-              ['polje', 'zapad', 'jug', 'istok', 'sever', 'udeo_u_obuhvatu', 'oblasti',
-               *(f'{what}_{s}' for what in ('prijave', 'vrste') for s in SEASONS), 'izdanje'],
+    visits = by_season(read_lists()['polja'])
+    preuzimanja.write(dst, 'pokrivenost-polja.csv',
               [[f['id'], round(f['lon'], 4), f['lat'], round(f['lon'] + 1 / 3, 4), f['lat'] + .25, f['udeo'],
-                '; '.join(f['oblasti']), *f['n'], *f['v'], version] for f in fields])
-    write_csv(dst / 'praznine-vrste.csv',
-              ['id', 'naziv_sr', 'naziv_lat', 'prijave_ebird', 'procena_brojnosti', 'period_procene', 'gnezdjenje_po_oblastima', 'izdanje'],
-              [[m['id'], m['ime'], m['lat'], 'zaštićeno u izvoru' if m['zasticeno'] else
-                'spojeno sa drugom vrstom' if m['prijave'] is None else m['prijave'],
+                '; '.join(f['oblasti']), *f['n'], *f['v'], *visits[f['id']], version] for f in fields])
+    preuzimanja.write(dst, 'praznine-vrste.csv',
+              [[m['id'], m['ime'], m['lat'], '' if m['prijave'] is None else m['prijave'],
                 m['broj'], m['procena'], 'cela Srbija' if m['cela'] else '; '.join(f'{name} {n}' for name, n in m['oblasti']),
-                version] for m in missing])
+                preuzimanja.HIDDEN if m['zasticeno'] else preuzimanja.MERGED if m['prijave'] is None else '', version] for m in missing])
     template(dst / 'obrazac-terenski-popis.csv')

@@ -58,7 +58,7 @@ def matcher():
 
 def aggregate(rows, cells, match, hidden):
     """Svaki zapis ulazi tačno jednom: u zbir ili u jedan od razloga izuzeća."""
-    out = dict(polja={}, meseci={}, izuzeto=Counter())
+    out = dict(polja={}, meseci={}, izuzeto=Counter(), bez_mesta=Counter())
     unknown = Counter()
     for r in rows:
         pid, m = match(r), r.get('month')
@@ -74,6 +74,8 @@ def aggregate(rows, cells, match, hidden):
             out['izuzeto']['neispravan datum'] += 1
         elif (r.get('coordinateUncertaintyInMeters') or 0) > MAX_M:
             out['izuzeto']['nepouzdan položaj'] += 1
+            # iNaturalist retkim vrstama sam zamagli mesto. Bez ovog broja patka njorka bi izgledala kao da je niko nije prijavio.
+            out['bez_mesta'][pid] += 1
         elif cell not in cells:
             out['izuzeto']['van mreže'] += 1
         else:
@@ -84,6 +86,7 @@ def aggregate(rows, cells, match, hidden):
     out['ukupno'] = len(rows)
     out['bez_profila'] = dict(unknown.most_common())
     out['izuzeto'] = dict(out['izuzeto'])
+    out['bez_mesta'] = dict(sorted(out['bez_mesta'].items()))
     out['polja'] = dict(sorted(out['polja'].items()))
     out['meseci'] = dict(sorted(out['meseci'].items()))
     return out
@@ -92,6 +95,8 @@ def aggregate(rows, cells, match, hidden):
 def check(d):
     if d['doi'] != DOI or d['license'] != LICENSE or d['query'] != QUERY:
         raise ValueError('Promenjeni uslovi za iNaturalist presek')
+    if sum(d['bez_mesta'].values()) != d['izuzeto'].get('nepouzdan položaj', 0) or d['bez_mesta'].keys() & protected():
+        raise ValueError('Neusaglašene iNaturalist prijave bez tačnog mesta')
     shown = 0
     if d['polja'].keys() != d['meseci'].keys() or d['polja'].keys() & protected():
         raise ValueError('Neispravan spisak vrsta u iNaturalist preseku')
@@ -103,6 +108,11 @@ def check(d):
     if shown + sum(d['izuzeto'].values()) != d['ukupno']:
         raise ValueError('Nepotpun bilans iNaturalist prijava')
     return d
+
+
+def vague(d):
+    """Vrste kojima je iNaturalist zamaglio sve prijave. Bez napomene bi stajala nula, kao da ih niko nije video."""
+    return {pid: n for pid, n in d['bez_mesta'].items() if pid not in d['meseci']}
 
 
 def read():

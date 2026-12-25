@@ -86,7 +86,7 @@
 "The IUCN Red List of Threatened Species, verzija 2026-1": "The IUCN Red List of Threatened Species, version 2026-1",
 "<1>Malo prijava ne znači uvek da je vrsta slabo istražena.</1> Neke ptice su retke, pa je i prijava malo. Zato pored broja prijava stoji i procena brojnosti.": "<1>Few records do not always mean that a species is poorly studied.</1> Some birds are rare, so there are few records too. That is why a population estimate is shown next to the number of records.",
 "Procena brojnosti na gnežđenju": "Breeding population estimate",
-"Procena brojnosti i oblasti su iz Crvene knjige (stanje do 2016), a „cela Srbija“ iz Kritičkog spiska.": "Population estimates and regions are from the Red Book (status up to 2016), and “the whole of Serbia” from the critical checklist.",
+"Procena brojnosti i oblasti su iz Crvene knjige (stanje do 2016), a „cela Srbija“ iz Kritičkog spiska.": "Population estimates and regions are from the Red Book (status up to 2016), and “the whole of Serbia” from the annotated checklist.",
 "Procena brojnosti u bazi postoji za # ovih vrsta, uglavnom ugroženih, i gotovo sve su iz perioda #–#. Izvor najčešće broji parove, a ponekad odrasle ptice. Ostale su većinom česte vrste. Njihove procene dala je knjiga Puzovića i saradnika (#), koju nismo našli na mreži. <1>Preuzmi spisak (CSV)</1>": "The database has a population estimate for {1} of these species, mostly threatened ones, and almost all are from {2}–{3}. The source usually counts pairs, and sometimes adult birds. The rest are mostly common species. Their estimates were published in the book by Puzović et al. ({4}), which we did not find online. <1>Download the list (CSV)</1>",
 "DZPPS je 18. juna 2026. saopštio da je u Srbiji praćeno 29 teritorijalnih parova.": "On 18 June 2026 BPSSS reported that 29 territorial pairs were monitored in Serbia.",
 "Potvrđeno gnežđenje morskog galeba.": "Confirmed breeding of Yellow-legged Gull.",
@@ -109,5 +109,5 @@
 "Izumrla": "Extinct",
 "Cecropis daurica": "Cecropis daurica",
 "Ponovo se gnezdi, ali mapa po oblastima nedostaje": "It breeds again, but there is no map by region",
-"Prema Kritičkom spisku gnezdila se samo pre 1950. Gnežđenje je ponovo potvrđeno 2021.": "According to the critical checklist it bred only before 1950. Breeding was confirmed again in 2021."
+"Prema Kritičkom spisku gnezdila se samo pre 1950. Gnežđenje je ponovo potvrđeno 2021.": "According to the annotated checklist it bred only before 1950. Breeding was confirmed again in 2021."
 }

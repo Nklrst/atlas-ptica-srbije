@@ -1,6 +1,13 @@
 import { ArrowUpRight, ChevronDown, Sparkles } from 'lucide-react'
 
-const shortSource = { EURING: 'EURING 2023', ANAGE: 'AnAge', SH18: 'Storchová i Hořák 2018' }
+const shortSource = {
+  EURING: 'EURING 2023',
+  ANAGE: 'AnAge',
+  SH18: 'Storchová i Hořák 2018',
+  USGS: 'USGS 2025',
+  JP20: 'Yoshiyasu i saradnici 2020',
+  WWT83: 'Hillgarth i saradnici 1983',
+}
 
 function Out({ url, children }) {
   if (!url) return <>{children}</>
@@ -41,7 +48,12 @@ export function Life({ b, data }) {
         </p>
       )}
       {z.opis && <p className="life-text">{z.opis}</p>}
-      {!z.opis && !z.crte.length && <p className="note">Opis ponašanja još nedostaje.</p>}
+      {z.zima && (
+        <p className="life-text">
+          {z.zima.tekst} <Out url={z.zima.url}>{z.zima.izvor}</Out>
+        </p>
+      )}
+      {!z.opis && <p className="note">Opis ponašanja ne postoji u članku koji koristimo kao izvor.</p>}
       {z.fakt && (
         <aside className="life-fact">
           <b>
@@ -49,6 +61,25 @@ export function Life({ b, data }) {
           </b>
           <p>{z.fakt}</p>
         </aside>
+      )}
+      {z.seoba && (
+        <>
+          <h3>Zašto odlaze i kako nalaze put?</h3>
+          {z.seoba.tekst.map((x) => (
+            <p className="life-text" key={x}>
+              {x}
+            </p>
+          ))}
+          <p className="note">
+            Izvori:{' '}
+            {z.seoba.izvori.map(([naziv, url], i) => (
+              <span key={url}>
+                {i > 0 && ' · '}
+                <Out url={url}>{naziv}</Out>
+              </span>
+            ))}
+          </p>
+        </>
       )}
       <h3>Koliko živi?</h3>
       {ages.length ? (
@@ -66,9 +97,13 @@ export function Life({ b, data }) {
             </li>
           ))}
         </ul>
+      ) : z.vek_izostavljen ? (
+        <p className="protected">
+          <b>Podatak nije u ovoj kopiji.</b> Popis iz kog potiče ne navodi dozvolu za dalju podelu, pa je starost prikazana samo na sajtu.
+        </p>
       ) : (
         <p className="protected">
-          <b>Podatak fali.</b> U pregledanim popisima nema pouzdane starosti za ovu vrstu.
+          <b>Nismo našli pouzdan podatak.</b> U popisima koje smo pregledali nema pouzdane starosti za ovu vrstu.
         </p>
       )}
       {z.napomena && <p className="note">{z.napomena}</p>}

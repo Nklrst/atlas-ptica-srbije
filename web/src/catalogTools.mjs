@@ -41,14 +41,16 @@ const oldHabitats = {
   'Žbunje i šikare': 'Šikare',
   'Staništa pod uticajem čoveka': 'Izmenjena staništa',
 }
-export function readHash(hash, options) {
+export function readHash(hash, options, birds = []) {
   const [route, params] = hash.slice(1).split('?')
   const p = new URLSearchParams(params)
   const filters = {}
+  // Ranije je filter statusa nudio svaki opis posebno. Stara veza bira kategoriju u kojoj je taj opis.
+  const kindOf = (v) => birds.find((b) => b.status.replace('¹', '') === fullNames(v))?.status_grupa
   for (const key of Object.keys(categories)) {
     const raw = p.getAll(key)
     if (key === 'staniste') raw.push(...p.getAll('sredine'))
-    const values = raw.map((v) => (key === 'staniste' && oldHabitats[v]) || (key === 'status' && fullNames(v)) || v).filter((v) => options[key].includes(v))
+    const values = raw.map((v) => (key === 'staniste' && oldHabitats[v]) || (key === 'status' && !options.status.includes(v) && kindOf(v)) || v).filter((v) => options[key].includes(v))
     if (values.length) filters[key] = [...new Set(values)]
   }
   for (const k of ['min', 'max']) {

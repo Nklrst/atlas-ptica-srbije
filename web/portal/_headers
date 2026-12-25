@@ -3,10 +3,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:
 /Globus*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-eval' https://cdn.jsdelivr.net/npm/cesium@1.148.1/; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https://cdn.jsdelivr.net https://tiles.maps.eox.at https://gibs.earthdata.nasa.gov https://storage.googleapis.com https://api.gbif.org https://data-gis.unep-wcmc.org; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://tiles.maps.eox.at https://gibs.earthdata.nasa.gov https://storage.googleapis.com https://api.gbif.org https://data-gis.unep-wcmc.org
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/ 'unsafe-eval' https://cdn.jsdelivr.net/npm/cesium@1.148.1/; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https://cdn.jsdelivr.net https://tiles.maps.eox.at https://gibs.earthdata.nasa.gov https://storage.googleapis.com https://api.gbif.org https://data-gis.unep-wcmc.org; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://tiles.maps.eox.at https://gibs.earthdata.nasa.gov https://storage.googleapis.com https://api.gbif.org https://data-gis.unep-wcmc.org
 /*.js
   Cache-Control: public, max-age=0, must-revalidate
 /*.css
@@ -19,13 +19,25 @@
   Cache-Control: public, max-age=86400
 /mesta*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org
 /en-mesta*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org
 /ucestvujte*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://inaturalist-open-data.s3.amazonaws.com; connect-src 'self' https://api.inaturalist.org
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://inaturalist-open-data.s3.amazonaws.com; connect-src 'self' https://api.inaturalist.org
 /en-ucestvujte*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://inaturalist-open-data.s3.amazonaws.com; connect-src 'self' https://api.inaturalist.org
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://inaturalist-open-data.s3.amazonaws.com; connect-src 'self' https://api.inaturalist.org
+/PS-*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://inaturalist-open-data.s3.amazonaws.com; connect-src 'self' https://api.inaturalist.org
+/en-PS-*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://inaturalist-open-data.s3.amazonaws.com; connect-src 'self' https://api.inaturalist.org
+/Ptice-Srbije*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://inaturalist-open-data.s3.amazonaws.com; connect-src 'self' https://api.inaturalist.org
+/en-Ptice-Srbije*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://inaturalist-open-data.s3.amazonaws.com; connect-src 'self' https://api.inaturalist.org

@@ -1,5 +1,5 @@
 import React from 'react'
-import { cap, months, monthNames } from './catalog.mjs'
+import { months, monthNames } from './catalog.mjs'
 
 // Udeo vrste među prijavama svakog meseca. Osam polja je njen najjači mesec.
 // Isti račun je u year_fields u alati/pages.py.
@@ -50,7 +50,7 @@ export function YearFields({ b, data }) {
                 style={{ animationDelay: m * 60 + i * 40 + 'ms' }}
               />
             ))}
-            <span>{cap(months[m])}</span>
+            <span>{months[m]}</span>
           </div>
         ))}
       </div>
@@ -64,7 +64,8 @@ export function YearFields({ b, data }) {
           ' od 1.000 prijava svih vrsta u tom mesecu. Ostali meseci su prikazani u odnosu na njega.' +
           (height.includes(0)
             ? ' Prazan okvir je mesec bez ijedne prijave, što ne dokazuje da ptice nema.'
-            : '')}
+            : '') +
+          ' Udeo raste i kad druge vrste odu na seobu ili kad su liste posmatrača kraće.'}
       </p>
     </>
   )

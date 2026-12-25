@@ -95,7 +95,7 @@ export function sizeOf(b) {
   }
   return [...new Set(found)].map((i) => sizes[i].name)
 }
-// Boja bilo gde na ptici, i na kljunu i nogama. Opisane su samo česte vrste (podaci/registar/izgled.csv).
+// Boja bilo gde na ptici, i na kljunu i nogama (podaci/registar/izgled.csv).
 export const colours = [
   ['Crna', '#1d1f1e'],
   ['Bela', '#ffffff'],
@@ -108,8 +108,6 @@ export const colours = [
   ['Plava', '#3f7fc0'],
   ['Ružičasta', '#e5a3a8'],
 ].map(([name, hex]) => ({ name, hex }))
-// Vrsta bez opisa nema podatak o boji. Zato je to poseban izbor, a ne tiho izostavljanje.
-export const noColour = 'Bez opisa boja'
 export const seasons = { prolece: 'Proleće', leto: 'Leto', jesen: 'Jesen', zima: 'Zima' }
 // Sezone nisu iste dužine: meseci i broj meseci za prosek po mesecu.
 export const seasonMonths = {
@@ -184,6 +182,9 @@ export const clean = (x) =>
     .replaceAll('đ', 'dj')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    // Američko pisanje u engleskim nazivima: Gray Heron, Cream-colored Courser.
+    .replace(/\bgray/g, 'grey')
+    .replace(/colored\b/g, 'coloured')
     .replace(/\s+/g, ' ')
     .trim()
 // Tekst onako kako ga vidi čitalac: na engleskoj strani prevod, inače isti.
@@ -228,7 +229,7 @@ export function unconfirmed(b, filters) {
   if (!chosen.length || !(b.kalendar?.zasticeno || b.kalendar?.spojeno)) return ''
   if (chosen.some((i) => b.inat?.[months[i]] > 0)) return ''
   return b.kalendar.zasticeno
-    ? 'Mesec nije potvrđen · prijave su zaštićene u izvoru'
+    ? 'Mesec nije potvrđen · prijave su skrivene radi zaštite ptica'
     : 'Mesec nije potvrđen · eBird prijave su spojene sa srodnom vrstom'
 }
 // Naziv zbog kog je ptica u rezultatima, ako to nije njen glavni naziv.
@@ -240,10 +241,12 @@ export function foundAs(b, text) {
 }
 
 // Opis izgleda se pretražuje po rečima bez nastavka: „žut stomak“ nalazi i „žutog stomaka“.
-const sameWord = { trbuh: 'stomak', teme: 'kapa', braon: 'smedja', stomach: 'belly', gray: 'grey', beak: 'bill', chest: 'breast' }
+const sameWord = { trbuh: 'stomak', teme: 'kapa', braon: 'smedja', stomach: 'belly', beak: 'bill', chest: 'breast' }
 const skipWords = ['ptica', 'ptice', 'pticu', 'boja', 'boje', 'ima', 'bird', 'with', 'the', 'and', 'has']
 const stem = (word) =>
   (sameWord[word] || word).replace(/^beo$/, 'bel').replace(/(?<=...)(?:ima|ama|og|om|im|ih|oj|em|es|[aeious])$/, '')
+// „Bez crvene tačke“ kaže šta ptica nema, pa ne sme da je nađe upit „crvena tačka“.
+const missing = /\b(?:bez|nema|nemaju|nisu|no|not|without|lacks?|lacking)\b.*?(?=[.,:;]| i | ali | and | but |$)/gi
 const lookWords = (x) =>
   clean(x).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !skipWords.includes(w)).map(stem)
 // 8 kad su reči jedna do druge, 8.5 kad su samo u istoj rečenici opisa. Jedna reč nije dovoljna.
@@ -257,18 +260,10 @@ function lookScore(b, q) {
   }
   return best
 }
-// Boje se sabiraju: žuta i crna traži pticu koja ima obe. Vrste bez opisa ulaze samo kad se izaberu.
-export function fits(b, key, values) {
-  const own = b.facets[key]
-  if (key !== 'boja') return values.some((v) => own.includes(v))
-  const wanted = values.filter((v) => v !== noColour)
-  return (values.includes(noColour) && own.includes(noColour)) || (wanted.length > 0 && wanted.every((v) => own.includes(v)))
-}
-// Vrste koje ispunjavaju sve osim boje, a boje im nisu opisane.
-export function undescribed(rows, text, filters) {
-  if (!filters.boja?.length || filters.boja.includes(noColour)) return 0
-  return query(rows, text, { ...filters, boja: [noColour] }).length
-}
+export const fits = (b, key, values) => values.some((v) => b.facets[key].includes(v))
+// Boja ne izbacuje pticu koja ima bar neku od izabranih, jer i opis može da izostavi boju.
+// Redosled zato prvo gleda koliko je izabranih boja pogođeno.
+export const colourHits = (b, filters = {}) => (filters.boja || []).filter((v) => b.facets.boja.includes(v)).length
 
 export function prepare(b) {
   const t = b.traits
@@ -290,7 +285,7 @@ export function prepare(b) {
   const facets = {
     grupa: [group.name],
     velicina: sizeOf(b),
-    boja: b.izgled ? b.izgled.boje.map(cap) : [noColour],
+    boja: b.izgled.boje.map(cap),
     evidence: [evidence],
     geo,
     staniste: split('sredine'),
@@ -299,7 +294,7 @@ export function prepare(b) {
     porodica: one(b.porodica),
     rod: one(b.rod),
     osnova: one(b.osnova),
-    status: one(fullNames(b.status).replace('¹', '')),
+    status: one(b.status_grupa),
     kretanje: split('kretanje'),
     gnezdo: split('gnezdo'),
     podloga: split('podloga'),
@@ -328,10 +323,15 @@ export function prepare(b) {
     synonyms: (b.sinonimi || []).map(([name]) => ({ name, key: clean(name) })),
     // Reči iz opisa staništa u Srbiji, onako kako piše na kartici.
     place: [text('staniste_srbija'), shown(text('staniste_srbija'))].map((x) => ' ' + clean(x).replace(/[^a-z0-9]+/g, ' ')),
-    look: b.izgled ? [b.izgled.opis, shown(b.izgled.opis)].flatMap((x) => x.split('.')).map(lookWords) : [],
+    look: [b.izgled.opis, shown(b.izgled.opis)].flatMap((x) => x.replace(missing, '').split('.')).map(lookWords),
     monthly: records(b),
   }
 }
+// Iste kategorije kao u brojkama, vidi breeding_kind u alati/status_naziv.py. Tačan opis je na profilu.
+const statuses = [
+  'Gnezdarica', 'Nova ili nedavno potvrđena gnezdarica', 'Moguća gnezdarica', 'Nekadašnja gnezdarica', 'Negnezdarica',
+  'Neredovna gošća', 'Pojedinačni nalazi i ostalo', 'Status nije u ovoj kopiji', 'Za proveru',
+]
 export function optionsFor(rows) {
   return Object.fromEntries(
     Object.keys(categories).map((k) => {
@@ -345,9 +345,11 @@ export function optionsFor(rows) {
             : k === 'velicina'
               ? sizes.map((s) => s.name)
             : k === 'boja'
-              ? [...colours.map((c) => c.name), noColour].filter((n) => vals.includes(n))
+              ? colours.map((c) => c.name).filter((n) => vals.includes(n))
             : k === 'grupa'
               ? [...groups, other].map((g) => g.name).filter((n) => vals.includes(n))
+            : k === 'status'
+              ? statuses.filter((n) => vals.includes(n))
               : vals.sort((x, y) => collate(shown(x), shown(y))),
       ]
     }),
@@ -407,6 +409,7 @@ export function query(rows, text, filters, sort = 'grupa') {
     .sort(
       ({ b: a, priority: x }, { b: b, priority: y }) =>
         x - y ||
+        colourHits(b, filters) - colourHits(a, filters) ||
         (sort === 'grupa'
           ? a.group.i - b.group.i
           : sort === 'prijave'

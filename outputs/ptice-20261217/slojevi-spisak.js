@@ -99,9 +99,9 @@ function createLayerList(root, sections, on) {
       r.row.classList.toggle('ls-off', !available)
       r.row.classList.toggle('ls-wait', !available && !!s.on)
       r.check.checked = !!s.on
-      r.check.disabled = !available && !s.on
-      r.none.hidden = available
-      r.none.textContent = available ? '' : 'Ova ptica · ' + s.why + (s.on ? '. Sloj ostaje uključen i vraća se kod ptice koja ima podatke.' : '')
+      r.check.disabled = !!s.locked || (!available && !s.on)
+      r.none.hidden = available && !(s.locked && s.on)
+      r.none.textContent = available ? 'Glavni prikaz. Menja se pitanjem u kartici ptice.' : 'Ova ptica · ' + s.why + (s.on ? '. Sloj ostaje uključen i vraća se kod ptice koja ima podatke.' : '')
       r.tune.hidden = !available || !s.on
       if (s.name && r.text.textContent !== s.name) r.text.textContent = s.name
       r.range.value = s.alpha

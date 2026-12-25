@@ -2,10 +2,12 @@
 
 Mesta: podaci/registar/mesta-posmatranja.csv. Ramsar: podaci/registar/ramsar.csv.
 Granice: geografija/zasticena-podrucja.json (alati/zasticena_preuzmi.py). Bez mreže.
+Kontakti: podaci/registar/kontakti-mesta.csv. Kolona „upravljac“ je popunjena samo gde registar greši ili ga nema.
 """
 import csv
 from html import escape
 import json
+from math import floor
 import re
 
 from putanje import GEO, IZLAZ, PODACI, ROOT
@@ -26,6 +28,12 @@ UNDP = 'https://files.acquia.undp.org/public/migration/rs/UNDP_SRB_Atlas_of_Tour
 LAW = 'https://www.paragraf.rs/propisi/zakon_o_zastiti_prirode.html'
 IBA_SOURCE = 'https://pticesrbije.rs/wp-content/uploads/Detlic-18.pdf#page=13'
 RAMSAR = 'https://rsis.ramsar.org/ris/'
+# Izjava Centra za razminiranje Srbije od juna 2026. Isti tekst stoji na ucestvujte.html.
+MINES = ('<b>Bujanovac: opasnost od mina.</b> U ovoj opštini još ima '
+         '<a href="https://www.apminebanconvention.org/fileadmin/_APMBC-DOCUMENTS/Meetings/2026/IM26-4-Serbia-Art5-Ext-Req.pdf">površina sumnjivih na mine</a>. '
+         'Raspitajte se lokalno pre izlaska i ne skrećite sa puta. Isto uradite i na Kosovu i Metohiji.')
+# Registar oznaku (KiM) ne piše uz svaku opštinu.
+MINED = re.compile(r'Bujanovac|KiM|Obilić|Orahovac|Prizren|Suva Reka|Štrpce')
 # Grupa na mapi, naziv kategorije i jedna rečenica za posetioca. Redosled je redosled u legendi.
 GROUPS = (
     ('np', 'Nacionalni parkovi', ('NP',)),
@@ -78,13 +86,18 @@ def load():
     iba = json.loads('[' + re.sub(r',\s*$', '', re.search(r'IBA_RS = \[(.*)\]', (IZLAZ / 'iba.js').read_text(encoding='utf8'), re.S)[1].strip()) + ']')
     names = {name for name, *_ in iba}
     sites = {r['mesto']: r for r in ramsar if r['mesto']}
-    if unknown := set(sites) - {p['id'] for p in places}:
-        raise ValueError(f'Ramsar upućuje na nepoznato mesto {unknown}')
+    contacts = {r['id']: r for r in rows('kontakti-mesta.csv')}
+    if unknown := (set(sites) | set(contacts)) - {p['id'] for p in places}:
+        raise ValueError(f'Ramsar ili kontakt upućuje na nepoznato mesto {unknown}')
     for p in places:
         p['lon'], p['lat'] = float(p['lon']), float(p['lat'])
         if p['iba'] and p['iba'] not in names:
             raise ValueError('Nepoznato IBA područje ' + p['iba'])
         p['zastita'] = [a for a in areas['podrucja'] if a['granica'] and inside(p['lon'], p['lat'], a['granica'])]
+        p['kontakt'] = contacts.get(p['id'])
+        if p['kontakt'] and p['kontakt']['upravljac'] and p['zastita']:
+            # Ispravka važi i za okvir na mapi, jer je to isti zapis.
+            p['zastita'][0]['upravljac'] = p['kontakt']['upravljac']
         p['ramsar'] = sites.get(p['id'])
         p['reference'] = [SOURCES[s] for s in p['izvori'].split()]
         p['brojevi'] = [tuple(map(int, x.split(':'))) for x in p['vrste'].split()]
@@ -98,6 +111,33 @@ def ha(n):
 def listed(items):
     items = [str(x) for x in items]
     return items[0] if len(items) == 1 else ', '.join(items[:-1]) + ' i ' + items[-1]
+
+
+SEASONS = (('zima', 'Zimi'), ('prolece', 'U proleće'), ('leto', 'Leti'), ('jesen', 'U jesen'))
+
+
+def cell(p):
+    """Polje na Globusu u kome je mesto. Ista mreža kao GX i GY u globus.js."""
+    return f"{floor(p['lon'] * 3)}-{floor(p['lat'] * 4)}"
+
+
+def contact(p):
+    k = p['kontakt']
+    name = k['upravljac'] if k and k['upravljac'] else p['zastita'][0]['upravljac'] if p['zastita'] else ''
+    out = f'<dt>{"Upravljač" if p["zastita"] else "Ribnjak vodi"}</dt><dd translate="no">{escape(name)}</dd>' if name else ''
+    if not k:
+        return out + ('' if p['zastita'] else '<dt>Upravljač</dt><dd>Nema ga, jer mesto nije u zaštićenom području čiju granicu imamo.</dd>')
+    ways = []
+    if k['telefon']:
+        ways.append(f'<a translate="no" href="tel:{k["telefon"].replace(" ", "")}">{k["telefon"]}</a>')
+    if k['mejl']:
+        ways.append(f'<a translate="no" href="mailto:{k["mejl"]}">{k["mejl"]}</a>')
+    if k['sajt']:
+        ways.append(f'<a translate="no" href="{escape(k["sajt"])}">{re.sub(r"^https?://(www[.])?|/.*$", "", k["sajt"])}</a>')
+    out += '<dt>Kontakt</dt><dd class="kontakt">' + ''.join(f'<span>{x}</span>' for x in ways) + '</dd>'
+    if k['pravilo']:
+        out += f'<dt>Pre dolaska</dt><dd>{escape(k["pravilo"])}</dd>'
+    return out
 
 
 def card(i, p):
@@ -122,14 +162,16 @@ def card(i, p):
         facts += f'<dt>IBA</dt><dd><span translate="no">{escape(p["iba"])}</span></dd>'
     if p['pristup']:
         facts += f'<dt>Pristup</dt><dd>{escape(p["pristup"])}</dd>'
-    manager = ''.join(f'<dt>Upravljač</dt><dd translate="no">{escape(a["upravljac"])}</dd>' for a in p['zastita'][:1] if a['upravljac'])
+    seasons = ''.join(link(f'Globus.html#bogatstvo?sezona={s}&polje={cell(p)}', name) for s, name in SEASONS)
     osm = f'https://www.openstreetmap.org/?mlat={p["lat"]}&mlon={p["lon"]}#map=13/{p["lat"]}/{p["lon"]}'
     sources = ' · '.join(link(url, text) for text, url in p['reference'])
     if p['osmatranje_2012']:
         sources += ' · ' + link(UNDP, 'Atlas UNDP-a 2012.')
     return f"""<li><details class="place" id="mesto-{p['id']}" data-id="{p['id']}"><summary><span class="n">{i}</span><span><b translate="no">{escape(p['naziv'])}</b><small>{escape(p['kraj'])}</small><span class="tags">{tags}</span></span></summary><div class="more">
-<p>{escape(p['opis'])}</p><dl>{facts}{manager}</dl>
-<p class="note"><a href="{escape(osm)}" target="_blank" rel="noopener">Otvori na mapi OpenStreetMap ↗</a></p><p class="note">{sources}</p></div></details></li>"""
+<p>{escape(p['opis'])}</p>
+<div class="seasons"><b>Koje ptice su zabeležene u ovom kraju?</b><nav aria-label="Ptice po godišnjem dobu">{seasons}</nav><small>Otvara Globus sa spiskom za kvadrat od oko 27 × 28 km oko ovog mesta, 2000–2025.</small></div>
+<dl>{facts}{contact(p)}</dl>
+<p class="note"><b>Orijentaciona tačka, a ne ulaz.</b> <a href="{escape(osm)}" target="_blank" rel="noopener">Otvori na mapi OpenStreetMap ↗</a></p><p class="note">{sources}</p></div></details></li>"""
 
 
 def body(areas, places, ramsar, iba):
@@ -173,11 +215,11 @@ def body(areas, places, ramsar, iba):
 
 <section id="oznake" tabindex="-1"><h2>Šta znače oznake</h2>
 <p><b>Zaštićeno područje i dobro mesto za ptice nisu isto.</b> Park prirode može biti zaštićen zbog šume ili stena, a ribnjak pun ptica može biti bez ikakve zaštite. Od {len(places)} mesta sa spiska, {outside} je van područja čije granice imamo.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Razlika između oznaka"><table class="src"><thead><tr><th scope="col">Oznaka</th><th scope="col">Ko je dodeljuje</th><th scope="col">Da li je to zaštita po zakonu?</th><th scope="col">Šta znači za vas</th></tr></thead><tbody>
-<tr><th scope="row">Kategorija</th><td>Vlada, pokrajina, grad ili opština, posebnim aktom.</td><td>Da.</td><td>Govori šta se čuva: nacionalni park, rezervat, park prirode i druge.</td></tr>
-<tr><th scope="row">Režim zaštite (I, II, III stepen)</th><td>Isti akt, za delove područja.</td><td>Da. I stepen je najstroži.</td><td>U istom parku pravila se menjaju od dela do dela. U I stepenu su moguće samo kontrolisane posete. Zone nisu na našoj mapi.</td></tr>
-<tr><th scope="row">Ramsarsko područje</th><td>Država ga prijavljuje na međunarodni spisak močvara.</td><td>Međunarodna obaveza države. Zaštitu na terenu daje domaći akt.</td><td>Močvara važna za ptice vodenih staništa. Srbija ih ima {len(ramsar)}. Granica ne mora da se poklapa sa rezervatom.</td></tr>
-<tr><th scope="row">IBA područje</th><td>Ornitolozi, prema merilima organizacije BirdLife.</td><td>Ne, sama oznaka nije zaštita.</td><td>Mesto važno za ptice po broju i vrstama. U mreži iz 2020. ima ih {len(iba)}.</td></tr>
+<div class="scroll" tabindex="0" role="region" aria-label="Razlika između oznaka"><table class="src marks"><thead><tr><th scope="col">Oznaka</th><th scope="col">Ko je dodeljuje</th><th scope="col">Da li je to zaštita po zakonu?</th><th scope="col">Šta znači za vas</th></tr></thead><tbody>
+<tr><th scope="row">Kategorija</th><td><small>Ko je dodeljuje</small>Vlada, pokrajina, grad ili opština, posebnim aktom.</td><td><small>Da li je to zaštita po zakonu?</small>Da.</td><td><small>Šta znači za vas</small>Govori šta se čuva: nacionalni park, rezervat, park prirode i druge.</td></tr>
+<tr><th scope="row">Režim zaštite (I, II, III stepen)</th><td><small>Ko je dodeljuje</small>Isti akt, za delove područja.</td><td><small>Da li je to zaštita po zakonu?</small>Da. I stepen je najstroži.</td><td><small>Šta znači za vas</small>U istom parku pravila se menjaju od dela do dela. U I stepenu su moguće samo kontrolisane posete. Zone nisu na našoj mapi.</td></tr>
+<tr><th scope="row">Ramsarsko područje</th><td><small>Ko je dodeljuje</small>Država ga prijavljuje na međunarodni spisak močvara.</td><td><small>Da li je to zaštita po zakonu?</small>Međunarodna obaveza države. Zaštitu na terenu daje domaći akt.</td><td><small>Šta znači za vas</small>Močvara važna za ptice vodenih staništa. Srbija ih ima {len(ramsar)}. Granica ne mora da se poklapa sa rezervatom.</td></tr>
+<tr><th scope="row">IBA područje</th><td><small>Ko je dodeljuje</small>Ornitolozi, prema merilima organizacije BirdLife.</td><td><small>Da li je to zaštita po zakonu?</small>Ne, sama oznaka nije zaštita.</td><td><small>Šta znači za vas</small>Mesto važno za ptice po broju i vrstama. U mreži iz 2020. ima ih {len(iba)}.</td></tr>
 </tbody></table></div>
 <h3>Kategorije zaštićenih područja</h3>
 <div class="scroll" tabindex="0" role="region" aria-label="Kategorije zaštićenih područja"><table class="src kinds"><thead><tr><th scope="col">Kategorija</th><th scope="col">U registru</th><th scope="col">Šta znači</th></tr></thead><tbody>{types}</tbody></table></div>
@@ -186,13 +228,14 @@ def body(areas, places, ramsar, iba):
 <section id="ponasanje" tabindex="-1"><h2>Pravila ponašanja</h2><div class="help">
 <article><h3>Ptica je važnija od snimka</h3><ul class="rules"><li>Ako je prestala da se hrani, uzbunila se ili poletela, preblizu ste. Udaljite se.</li><li>Ne puštajte snimke glasa da biste je dozvali.</li><li>Dron ne dižite iznad ptica. U zaštićenom području prvo pitajte upravljača.</li><li>Psa vodite na povocu.</li></ul></article>
 <article class="stop"><h3>Gnezda ostavite na miru</h3><ul class="rules"><li>Ne tražite ih i ne prilazite im. Uplašeni roditelji mogu da napuste jaja ili mlade.</li><li>Ne objavljujte mesto gnezda ili noćišta, ni fotografiju iz koje se mesto vidi.</li><li>Zato na ovoj mapi nema gnezda ni nalazišta osetljivih vrsta.</li></ul></article>
-<article><h3>Poštujte mesto i ljude</h3><ul class="rules"><li>Ostanite na stazama i putevima. Neki delovi su zatvoreni cele godine ili samo u doba gnežđenja.</li><li>Pre dolaska proverite kod upravljača: ulaz, ulaznicu, vodiča i vodostaj.</li><li>Za ribnjak, njivu i drugi privatni posed tražite dozvolu.</li><li>Uz državnu granicu proverite pravila kod policije.</li></ul></article></div>
+<article><h3>Poštujte mesto i ljude</h3><ul class="rules"><li>Ostanite na stazama i putevima. Neki delovi su zatvoreni cele godine ili samo u doba gnežđenja.</li><li>Pre dolaska proverite kod upravljača: ulaz, ulaznicu, vodiča i vodostaj.</li><li>Za ribnjak, njivu i drugi privatni posed tražite dozvolu.</li><li>Uz državnu granicu proverite pravila kod granične policije. Od ovih mesta na samoj granici je samo obala Dunava u Apatinu.</li><li>{MINES}</li></ul></article></div>
 <p>Našli ste povređenu pticu? {link('pomoc.html', 'Šta da uradite i koga da zovete')}.</p></section>
 
 <section id="granice" tabindex="-1"><h2>Izvori i šta fali</h2>
 <ul class="rules"><li><b>Granice.</b> {link('https://doi.org/10.2909/028003e7-7585-4d69-92fc-7f81e0cc2340', '© Evropska agencija za životnu sredinu (EEA), NatDA v24')}, podaci koje je Srbija prijavila do aprila 2026, {link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}. Linije smo pojednostavili za oko 20 metara. Služe za snalaženje, a ne kao pravni dokaz.</li>
 <li><b>Kategorije, površine i upravljači.</b> {link(register['url'], 'Izvod iz Centralnog registra')}, Zavod za zaštitu prirode Srbije, {int(d)}. {int(m)}. {y}.</li>
 <li><b>Šta fali.</b> U registru je {register['ukupno']} područja, a granicu ili položaj smo pouzdano povezali za {with_border}. Najveće koje nedostaje su Bosutske šume, rezervat proglašen 2025. ({ha(biggest['ha'])}). Ostala su uglavnom pojedinačna stabla i mali objekti.</li>
+<li><b>Kontakti.</b> Uzeti su 23. 12. 2026. sa sajtova upravljača, a za Veliko blato i Ovčarsko-kablarsku klisuru iz spiska Zavoda iz 2022. Za Carsku baru i Zobnatičko jezero registar navodi ranijeg upravljača, pa smo upisali sadašnjeg. Ne znamo da li odgovaraju i na engleskom.</li>
 <li><b>Kosovo i Metohija.</b> Prikazana su područja iz registra Srbije. Uprava i pravila na terenu mogu biti drugačiji.</li>
 <li><b>Zone I, II i III stepena.</b> Nismo našli njihove granice sa jasnom dozvolom za objavljivanje. Pitajte upravljača.</li>
 <li><b>Ramsar.</b> {link('https://rsis.ramsar.org/', 'Ramsarska baza')}: naziv, datum, površina i središnja tačka. Granice ne prikazujemo.</li>
@@ -207,7 +250,7 @@ def build(dst, version, shell):
     group = {t: g for g, _, ts in GROUPS for t in ts}
     payload = dict(tipovi={t: list(v) for t, v in TYPES.items()},
                    mesta=[[p['id'], p['naziv'], p['lon'], p['lat']] for p in places],
-                   ramsar=[[r['broj'], r['naziv'], r['datum'][:4], int(r['ha']), float(r['lon']), float(r['lat'])] for r in ramsar], iba=iba)
+                   ramsar=[[r['broj'], r['naziv'], r['datum'][:4], int(r['ha']), float(r['lon']), float(r['lat']), int(bool(r['mesto']))] for r in ramsar], iba=iba)
     (dst / 'mesta-podaci.js').write_text('const MESTA = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c') + '\n',
                                          encoding='utf8', newline='\n')
     features = []
@@ -215,7 +258,7 @@ def build(dst, version, shell):
         shape = dict(type='MultiPolygon', coordinates=a['granica']) if a['granica'] else dict(type='Point', coordinates=a['tacka'])
         features.append(dict(type='Feature', id=len(features), geometry=shape, properties=dict(
             g=group[a['tip']], t=a['tip'], n=a['naziv'], y=a['godina'], o=a['opstine'], u=a['upravljac'],
-            **({'ha': a['ha']} if a['ha'] else {'m': a['mereno']}))))
+            **({'ha': a['ha']} if a['ha'] else {'m': a['mereno']}), **({'mine': 1} if MINED.search(a['opstine']) else {}))))
     (dst / 'mesta-granice.json').write_text(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False, separators=(',', ':')),
                                             encoding='utf8', newline='\n')
     html = shell('Gde gledati ptice u Srbiji · Atlas ptica Srbije',

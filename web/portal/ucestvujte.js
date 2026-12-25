@@ -35,7 +35,8 @@
     one.textContent = state === 'cela' ? 'Vratite mapu' : cells.some(c => c.done) ? 'Popunite sledeće' : 'Popunite jedno polje'
     all.hidden = state === 'cela' || left < 2
   }
-  const left = n => n + ' ' + plural(n, 'prazno polje', 'prazna polja', 'praznih polja') + ' ovog meseca'
+  const MONTHS = 'januar februar mart april maj jun jul avgust septembar oktobar novembar decembar'.split(' ')
+  const left = n => n + ' ' + plural(n, 'prazno polje', 'prazna polja', 'praznih polja') + ' za ' + MONTHS[month]
 
   function map() {
     state = 'mapa'
@@ -45,7 +46,7 @@
     }
     art.classList.remove('ptica')
     const n = empty().length
-    if (n) tell([left(n)], make('p', 'Odatle za ovaj mesec nema nijedne eBird prijave, od 2000. do 2025. Dodirnite polje sa zlatnim okvirom.'))
+    if (n) tell([left(n)], make('p', 'Od 2000. do 2025. odatle za ovaj mesec nema nijedne eBird prijave. Dodirnite polje sa zlatnim okvirom.'))
     else whole()
   }
 
@@ -133,13 +134,16 @@
   // Tekući mesec u godini popisa.
   document.querySelectorAll('.when').forEach(x => x.children[month].classList.add('now'))
 
-  // Koraci: oznake ostaju samo u ovom pregledaču.
+  // Koraci: oznake ostaju samo u ovom pregledaču. Svako uputstvo broji svoje.
   const steps = [...document.querySelectorAll('.steps input')]
-  const note = el('koraci-stanje')
   const count = () => {
-    const n = steps.filter(x => x.checked).length
-    note.hidden = !n
-    note.textContent = n === steps.length ? 'Svi koraci su gotovi. Hvala što gledate i beležite.' : 'Gotovo: ' + n + ' od ' + steps.length + ' koraka'
+    for (const trail of document.querySelectorAll('.trail')) {
+      const own = [...trail.querySelectorAll('.steps input')]
+      const note = trail.querySelector('.done')
+      const n = own.filter(x => x.checked).length
+      note.hidden = !n
+      note.textContent = n === own.length ? 'Svi koraci su gotovi. Hvala što gledate i beležite.' : 'Gotovo: ' + n + ' od ' + own.length + ' koraka'
+    }
   }
   try {
     const kept = JSON.parse(localStorage.getItem('koraci')) ?? []

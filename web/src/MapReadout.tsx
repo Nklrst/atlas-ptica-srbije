@@ -13,6 +13,7 @@ type Summary = {
   source?: string
   layer: number
   selected?: string
+  order?: string
 }
 
 export function MapReadout({ b, frame }) {
@@ -58,8 +59,8 @@ export function MapReadout({ b, frame }) {
       </div>
       {b.kalendar?.zasticeno && (
         <p className="protected">
-          <b>Zaštićeno u izvoru.</b> eBird za Srbiju ne deli prijave ove osetljive vrste. Nule na
-          mapi ne znače da vrsta nije viđena.
+          <b>Skriveno radi zaštite.</b> eBird za Srbiju ne deli prijave ove osetljive vrste. Vrsta je
+          zabeležena u Srbiji, ali ne pokazujemo gde.
         </p>
       )}
       {merged && (
@@ -99,6 +100,9 @@ export function MapReadout({ b, frame }) {
         Sezone traju dva do četiri meseca. Za poređenje sezona koristite prosek po mesecu.
         {summary?.second && ' Veliki broj i prosek su iz eBird-a. iNaturalist je naveden posebno.'}
       </p>
+      {b.inat_bez_mesta && (
+        <p className="note">{'iNaturalist prijave sa zamagljenim ili nepreciznim mestom: ' + b.inat_bez_mesta + '. Ne računamo ih, pa ovo ne znači da ptica nije prijavljena.'}</p>
+      )}
       {summary && (
         <>
           <div className="map-current" aria-live="polite">
@@ -106,6 +110,7 @@ export function MapReadout({ b, frame }) {
             <b>{summary.text}</b>
           </div>
           <p className="note">{summary.sub}</p>
+          {summary.order && <p className="note">{summary.order}</p>}
           {top.length > 0 && (
             <div className={'map-list ' + (expanded ? 'expanded' : '')}>
               {(expanded ? top : top.slice(0, 4)).map((r) => (

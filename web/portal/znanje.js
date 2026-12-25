@@ -43,7 +43,7 @@
       a.textContent = r.ime
       th.append(a)
       tr.append(th)
-      const values = [[r.zasticeno ? 'zaštićeno' : r.prijave === null ? 'spojeno' : fmt(r.prijave), r.malo], [r.broj || 'nema podatka', !r.broj, r.procena],
+      const values = [[r.zasticeno ? 'skriveno' : r.prijave === null ? 'spojeno' : fmt(r.prijave), r.malo], [r.broj || 'nema podatka', !r.broj, r.procena],
         [r.cela ? 'cela Srbija' : r.oblasti.map(([name, n]) => name + ' ' + n).join(', ') || 'nema mape', !r.cela && !r.oblasti.length]]
       for (const [text, gap, period] of values) {
         const td = tr.insertCell()

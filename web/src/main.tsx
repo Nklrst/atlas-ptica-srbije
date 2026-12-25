@@ -40,9 +40,9 @@ import {
 } from '@/components/ui/accordion'
 import { Selection, Status, Thumbnail } from './Comparison'
 import { catalogCsv, catalogHash, readHash, relatives, sorts, totals } from './catalogTools.mjs'
-import { Filters, Identify, Undescribed } from './Filters'
+import { Chips, Filters, Identify, withoutAnswers } from './Filters'
 import { Profile } from './Profile'
-import { prepare, optionsFor, query, cap, clean, foundAs, foundByLook, unconfirmed, groups as groupList } from './catalog.mjs'
+import { prepare, optionsFor, query, colourHits, cap, clean, foundAs, foundByLook, unconfirmed, groups as groupList } from './catalog.mjs'
 import { Glossary } from './Glossary'
 
 const data = JSON.parse(document.getElementById('podaci').textContent)
@@ -227,7 +227,7 @@ function Habitat({ b }) {
     </span>
   )
 }
-function Card({ b, visit, mark, saved, selected, toggle, alias = '', look = '', caution = '' }) {
+function Card({ b, visit, mark, saved, selected, toggle, alias = '', look = '', caution = '', mass = '' }) {
   return (
     <article className="record" id={'card-' + b.id}>
       <a
@@ -251,6 +251,7 @@ function Card({ b, visit, mark, saved, selected, toggle, alias = '', look = '', 
               Drugi naziv: <b translate="no">{alias}</b>
             </span>
           )}
+          {mass && <span className="look">{mass}</span>}
           {look && <span className="look">{look}</span>}
           {caution && <span className="caution">{caution}</span>}
         </div>
@@ -402,7 +403,7 @@ function Sources() {
   )
 }
 function readLocation() {
-  const { route, ...shared } = readHash(location.hash, options)
+  const { route, ...shared } = readHash(location.hash, options, birds)
   const state = {
     back: route === 'sacuvane' ? route : 'baza',
     size: storedSize,
@@ -416,7 +417,8 @@ function readLocation() {
 function exportResults(rows) {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([catalogCsv(rows)], { type: 'text/csv;charset=utf-8' }))
-  a.download = 'ptice-srbije-' + rows.length + '.csv'
+  const english = document.documentElement.lang === 'en'
+  a.download = (english ? 'birds-of-serbia-' : 'ptice-srbije-') + rows.length + '.csv'
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
@@ -491,16 +493,31 @@ function App() {
   const pages = Math.max(1, Math.ceil(matches.length / pageSize)),
     page = Math.min(pages, state.page)
   const shown = matches.slice((page - 1) * pageSize, page * pageSize)
-  const grouped = state.sort === 'grupa' && !state.q.trim()
+  // Dve ili više boja dele spisak po broju pogođenih, inače ga deli redosled po grupama.
+  const wanted = state.filters.boja?.length || 0
+  const groupFor = (b) => {
+    if (state.q.trim()) return null
+    if (wanted > 1) {
+      const n = colourHits(b, state.filters)
+      return n === wanted
+        ? { key: 'boja-' + n, name: 'Imaju sve izabrane boje', hint: '' }
+        : { key: 'boja-' + n, name: `Imaju ${n} od ${wanted} izabranih boja`, hint: 'Boja može da nedostaje i u našem opisu.' }
+    }
+    return state.sort === 'grupa' ? b.group : null
+  }
   const blocks = []
   for (const b of shown) {
     const last = blocks[blocks.length - 1]
     // Bez grupisanja svi rezultati čine jednu mrežu, a ne po jednu karticu u redu.
-    if (last && (!grouped || last.group === b.group)) last.items.push(b)
-    else blocks.push({ group: grouped ? b.group : null, items: [b] })
+    const group = groupFor(b)
+    if (last && last.group?.key === group?.key) last.items.push(b)
+    else blocks.push({ group, items: [b] })
   }
   const inGroup = {}
-  if (grouped) for (const b of matches) inGroup[b.group.key] = (inGroup[b.group.key] || 0) + 1
+  for (const b of matches) {
+    const key = groupFor(b)?.key
+    if (key !== undefined) inGroup[key] = (inGroup[key] || 0) + 1
+  }
   const setSize = (n) => {
     try {
       localStorage.setItem(sizeKey, String(n))
@@ -508,6 +525,8 @@ function App() {
     change({ size: n })
   }
   const active = state.q.trim() || Object.values(state.filters).some((v: any) => v?.length)
+  // Koliko ptica prekidač stvarno dodaje uz trenutnu pretragu i filtere.
+  const extra = active ? query(pool, state.q, state.filters).filter((b) => !b.documented).length : working
   function setCandidates(candidates) {
     const filters = { ...state.filters }
     if (!candidates) {
@@ -669,8 +688,17 @@ function App() {
             options={choices}
             rows={rows}
             search={state.q}
-            change={(q) => change({ q })}
+            change={(q) => {
+              // Ko ukuca naziv više ne prepoznaje pticu: panel se zatvara i njegovi odgovori ne sužavaju pretragu.
+              if (panel === 'identify' && q.trim()) {
+                setPanel('')
+                change({ q, filters: withoutAnswers(state.filters) })
+              } else change({ q })
+            }}
           />
+          {panel !== 'identify' && (
+            <Chips filters={state.filters} update={(filters) => change({ filters })} />
+          )}
           <div className="tools">
             <button
               aria-expanded={panel === 'groups'}
@@ -684,7 +712,9 @@ function App() {
               onClick={() => {
                 setPanel(panel === 'identify' ? '' : 'identify')
                 // Za prepoznavanje je korisnije da prve budu ptice koje se ovde najčešće viđaju.
-                if (panel !== 'identify' && state.sort === 'grupa') change({ sort: 'prijave' })
+                // Ko prepoznaje pticu ne zna joj ime, a zaostala pretraga bi skoro sve brojeve svela na nulu.
+                if (panel !== 'identify')
+                  change({ q: '', sort: state.sort === 'grupa' ? 'prijave' : state.sort })
               }}
             >
               <Binoculars />
@@ -713,7 +743,13 @@ function App() {
               options={choices}
               filters={state.filters}
               update={(filters) => change({ filters })}
+              clearSearch={() => change({ q: '' })}
+              reset={() => change({ filters: {}, q: '' })}
             />
+          )}
+          {/* Iznad panela bi svaki izbor pomerio ponuđene boje pod prstom. */}
+          {panel === 'identify' && (
+            <Chips filters={state.filters} update={(filters) => change({ filters })} />
           )}
           {panel === 'groups' && (
             <GroupBar
@@ -725,10 +761,7 @@ function App() {
           )}
           <div className="scope">
             <span>
-              {state.candidates
-                ? 'Uključene su i vrste koje čekaju proveru.'
-                : 'Spisak uključuje i istorijske i unete vrste.'}{' '}
-              ¹ Crvena knjiga uz potvrđeno računa i moguće gnežđenje do 2016.{' '}
+              Na spisku su i vrste kojih u Srbiji više nema i one koje je doneo čovek.{' '}
               <a
                 className="source-link"
                 href="#izvori"
@@ -737,8 +770,13 @@ function App() {
                   go('izvori')
                 }}
               >
-                Šta znače oznake?
+                Šta znače oznake na karticama?
               </a>
+              {shown.some((b) => b.status?.includes('¹')) && (
+                <small>
+                  ¹ Crvena knjiga ovde ubraja i ptice za koje do 2016. nije bilo sigurno da se gnezde.
+                </small>
+              )}
             </span>
             {(working > 0 || state.candidates) && (
               <label>
@@ -746,8 +784,17 @@ function App() {
                   type="checkbox"
                   checked={state.candidates}
                   onChange={(e) => setCandidates(e.target.checked)}
-                />{' '}
-                Uključi vrste za proveru ({working})
+                />
+                <span>
+                  <span>Prikaži i nepotvrđene i odbegle ptice</span>{' '}
+                  <span>
+                    {!active ? `(${working})` : extra ? `(${extra} za ovaj izbor)` : '(nijedna za ovaj izbor)'}
+                  </span>
+                  <small>
+                    Nalaz u Srbiji nije potvrđen ili je ptica pobegla iz uzgoja. Na kartici piše „Za
+                    proveru“ i ne ulaze u broj vrsta Srbije.
+                  </small>
+                </span>
               </label>
             )}
           </div>
@@ -767,20 +814,13 @@ function App() {
             </div>
           )}
           {matches.length > 0 && foundByLook(matches[0], state.q) && (
-            <p className="undescribed">
-              Nijedan naziv ne odgovara, pa su ovo ptice kojima odgovara opis izgleda. Opis imaju samo česte
-              vrste.
+            <p className="note">
+              Nijedan naziv ne odgovara, pa su ovo ptice kojima odgovara opis izgleda.
             </p>
           )}
-          <Undescribed
-            rows={rows}
-            q={state.q}
-            filters={state.filters}
-            update={(filters) => change({ filters })}
-          />
           <div className="results" aria-label="Rezultati">
             {blocks.map(({ group, items }, i) => (
-              <section key={(group?.key || '') + i} className="block">
+              <section key={`${group?.key || ''}-${i}`} className="block">
                 {group && (
                   <div className="group-head">
                     <h2>{group.name}</h2>
@@ -803,10 +843,11 @@ function App() {
                       alias={foundAs(b, state.q)}
                       look={
                         state.filters.boja?.length || foundByLook(b, state.q)
-                          ? b.izgled?.opis || 'Boje ove vrste još nisu opisane.'
+                          ? b.izgled.opis
                           : ''
                       }
                       caution={unconfirmed(b, state.filters)}
+                      mass={['masa', 'teze'].includes(state.sort) ? b.traits.masa?.prikaz : ''}
                       selected={selected}
                       toggle={toggle}
                     />
@@ -826,7 +867,7 @@ function App() {
               {!state.candidates &&
                 working > 0 &&
                 query(pool, state.q, state.filters).length > 0 && (
-                  <Button onClick={() => setCandidates(true)}>Prikaži i vrste za proveru</Button>
+                  <Button onClick={() => setCandidates(true)}>Prikaži i nepotvrđene i odbegle ptice</Button>
                 )}
               {favorites && !saved.length ? (
                 <Button onClick={() => go('baza')}>

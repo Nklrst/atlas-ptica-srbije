@@ -85,7 +85,9 @@
     credit.className = 'note'
     credit.innerHTML = bird.credit
     const text = guess === bird.id ? 'Tako je. Prepoznali ste je iz ' + seen.toLocaleString('sr-Latn') + ' polja.' : guess ? 'Nije ta. Ovo je:' : 'Ovo je:'
-    result.replaceChildren(line('p', text), line('h3', bird.name), line('i', bird.latin), document.createElement('br'), link, credit)
+    // Po čemu se prepoznaje.
+    const look = bird.izgled ? [line('p', bird.izgled)] : [document.createElement('br')]
+    result.replaceChildren(line('p', text), line('h3', bird.name), line('i', bird.latin), ...look, link, credit)
   }
   // Isti dan i ista ptica uvek daju iste odgovore. Inače osvežavanje strane odaje rešenje,
   // jer se od ponuđenih ponavlja samo tačna.

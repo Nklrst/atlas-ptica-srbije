@@ -8,27 +8,29 @@
 .meni-lista{display:flex;align-items:center;gap:.3rem 1.35rem;font-weight:600}
 .meni-glavna{display:flex;align-items:center;min-height:44px;white-space:nowrap;border-block:3px solid transparent}
 .meni-glavna:hover,.meni-pod a:hover{color:#ebcc8e}.ovde .meni-glavna{color:#ebcc8e;border-bottom-color:#ebcc8e}
-.meni-pod,.meni-dugme{display:none}
+.meni-pod,.meni-dugme,.meni-strelica{display:none}
 .meni .meni-pomoc{display:flex;align-items:center;min-height:40px;padding:0 1rem;border-radius:99px;background:#8a3318;white-space:nowrap}
 .meni .meni-pomoc:hover{background:#a03d1f}.meni-pomoc[aria-current]{outline:2px solid #ebcc8e;outline-offset:2px}
 .meni .jezik{display:flex;align-items:center;min-height:40px;margin:0;padding:0 .9rem;border:1px solid #d3ded4;border-radius:99px;font-size:.94em}
 .meni .jezik:hover{color:#ebcc8e;border-color:#ebcc8e}
 .meni a:focus-visible,.meni button:focus-visible,.meni-strane :focus-visible{outline:3px solid #e0a044;outline-offset:3px}
-.meni-strane{background:#e7efe6;border-bottom:1px solid #d3ded4;font-size:.95rem;line-height:1.3}
+.meni-strane{background:var(--t-soft,#e7efe6);border-bottom:1px solid var(--t-line,#d3ded4);font-size:.95rem;line-height:1.3}
 .meni-strane>div{width:min(92%,1290px);margin:auto;display:flex;gap:.3rem;padding:.45rem 0;overflow-x:auto}
-.meni-strane a{display:flex;align-items:center;gap:.4rem;flex:none;min-height:40px;padding:0 1.1rem;border-radius:99px;font-weight:600;color:#143c33;text-decoration:none}
-.meni-strane a:hover{background:#d3e2d3;color:#143c33}.meni-strane [aria-current]{background:#19533f;color:#fff}.meni-strane [aria-current]:hover{background:#19533f;color:#fff}
+.meni-strane a{display:flex;align-items:center;gap:.4rem;flex:none;min-height:40px;padding:0 1.1rem;border-radius:99px;font-weight:600;color:var(--t-ink,#143c33);text-decoration:none}
+.meni-strane a:hover{background:var(--t-soft2,#d3e2d3);color:var(--t-ink,#143c33)}.meni-strane [aria-current]{background:var(--t-btn,#19533f);color:#fff}.meni-strane [aria-current]:hover{background:var(--t-btn,#19533f);color:#fff}
 .meni-strane .desno{margin-left:auto}.meni-strane svg{width:17px;height:17px}
 
-/* Mape: niži meni i prekidač Globus / 2D mapa. */
+/* Podnožje baze. Ostale strane imaju svoje u portal.css. */
+.podnozje{width:min(92%,1290px);margin:2rem auto 0;padding:1.5rem 0;border-top:1px solid var(--t-line,#d3ded4);display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--t-mute,#496256)}
+.podnozje a{display:inline-flex;align-items:center;min-height:40px;color:inherit;text-underline-offset:.22em}.podnozje a:focus-visible,.prijava-greske:focus-visible{outline:3px solid #c57b21;outline-offset:3px}
+@media print{.podnozje{display:none}}
+.prijava-greske{display:block;padding:.6rem 0;color:inherit;font-size:13px}
+
+/* Mape: niži meni. */
 body.sa-menijem{--meni:56px}
 .sa-menijem .meni{height:56px;border-bottom-width:2px}.sa-menijem .meni-red{min-height:54px;width:calc(100% - 28px);max-width:none}
 .sa-menijem .meni-ime{font-size:1.35rem}.sa-menijem .meni-ime svg{width:36px;height:36px}
-.prekidac{display:inline-flex!important;padding:3px;border:1px solid #ffffff3d;border-radius:99px;font-size:13px;line-height:1.3;font-weight:600;white-space:nowrap}
-.prekidac>*{display:flex;align-items:center;min-height:30px;padding:0 .7rem;border-radius:99px;color:#e6eee9;text-decoration:none}
-.sa-menijem .prekidac>*{padding:0 .7rem}
-.prekidac a:hover{color:#ebcc8e}.prekidac b{background:#ebcc8e;color:#143c33;font-weight:600}
-.embedded .meni{display:none}body.embedded{--meni:0px}
+.embedded .meni{display:none}.embedded body.sa-menijem{--meni:0px}
 
 @media(max-width:1199px){
 .meni-red{min-height:60px}.meni-ime{font-size:1.35rem}.meni-ime svg{width:36px;height:36px}
@@ -41,15 +43,44 @@ body.sa-menijem{--meni:56px}
 .meni-stavka{padding:.5rem 0;border-bottom:1px solid #35594e}
 .meni-glavna{min-height:38px;font-size:1.16rem;border:0}
 .meni-pod{display:flex;flex-wrap:wrap;gap:0 1.3rem}.meni-pod a{display:flex;align-items:center;min-height:40px;font-weight:400;color:#c8d9d0}
-.meni-pod [aria-current]{color:#ebcc8e;font-weight:600}
+.meni-pod [aria-current]{color:#ebcc8e;font-weight:600}.meni-pod b{font-weight:inherit}.meni-pod small{display:none}
 .meni .meni-pomoc{margin:1rem 0 .8rem;min-height:50px;border-radius:10px;font-size:1.1rem}.meni .jezik{width:max-content;min-height:44px}
 }
+/* Podmeni na računaru: otvara ga miš, a tastatura i dodir preko strelice (meni.js). */
+@media(min-width:1200px){
+.meni-lista{gap:.3rem 1.1rem}
+.meni-stavka{position:relative;display:flex;align-items:center}
+.meni-strelica{display:grid;place-items:center;width:24px;height:44px;margin-right:-5px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.meni-strelica:before{content:"";width:7px;height:7px;margin-top:-4px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.meni-stavka.siri .meni-strelica:before{margin-top:4px;transform:rotate(225deg)}.ovde .meni-strelica,.meni-strelica:hover{color:#ebcc8e}
+.meni-stavka.siri .meni-pod{display:grid;gap:2px;position:absolute;top:calc(100% + 8px);left:-1.4rem;padding:.5rem;border-radius:16px;background:#fffefa;box-shadow:0 0 0 1px #123c331f,0 18px 44px -8px #0b241e73;animation:meni .16s ease-out}
+/* Nevidljiv most, da se podmeni ne zatvori dok miš prelazi do njega. */
+.meni-stavka.siri .meni-pod:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:20px}
+.meni .meni-pod a{display:block;padding:.65rem .9rem;border-radius:10px;color:#143c33;white-space:nowrap}.meni .meni-pod a:hover{background:#e7efe6}
+.meni-pod b{display:block;font-size:1rem;font-weight:650}.meni-pod small{display:block;margin-top:.15rem;font-size:.88rem;font-weight:400;letter-spacing:0;text-transform:none;color:#496256}
+.meni .meni-pod [aria-current],.meni .meni-pod [aria-current]:hover{background:#e7efe6}
+/* Na mapama je podmeni jedan nizak red između naziva u meniju i dugmadi mape (počinju na 70px), da ih ne prekrije. */
+.sa-menijem .meni-stavka.siri .meni-pod{display:flex;top:35px;left:-.7rem;padding:2px;border-radius:99px;box-shadow:0 0 0 1px #123c3340,0 6px 16px #0006}
+.sa-menijem .meni-pod:before,.sa-menijem .meni-pod small{display:none}
+.sa-menijem .meni .meni-pod a{display:flex;align-items:center;min-height:25px;padding:0 .8rem;border-radius:99px}.sa-menijem .meni-pod b{font-size:.86rem}
+.sa-menijem .meni .meni-pod [aria-current]{background:#19533f;color:#fff;box-shadow:none}
+.sa-menijem .siri .meni-glavna{border-bottom-color:transparent}
+.sa-menijem .meni-stavka.siri:last-of-type .meni-pod{left:auto;right:-.7rem}
+}
+/* Naziv sajta ostaje u jednom redu; text-wrap:balance gore bi inače poništio nowrap. */
+@media(min-width:1200px){.meni-ime span{text-wrap:nowrap}}
+@media(min-width:1200px) and (max-width:1399px){.meni-red{gap:1rem}.meni-lista{gap:.3rem .75rem;font-size:.94rem}.meni-ime{font-size:1.3rem}.meni-ime svg{width:38px;height:38px}}
+@media(min-width:1200px) and (max-width:1279px){.meni-red{width:96%}.meni-lista{gap:.3rem .45rem}}
+@media(min-width:1200px) and (scripting:none){.meni-strelica{display:none}.meni-stavka:is(:hover,:focus-within) .meni-pod{display:block;position:absolute;top:100%;left:-1rem;padding:.4rem;background:#fffefa}}
 @keyframes meni{from{opacity:0;transform:translateY(-8px)}}
 @media(max-width:1199px) and (scripting:none){.meni-dugme{display:none}.meni-red{flex-wrap:wrap}.meni-lista{display:block;position:static;width:100%;max-height:none;box-shadow:none}}
 /* Položen telefon: mapi treba cela visina. */
 @media(max-height:480px){body.sa-menijem{--meni:0px}.sa-menijem .meni{display:none}}
-@media(prefers-reduced-motion:reduce){.meni.otvoren .meni-lista{animation:none}.meni-dugme i,.meni-dugme i:before,.meni-dugme i:after{transition:none}}
+@media(prefers-reduced-motion:reduce){.meni.otvoren .meni-lista,.meni-stavka.siri .meni-pod{animation:none}.meni-strelica:before{transition:none}.meni-dugme i,.meni-dugme i:before,.meni-dugme i:after{transition:none}}
 @media print{.meni,.meni-strane{display:none}}
 @media(max-width:560px){.meni-strane{font-size:.88rem}.meni-strane>div{gap:.1rem}.meni-strane a{padding:0 .75rem}}
-@media(max-width:760px){#bird .prekidac{display:none!important}}
-.meni-napomena{max-width:none;margin:0;padding:.6rem 1rem;background:#fff3d6;color:#4a3208;text-align:center;font-size:.9rem;line-height:1.4}
+.meni-napomena{max-width:none;margin:0;padding:.6rem 1rem;background:var(--t-warn,#fff3d6);color:var(--t-warn-ink,#4a3208);text-align:center;font-size:.9rem;line-height:1.4}
+/* Na engleskim stranama: veza vodi na tekst na srpskom (prevod.js i alati/prevod.mjs). */
+html[lang='en'] a[hreflang='sr']::after { content: ' (in Serbian)'; font-size: .85em; opacity: .8; }
+/* Strelicu za spoljne veze dodaje portal.css istim ::after, pa ovde stoje obe oznake. */
+html[lang='en'] a[hreflang='sr'][href^='http']:not([target]):not([href*='//atlasptica.org'])::after { content: '\2197 (in Serbian)'; }

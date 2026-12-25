@@ -108,14 +108,16 @@ def sadrzaj():
 <li><b>Ne sukobljavajte se</b> sa počiniocem. Registarsku tablicu i opis zapišite samo ako je bezbedno.</li>
 <li><b>Prijavite i zavodu i Društvu za zaštitu i proučavanje ptica.</b> Društvo prati ovakve slučajeve i pomaže oko prijave. <a href="https://poslednjilet.rs/prijavite-slucaj/">Otvorite formular „Poslednji let“</a>.</li>
 </ol>
+<p><a href="prijava.html#otrov">Gotov tekst prijave i gde se šalje</a></p>
 <p>Isto važi za pucanje van sezone, elektronske vabilice, mreže, lepak, klopke i prodaju divljih ptica. Istim formularom prijavite i ptice stradale od struje ili udara u žice.</p>
-<ul class="contacts">{red(k['policija'])}{red(k['inspekcija'])}{red(k['sume'], 'Za nezakonit lov. Ovo je opšti broj Uprave, tražite lovnu inspekciju.')}</ul>
+<ul class="contacts">{red(k['policija'])}{red(k['inspekcija'], 'Srbija van Vojvodine.')}{red(k['inspekcija_apv'])}{red(k['sume'], 'Za nezakonit lov. Ovo je opšti broj Uprave, tražite lovnu inspekciju.')}</ul>
 <h3>Više mrtvih labudova, pataka ili galebova</h3><p>Uzrok može biti i ptičji grip. Ne dirajte ih i ne puštajte pse blizu. Javite Upravi za veterinu ili najbližoj veterinarskoj stanici i zavodu. Ako ste pticu morali da dodirnete, dobro operite ruke sapunom.</p>
 <ul class="contacts">{red(k['veterina'])}</ul></section>
 
 <section id="kontakti"><h2>Svi kontakti</h2>
 <h3>Povređene i mrtve zaštićene ptice</h3>
 <ul class="contacts">{red(k['pzzp'], 'Teritorija Vojvodine. Zavod prima dojave, po potrebi izlazi na teren i prevozi pticu do prihvatilišta na Paliću.')}{red(k['zzps_bg'], 'Srbija van Vojvodine.')}{red(k['zzps_nis'], 'Srbija van Vojvodine. Zavod ne objavljuje podelu po okruzima, pa zovite bližu kancelariju, a ako se ne jave, onu drugu.')}{red(k['palic'])}</ul>
+<p>Za Kosovo i Metohiju nismo našli proveren broj službe koja preuzima povređene ptice. Tamo se prvo javite najbližem veterinaru.</p>
 <h3>Savet, prsten na nozi, ugrožavanje ptica</h3>
 <ul class="contacts">{red(k['dzpps_ns'])}{red(k['dzpps_bg'], 'Društvo navodi da je ovaj broj za članstvo, medije i volontere. Za pticu prvo zovite Novi Sad ili Niš.')}{red(k['dzpps_nis'])}</ul>
 <p>Društvo je udruženje građana i nema bolnicu za ptice. Povređene ptice preuzimaju zavodi. Ako ptica ima <b>prsten</b>, zapišite ili fotografišite oznaku i <a href="https://pticesrbije.rs/pronasli-ste-pticu-sa-prstenom/">javite je Društvu</a>. Tako se saznaje kuda ptice putuju i koliko žive.</p></section>

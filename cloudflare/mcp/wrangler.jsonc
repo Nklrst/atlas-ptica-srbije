@@ -1,0 +1,13 @@
+{
+  // MCP server za AI agente: pet upita samo za čitanje. Opis: docs/IZDANJE.md, „MCP server“.
+  // Odvojen je od sajta. Ako se potroši besplatnih 100.000 zahteva dnevno, sajt radi dalje.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "atlas-ptica-mcp",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Pitanja se ne beleže. To piše i na strani mcp.html.
+  "observability": { "enabled": false },
+  "routes": [{ "pattern": "mcp.atlasptica.org", "custom_domain": true }]
+}

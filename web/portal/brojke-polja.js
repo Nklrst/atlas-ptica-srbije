@@ -25,9 +25,30 @@
     { note: 'Ocene gnezdećih populacija u Crvenoj knjizi 2018, stanje do 2016.', about: risk,
       groups: named([['Regionalno iščezla', '#f7f1e0'], ['Kritično ugrožena', '#e8765a'], ['Ugrožena', '#e2954f'], ['Ranjiva', '#f4d895'], ['Skoro ugrožena', '#93d6cd'],
         ['Najmanja briga', '#3f9f97'], ['Nedovoljno podataka', '#7f9e95'], ['Ostale oznake', '#7f9e95']], risk) },
-    { note: 'Prosečna masa u celom arealu. BIRDBASE i AVONET.', about: b => (mass(b) ? gram(mass(b)) : 'Nema podatka'),
+    { note: 'U svakoj grupi polja idu od lakših ka težim. Prosečna masa u celom arealu, BIRDBASE i AVONET.', about: b => (mass(b) ? gram(mass(b)) : 'Nema podatka'),
+      order: mass,
       groups: [...MASS.map(([name, color, top], i) => [name, color, b => mass(b) > 0 && mass(b) < top && mass(b) >= (i ? MASS[i - 1][2] : 0)]), ['Nema podatka', '#7f9e95', b => !(mass(b) > 0)]] },
   ]
+  const edge = document.getElementById('krajnje')
+  // Bez ovoga bi posetilac prvo i poslednje polje čitao kao najlakšu i najtežu pticu, a nigde ne bi pisalo koje su.
+  function extremes() {
+    edge.hidden = !questions[mode].order
+    if (edge.hidden) return
+    const known = PTICE.filter(b => mass(b) > 0).sort((a, b) => mass(a) - mass(b))
+    const row = (label, b) => {
+      const p = document.createElement('span')
+      const a = document.createElement('a')
+      const name = document.createElement('span')
+      const value = document.createElement('span')
+      name.textContent = label
+      a.href = b.id + '.html'
+      a.textContent = b.name
+      value.textContent = gram(mass(b))
+      p.append(name, ' ', a, ' · ', value)
+      return p
+    }
+    edge.replaceChildren(row('Najlakša:', known[0]), row('Najteža:', known.at(-1)))
+  }
   let mode = 0
   const cells = PTICE.map((b, i) => {
     const a = document.createElement('a')
@@ -62,6 +83,8 @@
     let y = 0
     for (const [name, color, test] of questions[mode].groups) {
       const mine = cells.filter((_, i) => test(PTICE[i]))
+      const { order } = questions[mode]
+      if (order) mine.sort((a, b) => order(PTICE[a.dataset.i]) - order(PTICE[b.dataset.i]))
       if (!mine.length) continue
       const label = document.createElement('b')
       const title = document.createElement('span')
@@ -82,6 +105,7 @@
     mode = i
     buttons.forEach(x => x.setAttribute('aria-pressed', String(x === button)))
     line.textContent = questions[i].note
+    extremes()
     draw()
   }))
   function tell(e) {

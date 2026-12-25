@@ -16,7 +16,7 @@
   const fmt = n => n.toLocaleString('sr-Latn')
   const plural = (n, one, few, many) =>
     n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many
-  const MONTHS = 'januar februar mart april maj jun jul avgust septembar oktobar novembar decembar'.split(' ')
+  const MONTHS = 'Januar Februar Mart April Maj Jun Jul Avgust Septembar Oktobar Novembar Decembar'.split(' ')
   const LIMITS = [1, 10, 100, 1000]
   const LABELS = ['bez prijava', 'manje od 10', '10–99', '100–999', '1.000 i više']
   const level = n => LIMITS.filter(x => n >= x).length
@@ -26,11 +26,11 @@
   const at = (lon, lat) => [(lon - 18.6) * K, (46.3 - lat) * 100]
   const map = el('mapa')
   map.setAttribute('viewBox', '0 0 325 455')
-  const cells = NEZNANJE.polja.map(([id, lon, lat, share, name, side, n, species, hints]) => {
+  const cells = NEZNANJE.polja.map(([id, lon, lat, share, name, side, n, species, hints, lists]) => {
     const [x, y] = at(lon, lat + 0.25)
     const rect = svg('rect', { x: x + 0.6, y: y + 0.6, width: K / 3 - 1.2, height: 23.8, rx: 3 }, map)
     if (share < NEZNANJE.prag) rect.classList.add('edge')
-    const cell = { id, lon, lat, share, name, side, n, species, hints, rect, xy: id.split('-').map(Number) }
+    const cell = { id, lon, lat, share, name, side, n, species, hints, lists, rect, xy: id.split('-').map(Number) }
     rect.addEventListener('click', () => pick(cell))
     return cell
   })
@@ -68,7 +68,7 @@
     words.append(make('b', name), make('small', seen === near ? 'Ima je u svih ' + near + ' polja unaokolo' : 'Ima je u ' + seen + ' od ' + near + ' polja unaokolo'))
     if (months > 0) {
       const when = make('small', 'Ovde upisana:')
-      MONTHS.filter((_, i) => months >> i & 1).forEach((m, i) => when.append(i ? ', ' : ' ', make('span', m.slice(0, 3))))
+      MONTHS.filter((_, i) => months >> i & 1).forEach((m, i) => when.append(i ? ', ' : ' ', make('span', m.slice(0, 3).toLowerCase())))
       words.append(when)
     } else if (months) words.append(make('small', 'Ovde upisana samo na iNaturalistu'))
     if (habitat) words.append(make('small', habitat, { class: 'habitat' }))
@@ -90,7 +90,7 @@
     el('objasnjenje').textContent = !list
       ? 'Ni u okolnim poljima nema dovoljno prijava za poređenje. Ovde je svaka lista dragocena.'
       : !list.length
-        ? 'Sve vrste česte u okolini već su prijavljene ovde u ovom mesecu.'
+        ? 'Sve vrste koje bismo predložili već su prijavljene ovde u ovom mesecu.'
         : (cell.n[month] ? 'Prijave iznad pripadaju drugim vrstama. ' : '') + 'Vrste ispod nemaju nijednu prijavu odavde u ovom mesecu, a u bar polovini polja unaokolo ih ima.' +
           (cell.n[month] >= 1000 ? ' Ovo polje je dobro istraženo, pa su ovde možda zaista retke.' : '') +
           (cell.share < NEZNANJE.prag ? ' Samo manji deo ovog polja je u obuhvatu mape, pa je manja i šansa da ih ovde neko sretne.' : '')
@@ -104,11 +104,10 @@
     el('stanje').textContent = (n
       ? fmt(n) + ' ' + plural(n, 'prijava', 'prijave', 'prijava') + ' i ' + kinds + ' ' + plural(kinds, 'vrsta', 'vrste', 'vrsta') + ' u ovom mesecu, od 2000. do 2025.'
       : 'Nijedna prijava u ovom mesecu, od 2000. do 2025.')
-    // Godišnji prosek bi zavarao: većina prijava je iz poslednjih godina.
-    const trips = Math.round(n / 20)
-    el('prosek').textContent = n >= 1000 || !n ? '' : (n < 20 ? 'To je manje od jednog izleta sa 20 vrsta.'
-      : trips === 1 ? 'To je otprilike jedan izlet sa 20 vrsta.'
-        : 'To je otprilike ' + trips + ' izleta sa po 20 vrsta, za svih 26 godina.') + ' Jedan izlet sa 20 vrsta daje 20 prijava.'
+    // Jedna eBird lista je jedan obilazak, pa pokazuje trud bolje od broja prijava.
+    const trips = c.lists[month]
+    el('prosek').textContent = !n ? '' : trips === 1 ? 'Sve su sa jedne liste, dakle sa jednog obilaska za 26 godina.'
+      : 'Stižu sa ' + fmt(trips) + ' ' + plural(trips, 'eBird liste', 'eBird liste', 'eBird lista') + '. Jedna lista je jedan obilazak.'
     const top = Math.log10(Math.max(...c.n, 10) + 1)
     bars.forEach((b, i) => {
       b.style.setProperty('--h', (Math.log10(c.n[i] + 1) / top).toFixed(3))
@@ -128,9 +127,7 @@
       b.addEventListener('click', () => pick(x))
       return b
     }))
-    const lat = (c.lat + 0.125).toFixed(4)
-    const lon = (c.lon + 1 / 6).toFixed(4)
-    el('osm').href = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=11/' + lat + '/' + lon
+    el('granice-polja').setAttribute('href', 'mesta.html#polje-' + c.id)
   }
   function remember() {
     history.replaceState(null, '', '#polje-' + chosen.id + '-' + (month + 1))

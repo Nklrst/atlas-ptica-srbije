@@ -15,6 +15,7 @@
   // 885.283 postaje 885,283, a 12,5 postaje 12.5. DOI, verzije i datumi ostaju isti.
   const numbers = (s) =>
     s
+      .replace(/(?<![\d.,/])0,(\d{3,})(?![\d/]|[.,]\d)/g, '0.$1')
       .replace(/(?<![\d.,/])(\d{1,3}(?:\.\d{3})+|\d+)(,\d{1,2})?(?![\d/]|[.,]\d)/g, (all, whole, part) =>
         (/^0\./.test(whole) ? whole : whole.replaceAll('.', ',')) + (part ? '.' + part.slice(1) : ''),
       )
@@ -82,7 +83,7 @@
     function find(s, depth = 0) {
       const date = dated(s)
       if (date) return date
-      if (!LETTER.test(s) || UNIT.test(s)) return numbers(s)
+      if (!LETTER.test(s) || UNIT.test(s)) return exact.get(s) ?? numbers(s)
       if (!exact.has(s) && SAME.test(s)) return s
       const known = direct(s)
       if (known !== null || depth > 5) return known
@@ -113,6 +114,12 @@
       if (year) {
         const value = find(year[1], depth + 1)
         if (value !== null) return value + ' ' + year[2]
+      }
+      // Strelica prva, da zagrada sa godinom ispred nje ostane deo naziva.
+      const arrow = / ?↗$/.exec(s)?.[0]
+      if (arrow && arrow.length < s.length) {
+        const value = find(s.slice(0, -arrow.length), depth + 1)
+        if (value !== null) return value + arrow
       }
       const start = /^[\s·.,:;()„“”"→←↗↓×▾▶+−-]+/.exec(s)?.[0] ?? ''
       const end = /[\s·.,:;()„“”"→←↗↓×▾▶…–—%¹]+$/.exec(s)?.[0] ?? ''
@@ -153,9 +160,14 @@
   }
 
   const page = (href) =>
-    href.replace(/^(?!en-)([\w-]+\.html)(?=$|[?#])/, 'en-$1').replace(/^meseci\.csv$/, 'en-meseci.csv')
+    href.replace(/^(?!en-)([\w-]+\.html)(?=$|[?#])/, 'en-$1').replace(/^(?!en-)([\w-]+\.csv|izdanje\.json)$/, 'en-$1')
 
-  root.PREVOD = { translator, numbers, tidy, page }
+  // Strane na .rs su na srpskom, osim radova na engleskom i Ciconie, koja ima članke na oba jezika.
+  // Oznaku „(in Serbian)“ dodaje meni.css prema hreflang, a veza koja to već kaže ostaje kakva je.
+  const serbian = (href, text) =>
+    /^https?:\/\/[^/]+\.rs(\/|$)/.test(href) && !/ceon\.rs|\/KJS\/en\/|\/Ciconia_/.test(href) && !/Serbian/.test(text)
+
+  root.PREVOD = { translator, numbers, tidy, page, serbian }
   if (typeof document === 'undefined' || !root.RECNIK) return
 
   // ---------------------------------------------------------------- pregledač
@@ -186,6 +198,11 @@
     seen[name] = next
     if (next !== value) el.setAttribute(name, next)
   }
+  function mark(a) {
+    if (a.hasAttribute('data-jezik')) return
+    if (serbian(a.getAttribute('href'), a.textContent)) a.hreflang = 'sr'
+    else if (a.hreflang === 'sr') a.removeAttribute('hreflang')
+  }
   function walk(node) {
     if (node.nodeType === 3) return text(node)
     if (node.nodeType !== 1) return
@@ -196,13 +213,14 @@
     }
     const texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
     while (texts.nextNode()) text(texts.currentNode)
+    for (const a of [node.closest('a[href]'), ...node.querySelectorAll('a[href]')]) if (a) mark(a)
   }
   new MutationObserver((list) => {
     for (const m of list) {
       if (m.type === 'childList') m.addedNodes.forEach(walk)
       else if (m.type === 'characterData') text(m.target)
       else if ((m.attributeName !== 'href' && m.attributeName !== 'src') || (/^(A|IFRAME)$/.test(m.target.nodeName) && !m.target.hasAttribute('data-jezik')))
-        attribute(m.target, m.attributeName)
+        attribute(m.target, m.attributeName), m.attributeName === 'href' && mark(m.target)
     }
   }).observe(document.documentElement, {
     childList: true,

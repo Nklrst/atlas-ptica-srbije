@@ -40,3 +40,9 @@ Nazivi lokaliteta, IBA područja, oznake praćenih ptica i naslovi studija ostaj
 `node tests/prevod.mjs` iz foldera `web/` otvara engleske strane, prolazi kroz filtere, kartice, slojeve i tabele i pada ako nađe tekst bez prevoda. `--bez-globusa` preskače Globus kada nema mreže. Pokreni proveru kada dodaš tekst koji crta JavaScript, jer ga `--nedostaje` ne vidi.
 
 Vrednost filtera i `<option>` mora da ima svoj `value`. Bez njega bi pregledač vratio prevedeni natpis i filter ne bi radio.
+
+## Oznaka „(in Serbian)“
+
+Veze ka stranama na .rs dobijaju `hreflang="sr"`, a `meni.css` na engleskoj strani dodaje oznaku „(in Serbian)“. Pravilo i izuzeci su u funkciji `serbian` u `web/portal/prevod.js`. Ne upisivati oznaku ručno u nov prevod.
+
+Mali „jun“ i „jul“ su skraćenice („Jun“, „Jul“), a veliki „Jun“ i „Jul“ puni nazivi („June“, „July“).

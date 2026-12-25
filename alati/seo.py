@@ -39,9 +39,13 @@ def image_data(pic, base):
     obj = {'@type': 'ImageObject', 'contentUrl': f'{base}/{pic["putanja"]}',
            'license': pic['uslovi'], 'acquireLicensePage': pic['izvor']}
     if name := authorship(pic['autor']):
-        obj.update(creditText=name, copyrightNotice=name)
+        obj['creditText'] = name
+        # Kod CC0 autor se odrekao prava, pa se navodi samo ime.
+        free = pic['licenca'].startswith('CC0')
+        if not free:
+            obj['copyrightNotice'] = name
         # Bez „(c)“ je potpis ustanove, na primer muzeja.
-        if pic['autor'].startswith('(c) '):
+        if free or pic['autor'].startswith('(c) '):
             obj['creator'] = {'@type': 'Person', 'name': name}
     return obj
 

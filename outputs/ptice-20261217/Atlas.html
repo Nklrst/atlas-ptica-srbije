@@ -3,130 +3,119 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Atlas ptica Srbije · 2D mapa</title>
-    <link rel="stylesheet" href="atlas.css" />
-    <link rel="stylesheet" href="slojevi-spisak.css" />
+    <title>2D mapa · Atlas ptica Srbije</title>
+    <link rel="stylesheet" href="mapa-crtez.css" />
+    <link rel="stylesheet" href="mape.css" data-mapa="velika" />
+    <link rel="stylesheet" href="slojevi-spisak.css" data-mapa="velika" />
+    <link rel="stylesheet" href="atlas.css" data-mapa="velika" />
+    <link rel="stylesheet" href="mapa-profila.css" data-mapa="profil" disabled />
+    <script>
+      // Ista mapa stoji i u profilu ptice, bez leve kartice i sa svojim izgledom.
+      if (new URLSearchParams(location.search).has('profil')) {
+        document.documentElement.classList.add('embedded')
+        for (const sheet of document.querySelectorAll('[data-mapa]')) sheet.disabled = sheet.dataset.mapa !== 'profil'
+      }
+    </script>
   </head>
   <body>
-    <script>
-      if (new URLSearchParams(location.search).has('profil')) document.body.classList.add('embedded')
-    </script>
     <a class="skip" href="#canvas">Pređi na mapu</a>
-    <header>
-      <a class="brand" href="Ptice-Srbije.html"
-        ><svg
-          viewBox="0 0 46 33"
-          height="34"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linejoin="round"
-        >
-          <path
-            d="M2 3Q13 4 25 15L35 10L44 11L37 14Q30 26 18 24L4 30L13 20L2 3Z M13 20L24 20L10 10"
-          /></svg
-        >Atlas ptica Srbije</a
-      ><a class="crumb" href="Ptice-Srbije.html">Baza ptica</a
-      ><span class="crumb">Atlas rasprostranjenosti</span>
-      <div class="spacer"></div>
-      <a id="globe" class="crumb" href="Globus.html" style="display:inline">3D globus</a><button id="gps" hidden>⌁ &nbsp; GPS letovi</button><button id="about">O podacima</button>
-    </header>
-    <main>
-      <aside>
-        <div class="picker">
-          <div class="search">
-            <input
-              id="search"
-              type="search"
-              autocomplete="off"
-              aria-label="Pretraga vrsta"
-              aria-controls="browser"
-              placeholder="Pronađi pticu…"
-            />
-          </div>
-          <button id="browse" aria-expanded="false" aria-controls="browser" title="Spisak svih vrsta po grupama">
-            <span class="bars" aria-hidden="true"></span><span class="lbl">Spisak</span>
-          </button>
+    <main aria-label="2D mapa ptica Srbije">
+    <h1 class="sr-only">Atlas ptica Srbije · 2D mapa</h1>
+
+    <!-- Ptica: izbor, prethodna i sledeća. Isti raspored kao u Globus.html. -->
+    <section id="bird" class="glass" aria-label="Izabrana ptica">
+      <div id="scope" class="metrics" role="group" aria-label="Jedna ptica ili sve vrste">
+        <button id="one-view" aria-pressed="true">Jedna ptica</button>
+        <button id="rich-view" aria-pressed="false">Sve vrste zajedno</button>
+      </div>
+      <div class="head">
+        <button id="photo" title="Uvećaj fotografiju" aria-label="Uvećaj fotografiju"><img id="pic" alt="" /><span aria-hidden="true">⤢</span></button>
+        <button id="pick" aria-expanded="false" aria-controls="browser" title="Izaberi pticu">
+          <span><b id="name"></b><i id="latin"></i></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="steps">
+          <button id="prev" aria-label="Prethodna ptica" title="Prethodna ptica (←)">‹</button>
+          <button id="next" aria-label="Sledeća ptica" title="Sledeća ptica (→)">›</button>
+          <span id="where"></span>
         </div>
-        <div id="stepper" role="group" aria-label="Promena vrste">
-          <button id="prev" aria-label="Prethodna vrsta" title="Prethodna vrsta (←)">‹</button>
-          <button id="where" title="Otvori spisak ove grupe"></button>
-          <button id="next" aria-label="Sledeća vrsta" title="Sledeća vrsta (→)">›</button>
-        </div>
-        <div id="browser" hidden>
-          <div class="filters">
-            <label class="grp-select"
-              ><span>Grupa</span><select id="chips" aria-label="Grupa ptica"></select
-            ></label>
-            <label class="working"><input type="checkbox" id="working"> Uključi vrste za proveru</label>
-            <div id="kinds" role="group" aria-label="Samo vrste koje na mapi imaju"></div>
-          </div>
-          <div id="list" role="listbox" aria-label="Vrste"></div>
-        </div>
-        <div id="profile"></div>
-        <div class="descr" id="info" aria-live="polite"></div>
-        <div id="places"></div>
-        <a id="bird">Otvori profil u registru ↗</a>
-      </aside>
-      <section id="map" aria-label="Mapa Srbije sa sezonskim slojevima">
-        <div id="tabs" role="group" aria-label="Vrsta prikaza"></div>
-        <div id="timeline" role="group" aria-label="Period ili jedinka"></div>
-        <div id="sources" role="group" aria-label="Izvor prijava" hidden></div>
-        <div id="research" hidden>
-          <button id="coverage" aria-pressed="false">Pokrivenost</button>
-          <label>Uporedi <select id="compare" aria-label="Uporedi sa drugom vrstom"></select></label>
-        </div>
-        <div id="why" role="note" hidden></div>
-        <div id="viewport">
-          <div id="canvas" tabindex="0" role="group" aria-label="Mapa. Za zum koristi + i −, za pomeranje strelice."></div>
-          <div id="zoom">
-            <button id="home" title="Cela Srbija" aria-label="Cela Srbija">
-              <svg
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-              >
-                <path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15" />
-              </svg></button
-            ><button id="plus" aria-label="Približi">+</button
-            ><button id="minus" aria-label="Udalji">−</button
-            ><button id="names" aria-label="Nazivi oblasti" aria-pressed="true"><span class="aa">Aa</span></button
-            ><button id="expand" aria-label="Ceo ekran" title="Ceo ekran">
-              <svg
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-              >
-                <path d="M3 21L21 3M12 3H21V12M12 21H3V12" />
-              </svg></button
-            ><button id="layers" aria-label="Slojevi" title="Slojevi" aria-expanded="false" aria-controls="panel">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5" /></svg
-              ><span>Slojevi</span>
-            </button>
-          </div>
-          <section id="panel" hidden aria-label="Slojevi">
-            <button id="close-layers" class="close" aria-label="Zatvori slojeve">×</button>
-            <h3>Slojevi</h3>
-            <p>Uključi više slojeva odjednom i podesi koliko se svaki vidi.</p>
-            <div id="layer-list" class="ls"></div>
-            <button id="layers-reset" class="ls-reset" type="button">Vrati početne slojeve</button>
-          </section>
-          <div id="tooltip" hidden></div>
-          <section id="popup" hidden></section>
-          <div id="scale"></div>
-          <span id="credit">Natural Earth · GBIF</span>
-        </div>
-        <div id="legend" aria-live="polite"></div>
-      </section>
+      </div>
+      <a id="open-profile" href="Ptice-Srbije.html">Profil ptice: slike, glas i opis →</a>
+      <div id="ask">
+        <h2 id="question">Šta želiš da vidiš za ovu pticu?</h2>
+        <nav id="tabs" aria-labelledby="question"></nav>
+        <div id="ways" class="metrics" role="group" aria-label="Vrsta podataka o seobi" hidden></div>
+      </div>
+      <p id="oprez" hidden></p>
+    </section>
+
+    <section id="browser" class="glass" hidden aria-label="Spisak ptica">
+      <button id="close-list">Zatvori spisak ×</button>
+      <input id="search" type="search" autocomplete="off" placeholder="Pronađi pticu po imenu…" aria-label="Pretraga" />
+      <div class="filters">
+        <select id="group" aria-label="Grupa ptica"></select>
+        <label class="working"><input type="checkbox" id="working"> Prikaži i nepotvrđene i odbegle ptice</label>
+        <div id="kinds" role="group" aria-label="Ima na mapi"></div>
+      </div>
+      <div id="list" role="listbox" aria-label="Ptice"></div>
+    </section>
+
+    <!-- Šta je uključeno na mapi -->
+    <div id="top">
+      <div id="on-map" class="glass" role="group" aria-label="Uključeno na mapi"></div>
+      <div id="add-menu" class="glass" role="group" aria-label="Dodaj sloj" hidden></div>
+      <div id="seasons" class="glass" role="group" aria-label="Doba godine"></div>
+      <button id="back" hidden>← Nazad na Srbiju</button>
+    </div>
+
+    <!-- Izvor i boja polja u profilu. Na velikoj mapi ovi izbori su u kartici. -->
+    <div id="sources" hidden></div>
+    <div id="why" role="note" hidden></div>
+
+    <div id="viewport">
+      <div id="canvas" tabindex="0" role="group" aria-label="Mapa. Za zum koristi + i −, za pomeranje strelice."></div>
+      <!-- Detalji o kliknutom mestu -->
+      <section id="card" class="glass" hidden aria-live="polite"></section>
+      <!-- Osetljiva vrsta: mapa je prazna namerno -->
+      <p id="skriveno" role="note" hidden><b>Mesto je skriveno radi zaštite</b><span>Ova ptica je zabeležena u Srbiji. Ne pokazujemo gde, da je niko ne bi uznemiravao.</span></p>
+      <!-- Seobe i praćene ptice izlaze iz Srbije, pa ih ova mapa ne crta -->
+      <p id="na-globusu" role="note" hidden><b>Seobe izlaze van Srbije</b><a class="na-globus" href="Globus.html">Prikaži na globusu →</a></p>
+      <div id="tooltip" hidden></div>
+      <div id="tools" class="glass" role="group" aria-label="Upravljanje mapom">
+        <span id="views"><a id="globe" href="Globus.html" title="Ista ptica i isti prikaz na globusu">Globus</a><b>2D mapa</b></span>
+        <button id="layers" title="Slojevi" aria-label="Slojevi" aria-controls="panel" aria-expanded="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+          </svg><span>Slojevi</span>
+        </button>
+        <button id="homebtn" title="Cela Srbija" aria-label="Cela Srbija">⌂</button>
+        <button id="zin" aria-label="Približi">+</button>
+        <button id="zout" aria-label="Udalji">−</button>
+        <button id="names" title="Nazivi oblasti" aria-label="Nazivi oblasti" aria-pressed="true">Aa</button>
+        <button id="expand" title="Ceo ekran" aria-label="Ceo ekran">⤢</button>
+      </div>
+      <div id="scale" aria-hidden="true"></div>
+      <div id="credit"><span>Natural Earth · GBIF</span><button id="about">O podacima</button></div>
+    </div>
+    <section id="panel" class="glass" hidden aria-label="Slojevi">
+      <button id="close-layers" aria-label="Zatvori slojeve">×</button>
+      <h4>Slojevi</h4>
+      <p>Uključi dodatne slojeve i podesi koliko se svaki vidi.</p>
+      <p id="status-note" hidden>Ocena boji celu Srbiju, pa se podaci o ptici ne crtaju preko nje.</p>
+      <div id="layer-list" class="ls"></div>
+      <button id="layers-reset" class="ls-reset" type="button">Vrati početne slojeve</button>
+    </section>
+
+    <!-- Objašnjenje i legenda -->
+    <section id="legend" class="glass" tabindex="-1" aria-live="polite" aria-label="Opis mape i legenda"></section>
     </main>
+    <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Fotografija ptice">
+      <figure>
+        <img id="bigpic" alt="" />
+        <figcaption><b id="bigname"></b> <i id="biglatin"></i><small id="bigcredit"></small></figcaption>
+      </figure>
+      <button id="lbclose" aria-label="Zatvori">✕</button>
+    </div>
     <dialog id="modal">
       <button class="close" aria-label="Zatvori">×</button>
       <section id="content"></section>
@@ -135,6 +124,9 @@
     <script src="atlas-spisak.js"></script>
     <script src="iba.js"></script>
     <script src="slojevi-spisak.js"></script>
+    <script src="seobe.js"></script>
+    <script src="status-vrsta.js"></script>
+    <script src="kartica.js"></script>
     <script src="atlas.js"></script>
   </body>
 </html>
