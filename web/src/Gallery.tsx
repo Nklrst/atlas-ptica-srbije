@@ -14,6 +14,12 @@ const original = (pic) => pic.url.replace('/large.', '/original.')
 export function PhotoCredit({ pic }) {
   return (
     <>
+      {pic.izgled && (
+        <>
+          <b>{pic.izgled}</b>
+          {' · '}
+        </>
+      )}
       <a className="source-link" href={pic.izvor} target="_blank" rel="noreferrer">
         {pic.autor
           .replace('(c)', '©')

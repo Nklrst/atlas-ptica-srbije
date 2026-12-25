@@ -16,6 +16,10 @@ MANIFEST = PODACI/'prava/galerije.json'
 # Zemlja i datum nalaza sa iNaturalista. Napomena upozorava kad ptica ne izgleda kao odrasla ptica u Srbiji.
 # Za nalaze sa naših prostora „polozaj“ kaže da li iNaturalist skriva tačno mesto (polje obscured).
 TAKEN = PODACI/'prava/snimljeno.csv'
+# Kolona „izgled“: šta se na slici vidi. Prazno znači da se ne razaznaje ili da nije pregledano.
+LOOKS = {'', 'mužjak', 'ženka', 'ženka ili mlada ptica', 'mužjak i ženka', 'ženka sa mladima',
+         'mlada ptica', 'mlade ptice', 'odrasla i mlada ptica', 'odrasle ptice sa mladima',
+         'letnji izgled', 'zimski izgled', 'mužjak, letnji izgled'}
 CACHE = RAD/'izbor'
 MNHN = 'MNHN-ZO-2012-171_Numenius_tenuirostris_Vieillot,_1817_Holotype_2.jpg'
 MNHN_SHA = '7547cc9a08ccf45c1a479c81292702e64bcc41f77e638a5e5d19c163bfc0aca3'
@@ -151,7 +155,8 @@ def attach(birds):
             require(place and place['nalaz']==photo['nalaz'],(pid,fid,'zemlja snimka'))
             # Potpis CC0 slike sa API-ja je „no rights reserved“, bez imena. Ime posmatrača je u spisku.
             require((photo['autor']=='no rights reserved')==bool(place['autor']),(pid,fid,'ime autora'))
-            gallery.append(dict(photo,minijatura=path,**{k:place[k] for k in ('drzava','napomena','autor') if place[k]}))
+            require(place['izgled'] in LOOKS,(pid,fid,'nepoznat izgled'))
+            gallery.append(dict(photo,minijatura=path,**{k:place[k] for k in ('drzava','izgled','napomena','autor') if place[k]}))
         # Muzejski holotip ima dva snimka istog primerka. Za iNaturalist tražimo
         # barem dva različita ID-ja nalaza i kad zadržavamo različite uglove sa jednog.
         require(pid=='PS-0090' or len({p['nalaz'] for p in gallery})>=2,(pid,'samo jedan nalaz'))

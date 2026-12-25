@@ -7,6 +7,11 @@ Stav sajta je samo u odeljku #stav. Ostatak strane su činjenice sa izvorom.
 """
 from doprinesi import link
 
+try:
+    from stav_autora import BOX
+except ModuleNotFoundError:
+    BOX = ''  # Taj okvir postoji samo na živom sajtu. Strana je bez njega potpuna.
+
 YEAR = 2025
 # Broj živine 1. decembra, u hiljadama. Zbir se od ukupnog broja razlikuje za 1 zbog zaokruživanja.
 COUNT = (('Kokoške koje se ne gaje za meso, najviše nosilje', 8343), ('Brojleri, pilići za meso', 5830), ('Patke', 88), ('Ćurke', 66), ('Guske', 40), ('Ostala živina', 143))
@@ -25,6 +30,8 @@ RULES = 'https://www.tehnologijahrane.com/pravilnik/pravilnik-o-uslovima-za-dobr
 MINDS = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5306232/'
 WILD = 'https://digitalcommons.usf.edu/cgi/viewcontent.cgi?article=22714&context=auk'
 EURING = 'https://euring.org/node/1946'
+CULL = 'https://www.europarl.europa.eu/RegData/etudes/ATAG/2022/739246/EPRS_ATA(2022)739246_EN.pdf'
+KILL_RULES = 'https://www.tehnologijahrane.com/pravilnik/pravilnik-o-uslovima-i-sredstvima-za-lisavanje-zivotinja-zivota'
 AGE = 'https://vetmed.illinois.edu/pet-health-columns/care-feeding-backyard-chickens/'
 
 PHOTOS = {
@@ -100,7 +107,12 @@ def body():
 <h3>A divlje kokoške?</h3>
 <p>Domaća kokoška potiče od crvene džunglovke. Koliko ona živi u prirodi u Aziji nismo našli ni u jednom istraživanju. Najbliži podatak je iz jata koje se slobodno kretalo po zoološkom vrtu u San Dijegu, gde su ga lovile lisice, mačke i jastrebovi. Praćenih 28 kokoški živelo je u proseku dve do tri godine. Taj prosek ne važi za svako izleženo pile, jer je od 511 jaja samo oko 11% dalo pile koje se osamostalilo. {link(WILD, 'Collias i sar. 1994')}</p>
 <p>Ovaj broj ne treba porediti sa brojevima iznad. Osam godina je najviše što izvor navodi uz dobru negu, a ovo je prosek ptica izloženih grabljivicama. Nosilje se na kraju proizvodnje šalju na klanje, pa njihov vek ne pokazuje koliko bi mogle da žive.</p>
-<div class="aha"><h3>Petlići rase koja nosi jaja</h3><p>Oko polovine izleženih pilića su mužjaci. Oni ne nose jaja, a rastu sporo, pa se ne isplati gajiti ih za meso. EFSA navodi da su donedavno ubijani u inkubatorskoj stanici. Austrija, Francuska, Nemačka i Luksemburg su to zabranili. {link(LAYERS, 'EFSA 2023, nosilje')}</p></div></section>
+<div class="aha"><h3>Petlići rase koja nosi jaja</h3>
+<p>Oko polovine izleženih pilića su mužjaci. Oni ne nose jaja, a rastu sporo, pa se ne isplati gajiti ih za meso. {link(LAYERS, 'EFSA 2023, nosilje')} Zato ih većinom ubijaju u inkubatorskim stanicama, nekoliko sati posle izleganja, čim ih odvoje po polu. Koriste se dva načina: pilići se živi samelju u mašini ili se ubiju gasom. {link(CULL, 'Evropski parlament, 2022')}</p>
+<p>Pravilnik u Srbiji dozvoljava oba: mašinu „sa brzorotirajućim oštricama“ i ugljen-dioksid. Te piliće naziva viškom iz proizvodnje. {link(KILL_RULES, 'Pravilnik, „Sl. glasnik RS“ 14/2010, članovi 17 do 19')}</p>
+<p>Smrt u mašini treba da bude trenutna. EFSA upozorava da nije kad se oštrice okreću presporo ili kad se ubaci previše pilića odjednom. {link('https://pmc.ncbi.nlm.nih.gov/articles/PMC7008794/', 'EFSA 2019')}</p>
+<p>U Evropskoj uniji se tako ubije oko 240 miliona petlića godišnje. Evropska komisija je u decembru 2026. predložila zabranu, uz prelazni rok od pet godina. {link('https://www.agriland.ie/farming-news/eu-proposes-ban-on-poultry-cages-and-killing-of-day-old-chicks/', 'Agriland, 2026')} Zabrana već važi u Austriji, Francuskoj, Nemačkoj i Luksemburgu, u nekima uz izuzetke, a u Italiji počinje 2027. {link('https://ourworldindata.org/grapher/banning-of-chick-culling', 'Our World in Data, 2026')}</p></div>
+{BOX}</section>
 
 <section id="ko-su"><h2>Ko su one</h2>
 <div class="dom-birds">
@@ -133,11 +145,11 @@ def body():
 
 <section id="ne-znamo"><h2>Šta nismo našli</h2>
 <ul class="rules"><li>Koliko nosilja u Srbiji živi u kavezima, a koliko u drugim uslovima.</li>
-<li>Koliko se petlića ubije posle izleganja. Zavod za statistiku vodi broj izleženih petlića odvojenih po polu, ali je u podacima koje smo pogledali (jul, avgust i septembar 2026) označen kao poverljiv. {link(RZS.format('13020201050102'), 'RZS, izleženi pilići')}</li></ul>
+<li>Koliko se petlića u Srbiji ubije posle izleganja i na koji način. Zavod za statistiku vodi broj izleženih petlića odvojenih po polu, ali je u podacima koje smo pogledali (jul, avgust i septembar 2026) označen kao poverljiv. {link(RZS.format('13020201050102'), 'RZS, izleženi pilići')}</li></ul>
 <p>Ako znate za objavljen izvor, {link('kontakt.html', 'pišite nam')}.</p></section>
 
 <section id="stav"><h2>Naš stav</h2>
-<p class="dom-stand">Smatramo da ptica nije manje vredna zato što je domaća i da ne treba da je uzgajamo i ubijamo kad možemo da živimo i bez toga.</p>
+<p class="dom-stand">Smatramo da ptica nije manje vredna zato što je domaća.</p>
 <p>Ovo je stav, a ne podatak. Brojevi i izvori iznad važe i ako mislite drugačije.</p>
 <h3>Šta možete da uradite</h3>
 <ul class="rules"><li><b>Zamenite meso i jaja biljnom hranom</b>, potpuno ili za početak u nekoliko obroka. Američka Akademija za ishranu i dijetetiku navodi da dobro isplanirana veganska ishrana odraslima može da obezbedi sve što im treba. {link('https://www.eatrightpro.org/news-center/research-briefs/new-position-paper-on-vegetarian-and-vegan-diets', 'Stav Akademije, 2025')} Uz nju je potreban {link('https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/', 'vitamin B12')}, iz obogaćene hrane ili dodatka. Za decu, trudnice i bolesne pitajte lekara.</li>

@@ -138,7 +138,8 @@ def link(url, text):
 def credit(pic):
     author=pic['autor'].split(', some rights')[0].replace('no rights reserved','Bez zadržanih prava')
     place = ''.join(f' · {escape(x)}' for x in (pic.get('drzava'), pic.get('napomena')) if x)
-    return link(pic['izvor'], author) + place + ' · ' + link(pic['uslovi'], pic['licenca']) + ' · prilagođeno za veb'
+    look = f'<b>{escape(pic["izgled"])}</b> · ' if pic.get('izgled') else ''
+    return look + link(pic['izvor'], author) + place + ' · ' + link(pic['uslovi'], pic['licenca']) + ' · prilagođeno za veb'
 
 
 def photos(birds, dst):
@@ -455,7 +456,8 @@ def gallery(b):
     """Sve fotografije vrste u jednom bloku, a autori u jednom spisku ispod.
 
     Širine prate odnos stranica, pa su slike u redu iste visine i ne seku se. Uz uspravnu naslovnu
-    ostale idu u stubac sa desne strane. Raspored je u web/portal/portal.css.
+    ostale idu u stubac sa desne strane. Preko tri ostale dele se u redove, da oznaka izgleda ostane
+    čitljiva na telefonu. Raspored je u web/portal/portal.css.
     """
     pics = b['galerija']
     ratio = [p['sirina_px'] / p['visina_px'] for p in pics]
@@ -466,16 +468,20 @@ def gallery(b):
         extra = f'alt="{name}" style="view-transition-name:{b["id"]}"' if i == 0 else f'loading="lazy" alt="{name} · kadar {i+1}"'
         # Velika datoteka sa iNaturalista stoji uz umanjenu, pod istom adresom.
         full = escape(p['url'].replace('/large.', '/original.'))
+        look = f'<span>{escape(p["izgled"])}</span>' if p.get('izgled') else ''
         return (f'<a class="uvecaj" href="{p["putanja"]}" data-original="{full}" style="--r:{ratio[i]:.3f}">'
-                f'<img src="{p["putanja"]}" width="{p["sirina_px"]}" height="{p["visina_px"]}" {extra}></a>')
+                f'<img src="{p["putanja"]}" width="{p["sirina_px"]}" height="{p["visina_px"]}" {extra}>{look}</a>')
 
     rest, kind, total = '', '', ratio[0]
     if len(pics) > 1:
-        rest = '<div class="ostale">' + ''.join(shot(i) for i in range(1, len(pics))) + '</div>'
-        if ratio[0] < 1.15:
-            kind, total = ' uspravna', 1 / sum(1 / r for r in ratio[1:])
-        else:
-            kind, total = ' par' if len(pics) == 2 else '', sum(ratio[1:])
+        first = len(pics) if len(pics) < 5 else 1 + len(pics) // 2
+        tall = ratio[0] < 1.15
+        rest = '<div class="ostale">' + ''.join(shot(i) for i in range(1, first)) + '</div>'
+        if first < len(pics):
+            rest += (f'<div class="ostale red" style="--s:{sum(ratio[first:]):.3f}">'
+                     + ''.join(shot(i) for i in range(first, len(pics))) + '</div>')
+        kind = ' uspravna' if tall else ' par' if len(pics) == 2 else ''
+        total = 1 / sum(1 / r for r in ratio[1:first]) if tall else sum(ratio[1:first])
     credits = ''.join(f'<li>{credit(p)}</li>' for p in pics)
     return (f'<figure class="galerija{kind}" style="--r:{ratio[0]:.3f};--s:{total:.3f}">{shot(0)}{rest}'
             f'<figcaption><ol>{credits}</ol>{hidden(b, "foto")}</figcaption></figure>')
