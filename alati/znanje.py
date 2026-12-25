@@ -28,7 +28,7 @@ VULTURES = ('b6ce735c-bb9c-4026-a317-0e985cf088df', '882161ab-5a7a-4206-b757-3f3
 FEW = 100                 # urednički prag za „malo prijava“
 RARE = 100                # urednički prag za „malobrojna“: gornja granica procene parova
 GRADES = (('r', 'redovno'), ('r i nr', 'različito'), ('nr', 'neredovno'), ('m', 'moguće'))
-MERGED = ('PS-0342', 'PS-0343')  # GBIF ih spaja, nula nije podatak (portal_ebird.keys)
+MERGED = ('PS-0343',)  # GBIF ih spaja, nula nije podatak (portal_ebird.keys)
 MIN_SHARE = .5            # rubna polja se ne rangiraju
 FIELDS = ['eventID', 'eventDate', 'eventTime', 'samplingProtocol', 'samplingEffort', 'sampleSizeValue',
           'sampleSizeUnit', 'decimalLatitude', 'decimalLongitude', 'geodeticDatum',

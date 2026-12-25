@@ -38,8 +38,8 @@ def check(condition, key):
 def keys():
     lookup = json.loads((GEO/'gbif-kljucevi.json').read_text(encoding='utf8'))
     # GBIF spaja podvrstu sa širim taksonom. Nema dokaza za preraspodelu
-    # u agregatima po speciesKey. Obe isključiti iz ovih posebnih poređenja.
-    return {k:str(v) for k,v in lookup.items() if v and k not in ('PS-0342','PS-0343')}
+    # u agregatima po speciesKey. Isključiti je iz ovih posebnih poređenja.
+    return {k:str(v) for k,v in lookup.items() if v and k != 'PS-0343'}
 
 
 def load_grid(geo):

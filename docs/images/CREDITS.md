@@ -4,17 +4,23 @@ The banner and the kingfisher mark were made for this project and are not covere
 
 The screenshots show photographs by the people below, all under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), scaled and cropped.
 
+“home” covers `home.jpg` and `home-dark.jpg`, the light and the dark version of the same page.
+
 | Species | Author | Source | Seen in |
 |---|---|---|---|
 | Common Kingfisher, *Alcedo atthis* | Alexis Lours | [iNaturalist](https://www.inaturalist.org/photos/163772236) | home |
 | Barn Swallow, *Hirundo rustica* | Sergey Khm | [iNaturalist](https://www.inaturalist.org/photos/657348411) | home |
 | Common Crane, *Grus grus* | carabus123 | [iNaturalist](https://www.inaturalist.org/photos/114280212) | home |
-| Great Crested Grebe, *Podiceps cristatus* | Diego González Dopico | [iNaturalist](https://www.inaturalist.org/photos/488841127) | home |
+| Great Crested Grebe, *Podiceps cristatus* | Donald Davesne | [iNaturalist](https://www.inaturalist.org/photos/115121110) | home |
 | White Stork, *Ciconia ciconia* | Jean Jacques Godon | [iNaturalist](https://www.inaturalist.org/photos/257001319) | home, profile, globe |
-| Bearded Vulture, *Gypaetus barbatus* | Настя Бухвалова | [iNaturalist](https://www.inaturalist.org/photos/768501713) | birds |
-| Black Kite, *Milvus migrans* | Stanislav Murashkin | [iNaturalist](https://www.inaturalist.org/photos/266311137) | birds |
-| Bonelli's Eagle, *Aquila fasciata* | Aditya Rao | [iNaturalist](https://www.inaturalist.org/photos/552151504) | birds |
-| Booted Eagle, *Hieraaetus pennatus* | Vsevolod Rudyi | [iNaturalist](https://www.inaturalist.org/photos/249356222) | birds |
+| White Stork, *Ciconia ciconia* | SteveM4560 | [iNaturalist](https://www.inaturalist.org/photos/357982838) | profile |
+| White Stork, *Ciconia ciconia* | SteveM4560 | [iNaturalist](https://www.inaturalist.org/photos/263877490) | profile |
+| Eurasian Blue Tit, *Cyanistes caeruleus* | Paolo Zucca | [iNaturalist](https://www.inaturalist.org/photos/13710842) | identify |
+| House Sparrow, *Passer domesticus* | Reni | [iNaturalist](https://www.inaturalist.org/photos/652234163) | identify |
+| Common Blackbird, *Turdus merula* | Codrin Bucur | [iNaturalist](https://www.inaturalist.org/photos/186757278) | identify |
+| Rock Dove, *Columba livia* | morbiddread | [iNaturalist](https://www.inaturalist.org/photos/653212673) | identify |
+| Hooded Crow, *Corvus cornix* | Matthew Blissett | [iNaturalist](https://www.inaturalist.org/photos/53919344) | identify |
+| Grey Heron, *Ardea cinerea* | Alex Press | [iNaturalist](https://www.inaturalist.org/photos/419239879) | identify |
 
 Base map on the globe: rendering © [EOX](https://maps.eox.at/), data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and others, Natural Earth.
 

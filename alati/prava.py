@@ -93,7 +93,7 @@ def fotografije():
     rows = indeks(PODACI / 'fotografije.csv')
     meta = indeks(PRAVA / 'inat.csv')
     zahtev(set(rows) == set(indeks(PODACI / 'vrste.csv')) == set(meta) | {'PS-0090'}
-           and len(rows) == 413 and 'PS-0090' not in meta, 'Obuhvat fotografija')
+           and len(rows) == 410 and 'PS-0090' not in meta, 'Obuhvat fotografija')
     for k, r in rows.items():
         proveri_foto(r, meta.get(k))
     return rows

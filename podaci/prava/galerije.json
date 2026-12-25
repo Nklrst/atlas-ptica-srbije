@@ -1990,12 +1990,6 @@
    "21170351",
    "101438505"
   ],
-  "PS-0201": [
-   "162975525",
-   "0",
-   "627861540",
-   "628676954"
-  ],
   "PS-0203": [
    "0",
    "317323923",
@@ -2017,11 +2011,6 @@
    "0",
    "326996465"
   ],
-  "PS-0299": [
-   "252411883",
-   "0",
-   "527601651"
-  ],
   "PS-0316": [
    "0",
    "22505387",
@@ -2033,12 +2022,6 @@
    "83803657",
    "478976791",
    "610445386"
-  ],
-  "PS-0342": [
-   "65648114",
-   "0",
-   "64425003",
-   "133367926"
   ],
   "PS-0356": [
    "0",
@@ -15632,60 +15615,6 @@
    "sha256_izvora": "9fe5648e7411921a588ce2c3466b61c5c44691320c7756b795529c0c5e04e708",
    "putanja": "fotografije/galerija/101438505.webp"
   },
-  "627861540": {
-   "id": "PS-0201",
-   "takson": "Tyto javanica",
-   "foto": "627861540",
-   "autor": "(c) Forest Botial-Jarvis, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/627861540",
-   "nalaz": "https://www.inaturalist.org/observations/344599110",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/627861540/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 723,
-   "sha256": "2850d70e04782a11b96a45d51b7d9fea43110c509dc453880b19c00787ea32a3",
-   "sha256_izvora": "3dc4cdf35d608bd549f890ac028baab718463ba4f0b2657765f43998fb75000a",
-   "putanja": "fotografije/galerija/627861540.webp"
-  },
-  "162975525": {
-   "id": "PS-0201",
-   "takson": "Tyto javanica",
-   "foto": "162975525",
-   "autor": "(c) Rolf Lawrenz, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/162975525",
-   "nalaz": "https://www.inaturalist.org/observations/97945816",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162975525/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 684,
-   "sha256": "d12f826d046438dcfa60dd64bb296d4b77d8aa89c4c99eaf685243435c0d2075",
-   "sha256_izvora": "8a9e7201f4cef88f6962084ee2a101a199324e3c9be82fb6365789194203e4fa",
-   "putanja": "fotografije/galerija/162975525.webp"
-  },
-  "628676954": {
-   "id": "PS-0201",
-   "takson": "Tyto javanica",
-   "foto": "628676954",
-   "autor": "(c) Zac Peterson, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/628676954",
-   "nalaz": "https://www.inaturalist.org/observations/345010933",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/628676954/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "d7c5958d6ea0074f5a79bed146b6273dc0f8574b36dd9f95759ea4605924969b",
-   "sha256_izvora": "30e5e281ec7a8ce229a686b18d4ede363e572f68d2079aa8abb90a430630f836",
-   "putanja": "fotografije/galerija/628676954.webp"
-  },
   "317323923": {
    "id": "PS-0203",
    "takson": "Bubo scandiacus",
@@ -15848,42 +15777,6 @@
    "sha256_izvora": "c1554da94fbb1aeae2ee9682c983bc783343ac93c0872cec9b7b9fa57aeb0c81",
    "putanja": "fotografije/galerija/326996465.webp"
   },
-  "252411883": {
-   "id": "PS-0299",
-   "takson": "Curruca hortensis",
-   "foto": "252411883",
-   "autor": "(c) Mourad Harzallah, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/252411883",
-   "nalaz": "https://www.inaturalist.org/observations/146771319",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/252411883/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "728e727f3e3cd44bad41db6b08c06698943a3a7d44e97c0d7179a6f3d60a0a0e",
-   "sha256_izvora": "c0786ca77119c415c22ad5bb2d30772401516906f39aed949b999f83f8b05da7",
-   "putanja": "fotografije/galerija/252411883.webp"
-  },
-  "527601651": {
-   "id": "PS-0299",
-   "takson": "Curruca hortensis",
-   "foto": "527601651",
-   "autor": "(c) Michael Bakker Paiva, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/527601651",
-   "nalaz": "https://www.inaturalist.org/observations/293148234",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/527601651/large.jpg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 768,
-   "sha256": "f057dd1dc67265e378c3e5cab59c3dea941e467a649cfa74cf9f181e3ce86f54",
-   "sha256_izvora": "cf74033cef65b90e2878e5a2ff7f7c5415481a8c13778e173255088063cb1993",
-   "putanja": "fotografije/galerija/527601651.webp"
-  },
   "22505387": {
    "id": "PS-0316",
    "takson": "Acridotheres tristis",
@@ -15991,60 +15884,6 @@
    "sha256": "21a00cb23767d7c00d2d305782addae85d4e89cd20ff29f4aca472aafa0e65aa",
    "sha256_izvora": "fa3da7705fe4f6d12dd4c4a35ce7871b3f3596d0f23b775674827f8528cf3f07",
    "putanja": "fotografije/galerija/610445386.webp"
-  },
-  "64425003": {
-   "id": "PS-0342",
-   "takson": "Oenanthe hispanica",
-   "foto": "64425003",
-   "autor": "(c) Karim Haddad, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/64425003",
-   "nalaz": "https://www.inaturalist.org/observations/40644044",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64425003/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 768,
-   "sha256": "78b4bc29a44b85912579403204c5bc0c038eca6fc6a3f3e9210e3f452a3675e1",
-   "sha256_izvora": "f7dea9dcf865cd337e0c432ebfc9e465300d6eb93adef37468b46a9d9fa57a73",
-   "putanja": "fotografije/galerija/64425003.webp"
-  },
-  "65648114": {
-   "id": "PS-0342",
-   "takson": "Oenanthe hispanica",
-   "foto": "65648114",
-   "autor": "(c) Mourad Harzallah, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/65648114",
-   "nalaz": "https://www.inaturalist.org/observations/41385216",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65648114/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 769,
-   "sha256": "c7fc5bd220412e344ed24ea94e587a7f9f672f98a237bac6a24e76f35ad1dac6",
-   "sha256_izvora": "4556300fc4133c82b15612b8571ef78c29d0b9b756ea0f3aa78f5ad7bfc0eedc",
-   "putanja": "fotografije/galerija/65648114.webp"
-  },
-  "133367926": {
-   "id": "PS-0342",
-   "takson": "Oenanthe hispanica",
-   "foto": "133367926",
-   "autor": "(c) bigayon, some rights reserved (CC BY)",
-   "licenca": "CC BY 4.0",
-   "uslovi": "https://creativecommons.org/licenses/by/4.0/",
-   "izvor": "https://www.inaturalist.org/photos/133367926",
-   "nalaz": "https://www.inaturalist.org/observations/81319506",
-   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/133367926/large.jpeg",
-   "datum": "2026-12-21",
-   "ocena": "research",
-   "sirina_px": 1024,
-   "visina_px": 683,
-   "sha256": "5835340f0825254b7765cd53145d1a2e6394e1f5808c32a584df23108e13eca2",
-   "sha256_izvora": "4d3314b3fce5c02a383d788808e077726f4a457bd7fba72f636117abe85444b6",
-   "putanja": "fotografije/galerija/133367926.webp"
   },
   "229496259": {
    "id": "PS-0356",

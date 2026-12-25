@@ -44,7 +44,7 @@ def matcher():
     with (PODACI/'vrste.csv').open(encoding='utf-8-sig') as f:
         names = {r['naziv_lat'].lower(): r['id'] for r in csv.DictReader(f)}
     keys = json.loads((GEO/'gbif-kljucevi.json').read_text('utf8'))
-    by_key = {str(v): k for k, v in keys.items() if v and k not in ('PS-0342', 'PS-0343')}
+    by_key = {str(v): k for k, v in keys.items() if v and k != 'PS-0343'}
 
     def match(r):
         words = r['naziv'].split()

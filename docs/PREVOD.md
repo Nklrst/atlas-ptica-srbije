@@ -31,7 +31,7 @@ Profili i ostale strane bez podataka koje crta JavaScript ne učitavaju rečnik.
 
 ## Nazivi ptica
 
-`podaci/prevod/imena.csv` ima engleski naziv za svih 413 profila, prema BIRDBASE v2025.1 (CC BY 4.0), uz ručno sređene crtice i četiri strnadice. Pretraga na engleskoj strani nalazi i srpski naziv i engleski naziv iz knjige Šćiban i sar. 2015.
+`podaci/prevod/imena.csv` ima engleski naziv za svih 410 profila, prema BIRDBASE v2025.1 (CC BY 4.0), uz ručno sređene crtice i četiri strnadice. Pretraga na engleskoj strani nalazi i srpski naziv i engleski naziv iz knjige Šćiban i sar. 2015.
 
 Nazivi lokaliteta, IBA područja, oznake praćenih ptica i naslovi studija ostaju isti ako u rečniku nema prevoda.
 
