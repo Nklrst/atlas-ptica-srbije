@@ -80,7 +80,7 @@ def load(rows, groups, protected, second):
     check(seasons, source['polja'], read_extra(), source['dopuna'])
     names = {v: k for k, v in keys().items()}
     known = {r['id'] for r in rows}
-    totals, counts = {}, {}
+    totals, counts, kinds = {}, {}, {}
     for name, record in source['polja'].items():
         cell, month = name.rsplit('-', 1)
         at = (cell, int(month) - 1)
@@ -88,6 +88,7 @@ def load(rows, groups, protected, second):
         found = Counter({names[k]: n for k, n in record['species'].items() if k in names})
         found.update(source['dopuna'].get(name, {}))
         counts[at] = {k: n for k, n in found.items() if k in known}
+        kinds[at] = len(counts[at]) + record.get('skriveno', (0, 0))[0]
     cells = sorted({c for c, _ in totals})
     hush = quiet(rows, groups, protected)
     allowed = known - hush
@@ -115,7 +116,7 @@ def load(rows, groups, protected, second):
             hints[cell, m] = [(pid, seen[pid], len(near), share[pid], first) for pid in picks]
     inat = {(cell, pid) for cell, _, pid in seen_there}
     lists = {(c, m): read['polja'][f'{c}-{m + 1}'] for read in [read_lists()] for c in cells for m in range(12)}
-    return dict(lists=lists, inat=inat, cells=cells, totals=totals, counts=counts, hints=hints, allowed=allowed, quiet=hush, date=source['preuzeto'][:10])
+    return dict(lists=lists, inat=inat, cells=cells, totals=totals, counts=counts, kinds=kinds, hints=hints, allowed=allowed, quiet=hush, date=source['preuzeto'][:10])
 
 
 def elsewhen(data, cell, pid):
@@ -450,7 +451,7 @@ def build(dst, data, birds, outline, version, shell):
         f = data['fields'][c]
         hints = [None if lists[c, m] is None else [[index[p], *rest] for p, *rest in lists[c, m]] for m in range(12)]
         fields.append([c, round(f['lon'], 4), f['lat'], f['udeo'], *data['near'][c],
-                       [data['totals'][c, m] for m in range(12)], [len(data['counts'][c, m]) for m in range(12)], hints, [data['lists'][c, m] for m in range(12)]])
+                       [data['totals'][c, m] for m in range(12)], [data['kinds'][c, m] for m in range(12)], hints, [data['lists'][c, m] for m in range(12)]])
     payload = dict(okvir=outline, prag=MIN_SHARE, polja=fields,
                    vrste=[[pid, names[pid], habitat[pid], thumbs[pid]] for pid in used])
     text = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
@@ -477,4 +478,4 @@ def build(dst, data, birds, outline, version, shell):
             p = data['fields'][c]
             for m in range(12):
                 out.writerow([c, ' '.join(data['near'][c]).strip(), round(p['lon'], 4), p['lat'], round(p['lon'] + 1 / 3, 4), p['lat'] + .25,
-                              p['udeo'], m + 1, data['totals'][c, m], len(data['counts'][c, m]), data['lists'][c, m], version])
+                              p['udeo'], m + 1, data['totals'][c, m], data['kinds'][c, m], data['lists'][c, m], version])

@@ -129,9 +129,12 @@ td .inat{display:block;color:var(--t-blue,#1f568c);font-weight:600}td small.inat
 .uspravna .ostale.red{flex:1 1 100%}
 .uspravna .ostale:not(.red){flex:calc(var(--s)*100) 1 0;min-width:0;flex-direction:column;contain:size}
 .uspravna .ostale:not(.red) a.uvecaj{flex:calc(100/var(--r)) 1 0;min-height:0;aspect-ratio:auto}
-.galerija a.uvecaj span{position:absolute;right:7px;bottom:7px;max-width:calc(100% - 3.1rem);padding:.1rem .55em;border-radius:.8em;background:#0c2a23b8;color:#fff;font-size:.76rem;font-weight:700;line-height:1.35;text-align:center}
+/* Oznaka stoji samo ako staje u jedan red. Inače prelazi u drugi red, koji se ne vidi, a tekst ostaje u potpisu ispod. */
+.oznaka{position:absolute;left:2.2rem;right:7px;bottom:7px;height:1.55em;display:flex;flex-wrap:wrap;justify-content:flex-end;overflow:hidden;font-size:.76rem;font-weight:700;line-height:1.55em}
+.oznaka::before{content:"";width:0;height:100%}
+.oznaka span{flex:none;padding:0 .55em;border-radius:99px;background:#0c2a23b8;color:#fff;white-space:nowrap}
 .galerija li b{color:var(--ink)}
-@media(max-width:500px){.galerija{--g:5px}.galerija .ostale a.uvecaj span{right:4px;bottom:4px;max-width:calc(100% - 2.4rem);font-size:.7rem;padding:.05rem .45em}.galerija .ostale a.uvecaj::after{left:4px!important;bottom:4px!important}}
+@media(max-width:500px){.galerija{--g:5px}.galerija .ostale .oznaka{left:1.75rem;right:4px;bottom:4px;font-size:.7rem}.galerija .ostale a.uvecaj::after{left:4px!important;bottom:4px!important}}
 @media(hover:hover){.galerija a.uvecaj:hover img{transform:scale(1.03)}}
 @media(prefers-reduced-motion:reduce){.galerija img{transition:none}}
 
@@ -222,3 +225,25 @@ section[tabindex="-1"]:focus{outline:0}
 a[href^="http"]:not([target]):not([href*="//atlasptica.org"])::after{content:"\2197";content:"\2197"/"";margin-left:.15em;font-size:.85em;text-decoration:none}
 .svako #krajnje{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin:1rem 0 0;font-size:1.12rem;color:#fff}.svako #krajnje[hidden]{display:none}.svako #krajnje a{font-weight:600}
 .report .dont h2{font-size:1.15rem;margin:0 0 .3em}.gotov{border:1px solid var(--line);border-radius:10px;background:var(--t-card,white);margin:1.2rem 0}.gotov summary{min-height:48px;padding:.8rem 1.1rem;font-weight:700;cursor:pointer}.gotov>p{margin:.2rem 1.1rem 1rem}.gotov pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.95rem;line-height:1.55;background:var(--pale);border-radius:8px;padding:1rem;margin:0 1.1rem 1rem}.gotov .cta{font:inherit;font-weight:600;border:0;cursor:pointer;margin-right:.8rem}.gotov .cta[hidden]{display:none}.gotov :focus-visible{outline:3px solid #c57b21;outline-offset:3px}
+/* Grafikon meseci i mala mapa istih prijava (alati/mala_mapa.py), u istoj zelenoj. Izbor meseca je u mala-mapa.js.
+   Najviši stubac zato nije narandžast: izgledao bi kao izabran. */
+.prijave-mesta{display:grid;grid-template:"uputstvo mapa" auto "grafikon mapa" 1fr "opis legenda" auto/minmax(0,620px) minmax(320px,1fr);gap:0 clamp(1.5rem,5vw,5rem);margin:1.2rem 0}
+.uputstvo{grid-area:uputstvo;margin:0 0 .7rem;min-height:2rem;font-weight:600;visibility:hidden}.radi .uputstvo{visibility:visible}
+.prijave-mesta>.godina{grid-area:grafikon;width:100%;margin:0 0 .6rem;align-self:start}.prijave-mesta>.note{grid-area:opis}.prijave-mesta .vrh i{background:var(--t-bar,#2a705c)}
+.radi .godina>div{cursor:pointer;border-radius:5px;transition:opacity .3s}.radi .godina>div:focus-visible{outline:3px solid #c57b21;outline-offset:3px}
+.mesec .godina>div{opacity:.38}.mesec .godina>div[aria-pressed=true]{opacity:1}.radi .godina>div:hover{opacity:1}.godina>div[aria-pressed=true] b{border-radius:4px;background:var(--t-ink,#143c33);color:var(--t-page,#fff)}
+.mapa-okvir{grid-area:mapa;display:grid;grid-template:auto 1fr/minmax(0,1fr) auto;gap:0 .8rem}.mapa-naslov{margin:0 0 .5rem}.mapa-naslov span{display:block}
+.svi-meseci{align-self:start;min-height:2rem;padding:0 .8rem;border:1px solid var(--t-edge,#687e71);border-radius:99px;background:none;color:inherit;font:600 .86rem/1 inherit;font-family:inherit;cursor:pointer;display:none}.mesec .svi-meseci{display:block}.svi-meseci:hover{background:var(--t-soft,#e7efe6)}
+.mala-mapa{grid-column:1/-1;display:block;min-height:0}.mala-mapa svg{display:block;width:100%;height:440px}
+.mapa-opis{grid-area:legenda;max-width:27rem}.mapa-opis p{margin:.4rem 0}.mapa-opis a{font-weight:600;display:inline-block;margin-right:1.2rem}
+.mala-mapa path{fill:none;stroke-linejoin:round}.mala-mapa .zemlja{fill:var(--t-m0,#fffdf2)}.mala-mapa .reke{stroke:#70b5cf;stroke-width:1.2}.mala-mapa .granica{stroke:var(--t-edge,#33584c);stroke-width:1.6}
+.mala-mapa rect{stroke:var(--t-m0,#fffdf2);stroke-width:.8}.mala-mapa rect{transition:fill .35s,fill-opacity .35s}.mala-mapa .nema{fill-opacity:0}.mesec .krugovi{display:none}.mesec .sveze{visibility:hidden}.mala-mapa:hover .granica{stroke-width:2.6}
+.r1{fill:var(--t-m1,#cfe6da);background:var(--t-m1,#cfe6da)}.r2{fill:var(--t-m2,#9bcdb7);background:var(--t-m2,#9bcdb7)}.r3{fill:var(--t-m3,#5da88c);background:var(--t-m3,#5da88c)}.r4{fill:var(--t-m4,#2a705c);background:var(--t-m4,#2a705c)}.r5{fill:var(--t-m5,#113d31);background:var(--t-m5,#113d31)}
+.razredi{list-style:none;display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin:.4rem 0;padding:0;font-size:.86rem}.razredi li{display:flex;align-items:center;gap:.35rem}.razredi i{width:16px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 1px #17332b33}
+.prijave-mesta.bez-grafikona{grid-template:"mapa legenda" auto/minmax(0,340px) minmax(0,1fr)}.bez-grafikona .mapa-opis{align-self:center}
+@media(max-width:820px){.prijave-mesta,.prijave-mesta.bez-grafikona{grid-template:"uputstvo" auto "grafikon" auto "mapa" auto "legenda" auto "opis" auto/minmax(0,1fr)}.uputstvo{min-height:0;margin-bottom:.5rem}.mapa-naslov{margin:.2rem 0 .4rem}.mala-mapa svg{height:clamp(240px,42vh,400px)}}
+@media(prefers-reduced-motion:reduce){.mala-mapa rect,.radi .godina>div{transition:none}}
+/* iNaturalist je na svim mapama plavi krug. */
+.krugovi circle{fill:#2b69a3;stroke:#fff;stroke-width:1.6}.krugovi{animation:pojavi .6s both}@media(prefers-reduced-motion:reduce){.krugovi{animation:none}}
+.sveze{margin:.6rem 0}.sveze:empty{display:none}.sveze i{display:inline-block;width:13px;height:13px;margin-right:.45rem;border-radius:50%;background:#2b69a3;box-shadow:0 0 0 1.5px #fff,0 0 0 2px #17332b55;vertical-align:-1px}
+@media print{.uputstvo,.svi-meseci{display:none}}

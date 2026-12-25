@@ -26,6 +26,7 @@ from seo import ICONS, finish
 from zivot import REGISTAR, redovi
 import doprinesi
 import liste_ebird
+import mala_mapa
 import domace
 import mesta
 import meni
@@ -468,7 +469,7 @@ def gallery(b):
         extra = f'alt="{name}" style="view-transition-name:{b["id"]}"' if i == 0 else f'loading="lazy" alt="{name} · kadar {i+1}"'
         # Velika datoteka sa iNaturalista stoji uz umanjenu, pod istom adresom.
         full = escape(p['url'].replace('/large.', '/original.'))
-        look = f'<span>{escape(p["izgled"])}</span>' if p.get('izgled') else ''
+        look = f'<span class="oznaka"><span>{escape(p["izgled"])}</span></span>' if p.get('izgled') else ''
         return (f'<a class="uvecaj" href="{p["putanja"]}" data-original="{full}" style="--r:{ratio[i]:.3f}">'
                 f'<img src="{p["putanja"]}" width="{p["sirina_px"]}" height="{p["visina_px"]}" {extra}>{look}</a>')
 
@@ -511,7 +512,12 @@ def year_fields(values, base):
                       for m, h in enumerate(height))
     rate = share[top] * 1000
     text = 'manje od 0,1' if rate < .1 else f'{rate:.1f}'.replace('.', ',').removesuffix(',0')
-    empty = ' Prazan okvir je mesec bez ijedne prijave, što ne dokazuje da ptice nema.' if 0 in height else ''
+    # Prazan prostor iznad stupca, mesec bez prijava i mesec sa jednom prijavom ne smeju da se pomešaju.
+    empty = ' Prazni kvadrati iznad stupca samo pokazuju dokle bi mogao da ide.'
+    if any(n and int(x / share[top] * 8 + .5) == 0 for n, x in zip(values, share)):
+        empty += ' I mesec sa samo nekoliko prijava dobija jedan pun kvadrat.'
+    if 0 in height:
+        empty += ' Mesec bez ijedne prijave ima samo okvir na dnu, što ne dokazuje da ptice nema.'
     return (f'<div class="godina" aria-hidden="true">{columns}</div>'
             f'<p class="note">Najviši stubac: {MONTH_NAMES[top]}, {text} od 1.000 prijava svih vrsta u tom mesecu. '
             f'Ostali meseci su prikazani u odnosu na njega.{empty} Udeo raste i kad druge vrste odu na seobu ili kad su liste posmatrača kraće.</p>')
@@ -546,7 +552,24 @@ def recent(b):
             f'<div data-nedavno="{b["nedavno"]}" translate="no"></div><p class="note">{period.RECENT_NOTE}</p></section>')
 
 
-def profile(b, st, version, sources, base, gap='', nav=''):
+# Stoji uz same brojeve, i to samo kad neki mesec ima nulu. Iznad grafikona se čitalo kao da je nula prazan kvadrat.
+ZERO = '<p class="note">Nula znači da za taj mesec nema prijava iz ovog izvora. To ne dokazuje da ptice tada nema.</p>'
+
+
+def with_map(chart, small_map):
+    """Grafikon meseci i mapa istih prijava jedno pored drugog. Ispod 20 prijava grafikona nema, a mapa ostaje."""
+    if not small_map:
+        return chart
+    alone = '' if chart else ' bez-grafikona'
+    # Na telefonu je mapa odmah ispod grafikona, da se izbor meseca i mapa vide na jednom ekranu.
+    fields, note = chart.split('<p class="note">', 1) if chart else ('', '')
+    note = '<p class="note">' + note if note else ''
+    script = '<script src="mala-mapa.js"></script>' if small_map['pick'] else ''
+    return (f'<div class="prijave-mesta{alone}"{small_map["pick"]}>{small_map["guide"]}{fields}{small_map["map"]}'
+            f'{small_map["text"]}{note}</div>{script}')
+
+
+def profile(b, st, version, sources, base, gap='', nav='', small_map=None):
     pid = b['id']
     pic = b['galerija'][0]
     name, latin = escape(b['naziv_sr']), escape(b['naziv_lat'])
@@ -562,12 +585,12 @@ def profile(b, st, version, sources, base, gap='', nav=''):
     local_html = (f'<h2>{escape(local["naziv"])}</h2><p>{escape(local["vrednost"][0].upper()+local["vrednost"][1:])}.</p>'
                   f'<p>Izvor: Kritički spisak ptica Srbije 2015, {escape(local["polja"])}</p>') if local else ''
     months = ''.join(f'<li>{m}<b>{num(b["kalendar"][m])}</b></li>' for m in MONTHS)
+    zero = 0 in [b['kalendar'][m] for m in MONTHS]
     if b['kalendar'].get('zasticeno'):
         calendar_html = (f'<p class="protected"><b>Skriveno radi zaštite.</b> {escape(PROTECTED_TEXT)} '
                          + link('podaci.html#osetljive', 'Zašto?') + '</p>')
     else:
-        calendar_html = f'<p class="protected"><b>Spojeno sa srodnom vrstom.</b> {escape(MERGED_TEXT)}</p>' if b['kalendar'].get('spojeno') else (f'<p>{escape(b["kalendar"]["obuhvat"])}. Nula znači da u ovom izboru nema prijava. '
-                         f'Nula ne dokazuje da vrsta nije prisutna. {link("o-podacima.html#gbif","Šta su eBird i GBIF?")}</p>\n{year_fields([b["kalendar"][m] for m in MONTHS], base)}<ol class="months">{months}</ol><p class="note">{CROWDED}</p>')
+        calendar_html = f'<p class="protected"><b>Spojeno sa srodnom vrstom.</b> {escape(MERGED_TEXT)}</p>' if b['kalendar'].get('spojeno') else (f'<p>{escape(b["kalendar"]["obuhvat"])}. {link("o-podacima.html#gbif","Šta su eBird i GBIF?")}</p>\n{with_map(year_fields([b["kalendar"][m] for m in MONTHS], base), small_map)}<ol class="months">{months}</ol>{ZERO if zero else ""}<p class="note">{CROWDED}</p>')
         calendar_html += f'<p class="note">{period.NOTE_HTML}</p>'
         if pid in NEVER_REPORTED:
             calendar_html += (f'<p class="note">Ova ptica se gnezdi u Srbiji, a ovde stoje same nule. Živi samo visoko na Šar-planini i Prokletijama, odakle na eBird stiže malo prijava. '
@@ -576,7 +599,7 @@ def profile(b, st, version, sources, base, gap='', nav=''):
             shown = ''.join(f'<li>{m}<b>{num(second[m])}</b></li>' for m in MONTHS)
             calendar_html += (f'<h3>Drugi izvor · iNaturalist</h3><p>Nalaza sa fotografijom ili zvukom: {num(sum(second.values()))}. '
                               'Određenje su potvrdili drugi korisnici. Ne sabiramo ih sa eBird prijavama, jer ista osoba '
-                              f'može da prijavi istu pticu u oba. GBIF, 2000–2025, CC BY-NC.</p><ol class="months inat">{shown}</ol>')
+                              f'može da prijavi istu pticu u oba. GBIF, 2000–2025, CC BY-NC.</p><ol class="months inat">{shown}</ol>' + (ZERO if 0 in second.values() and (b['kalendar'].get('spojeno') or not zero) else ''))
         elif n := b.get('inat_bez_mesta'):
             calendar_html += f'<p class="note">iNaturalist prijave sa zamagljenim ili nepreciznim mestom: {num(n)}. Ne računamo ih, pa ovo ne znači da ptica nije prijavljena.</p>'
     conflict = {'PS-0045':'B / B','PS-0025':'A1 / G?', 'PS-0186':'A2 / N','PS-0261':'A1 / G'}.get(pid)
@@ -973,9 +996,16 @@ def assemble(dst):
     if doprinesi.cautions(unknown['quiet']) != geo['oprez']:
         raise ValueError('Okvir „Ako je sretnete“ nije isti na profilima i mapama')
     pages.sort(key=lambda b: (catalog['birds'][b['id']], alphabetical(b['naziv_sr'])))
+    ground = mala_mapa.ground(geo)
     for i, b in enumerate(pages):
+        small_map = None
+        if b['id'] not in PROTECTED and b['id'] not in znanje.MERGED:
+            year = [b['kalendar'][m] for m in MONTHS]
+            small_map = mala_mapa.build(b['id'], geo['birds'][b['id']]['s'], unknown, ground,
+                                        months=year if sum(year) >= 20 else None,
+                                        recent=b.get('nedavno'))
         nav = neighbours(pages[i-1], pages[(i+1) % len(pages)])
-        write(dst/(b['id']+'.html'),profile(b,stats[b['id']],version,data['sources'],base,doprinesi.card(unknown,b['id']),nav))
+        write(dst/(b['id']+'.html'),profile(b,stats[b['id']],version,data['sources'],base,doprinesi.card(unknown,b['id']),nav,small_map))
     total = sum(sum(r['m']) for r in rows)
     documented_ids = {r['id'] for r in rows}
     candidates = sum(sum(v) for k,v in series.items() if k not in documented_ids)
@@ -1017,7 +1047,7 @@ def assemble(dst):
     write(dst/'kontakt.html',shell('Pišite nam · Atlas ptica Srbije',
                                     'Prijavite grešku na sajtu ili ponudite podatke, fotografije i zvuk ptica Srbije.',
                                     kontakt(),version))
-    for name in ('portal.css','portal.js','kontakt.js','prijava.js','neznanje.js','slika.js','meni.css','meni.js','tema.css','tema.js','pocetna.js','brojke-polja.js','otkrivanje.js','preusmeri.js','nedavno.css','domace.css','_headers','ptice.svg','favicon.ico','apple-touch-icon.png'):
+    for name in ('portal.css','portal.js','kontakt.js','prijava.js','neznanje.js','slika.js','meni.css','meni.js','tema.css','tema.js','pocetna.js','brojke-polja.js','otkrivanje.js','mala-mapa.js','preusmeri.js','nedavno.css','domace.css','_headers','ptice.svg','favicon.ico','apple-touch-icon.png'):
         shutil.copyfile(WEB/name,dst/name)
     shutil.copyfile(GEO/'seobe-izvori.csv',dst/'seobe-izvori.csv')
     life_files(dst, version)

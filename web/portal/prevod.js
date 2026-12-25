@@ -68,6 +68,7 @@
         if (value !== undefined) {
           let i = 0
           return value.replace(/\{(\d)\}|#/g, (_, n) => numbers(found[n ? n - 1 : i++] ?? ''))
+            .replace(/(^|[^\d.,])1 (record|cell)s\b/g, (_, before, word) => before + '1 ' + word)
         }
       }
       return null

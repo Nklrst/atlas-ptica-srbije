@@ -20,6 +20,9 @@ KILLED = 82697  # Zaklano živine ukupno, u hiljadama.
 EGGS = 1570  # Miliona komada.
 # Nosilje po veličini jata na gazdinstvu, u hiljadama: manje od 350, 350 do 5.000, 5.001 i više.
 HENS = (2741, 278, 4323)
+# Svet. Masa u gigatonama ugljenika (Bar-On i sar. 2018), brojevi u milijardama. Zaklane: kokoške, patke, guske i ćurke, 2024.
+MASS = {'domace': .005, 'divlje': .002}
+WORLD = (('Domaće ptice, zaklane tokom godine', 84.1, '84,1 milijarda', ''), ('Divlje ptice, žive', 50, 'oko 50 milijardi', ' wild'), ('Domaće ptice, žive', 29.6, '29,6 milijardi', ''))
 MONTH = 365.25 / 12
 CAGE, A4 = 550, 21 * 29.7
 
@@ -35,13 +38,15 @@ KILL_RULES = 'https://www.tehnologijahrane.com/pravilnik/pravilnik-o-uslovima-i-
 AGE = 'https://vetmed.illinois.edu/pet-health-columns/care-feeding-backyard-chickens/'
 
 PHOTOS = {
-    'kokoska': ('Luis G Restrepo', 'https://www.inaturalist.org/observations/8914020', 'CC BY 4.0'),
+    'kokoska': ('Calistemon', 'https://commons.wikimedia.org/wiki/File:Pekin_hen_with_seven_chicks,_March_2021_13.jpg', 'CC BY-SA 4.0'),
     'nosilja': ('Kai Löhr', 'https://www.inaturalist.org/observations/341672532', 'CC BY 4.0'),
     'patka': ('Ben', 'https://www.inaturalist.org/observations/362961615', 'CC0 1.0'),
     'guska': ('Tristo', 'https://www.inaturalist.org/observations/387608433', 'CC BY 4.0'),
     'curka': ('petrolej', 'https://www.inaturalist.org/observations/46213612', 'CC0 1.0'),
 }
-TERMS = {'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/'}
+HEN = 'M2 5.5c.3 5 1.6 8.300 4.300 10.400 1.100.9 2.400 1.500 3.700 1.800v2.300l-1.600 1h5.600l-1.600-1v-2.200c4.100-.6 6.600-3.600 6.800-7.700.1-1 .3-1.700.6-2.300l2.200-.7-2.100-1.300c-.1-.7-.4-1.300-.9-1.700l.3-1.500-1.300.6-.7-1.400-.9 1.400-1.300-.5.2 1.500c-1 .8-1.300 2-1.600 3.300-.4 1.900-1.700 2.900-3.700 2.900C6.600 10.400 4.300 8.700 2 5.500z'
+WILD_BIRD = 'M1 7.500c4.500-1 8.300.3 10.600 3.600C13.200 7.300 17 3.700 23 2.500c-3 2.800-4.900 6-5.900 9.300-.9 3-3.200 5.100-6.400 5.800L4.500 21.500l2-4.600C7.600 13.400 5.600 9.800 1 7.500z'
+TERMS = {'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/'}
 # Divlji srodnik ima profil u atlasu, pa njegova strana vodi ovamo.
 KIN = {'PS-0024': 'Domaća patka se smatra potomkom gluvare.', 'PS-0002': 'Od divlje guske potiče evropska domaća guska.'}
 
@@ -69,6 +74,15 @@ def months(filled, label):
     return f'<svg viewBox="0 0 240 40" role="img" aria-label="{label}">{cells}</svg>'
 
 
+def scale():
+    """Sto sličica, jedna je procenat mase svih ptica sveta. Zaokruženo na deset jer su i podaci grubi."""
+    share = round(MASS['domace'] / sum(MASS.values()) * 10) * 10
+    icons = ''.join(f'<svg class="{kind}" viewBox="0 0 24 24"><use href="#ptica-{kind}"/></svg>' for kind, n in (('domaca', share), ('divlja', 100 - share)) for _ in range(n))
+    return share, f"""<svg width="0" height="0" class="dom-defs" aria-hidden="true"><defs><path id="ptica-domaca" d="{HEN}"/><path id="ptica-divlja" d="{WILD_BIRD}"/></defs></svg>
+<div class="dom-scale"><div class="dom-icons" role="img" aria-label="Od 100 sličica {share} su domaće, a {100 - share} divlje ptice">{icons}</div>
+<div class="dom-keys"><p class="domaca"><b>oko {share}%</b><span>domaće ptice, najviše kokoške</span></p><p class="divlja"><b>oko {100 - share}%</b><span>sve divlje ptice zajedno</span></p></div></div>"""
+
+
 def kin_note(pid):
     """Red na profilu gluvare i divlje guske."""
     return f'<p class="note">{KIN[pid]} {link("domace.html", "Ptice koje ne brojimo")}</p>' if pid in KIN else ''
@@ -79,10 +93,12 @@ def body():
     bars = ''.join(f'<li><span>{name}</span><div class="bar" style="--w:{n / top * 100:.2f}%"></div><b>{number(n * 1000)}</b></li>' for name, n in COUNT)
     chickens = (COUNT[0][1] + COUNT[1][1]) / TOTAL * 100
     small, _, large = (round(n / sum(HENS) * 100) for n in HENS)
+    share, icons = scale()
+    world = ''.join(f'<li><span>{name}</span><div class="bar{kind}" style="--w:{n / WORLD[0][1] * 100:.1f}%"></div><b>{label}</b></li>' for name, n, label, kind in WORLD)
     return f"""<article class="know dom"><div class="lead dom-lead"><div><small>Domaće ptice</small>
 <h1>Ptice koje ne brojimo</h1>
 <p>Mape i grafikoni u ovom atlasu prikazuju divlje ptice. Na njima nema kokošaka, pataka, gusaka ni ćuraka koje gaje ljudi, a u Srbiji ih je 1. decembra {YEAR}. bilo {number(TOTAL / 1000, 1)} miliona. {link(RZS.format('130202010206'), 'RZS, broj živine')} Ova strana je o njima.</p></div>
-{photo('kokoska', 'Kokoška greje piliće pod krilima, vide im se samo noge', 'Kokoška greje piliće pod krilima. ')}</div>
+{photo('kokoska', 'Siva kokoška leži na travi, a žuti i crni pilići su uz njene grudi', 'Kokoška i njeni pilići. ')}</div>
 
 <section id="koliko"><h2>Koliko ih je</h2>
 <div class="dom-three">
@@ -95,6 +111,17 @@ def body():
 <p class="note">Broj živih ptica 1. decembra {YEAR}. {link(RZS.format('130202010206'), 'RZS, broj živine')}</p>
 <p>Od 100 domaćih ptica oko {round(chickens)} su kokoške. Slično je i među zaklanim: prema podacima FAO, 2024. je zaklano 78,7 miliona kokošaka, 9.000 ćuraka i 8.000 pataka. {link('https://ourworldindata.org/grapher/land-animals-slaughtered-for-meat', 'FAO, preko Our World in Data')}</p>
 <p class="note">RZS je Republički zavod za statistiku. Podaci su bez Kosova i Metohije.</p></section>
+
+<section id="odnos"><h2>Domaće i divlje ptice u svetu</h2>
+<p>Kad bi se sve ptice sveta stavile na vagu, oko {share}% mase činile bi domaće. Jedna sličica je jedan procenat mase.</p>
+{icons}
+<p class="note">Procena masu izražava količinom ugljenika. {link('https://pmc.ncbi.nlm.nih.gov/articles/PMC6016768/', 'Bar-On i sar. 2018')} Udeli su naš račun iz njihovih brojeva, zaokružen na deset.</p>
+<h3>Po broju</h3>
+<p class="dom-stand">Za godinu dana ljudi zakolju oko 84 milijarde domaćih ptica. To je više nego što po srednjoj proceni ima svih živih divljih ptica na svetu.</p>
+<p>U jednom trenutku živih divljih ptica verovatno ima više nego živih domaćih. Broj živih ipak umanjuje razmere, jer pilići za meso žive samo nekoliko nedelja, a na njihovo mesto stalno stižu novi.</p>
+<ul class="hbars">{world}</ul>
+<p class="note">Broj zaklanih je zbir za 2024, a druga dva su stanje u jednom trenutku. To nije isto merilo, jer se i divlje ptice tokom godine rađaju i umiru. Broj divljih je vrlo nesigurna procena: srednja vrednost je oko 50 milijardi, a prosek u istom radu 428 milijardi. Poređenje sa zaklanima važi samo za srednju procenu. Izvori: {link('https://pmc.ncbi.nlm.nih.gov/articles/PMC8166167/', 'Callaghan i sar. 2021')} za divlje, FAO preko Our World in Data za {link('https://ourworldindata.org/grapher/poultry-livestock-count', 'žive domaće')} i {link('https://ourworldindata.org/grapher/land-animals-slaughtered-for-meat', 'zaklane')}.</p>
+<p>Za Srbiju nismo našli objavljen ukupan broj divljih ptica, pa takvog poređenja ovde nema.</p></section>
 
 <section id="vek"><h2>Koliko žive, a koliko bi mogle</h2>
 <p>Jedno polje je jedan mesec. Svaka ptica ima 96 polja, odnosno osam godina.</p>

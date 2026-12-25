@@ -41,6 +41,9 @@
     <td><img src="docs/images/profile.jpg" alt="White Stork profile with three photographs, a short description and its threat status"><br><b>Species profiles.</b> Photographs, voices, traits, calendar, recent sightings and sources.</td>
     <td><img src="docs/images/numbers.jpg" alt="A kingfisher drawn from 369 squares, one for each documented species"><br><b>Birds in numbers.</b> One square per species. Pick a question and the kingfisher rearranges itself into the answer.</td>
   </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/months.png" alt="White Stork records by month with April selected, next to a map of Serbia showing only the April records" width="100%"><br><b>Month by month.</b> Pick a month and the map keeps only its records, on the same scale all year. Sensitive species have no monthly map.</td>
+  </tr>
 </table>
 
 ### Follow a bird across continents

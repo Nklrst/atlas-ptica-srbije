@@ -62,8 +62,12 @@ export function YearFields({ b, data }) {
             ? 'manje od 0,1'
             : rate.toLocaleString('sr-Latn', { maximumFractionDigits: 1, useGrouping: false })) +
           ' od 1.000 prijava svih vrsta u tom mesecu. Ostali meseci su prikazani u odnosu na njega.' +
+          ' Prazni kvadrati iznad stupca samo pokazuju dokle bi mogao da ide.' +
+          (values.some((n, i) => n && Math.round((share[i] / share[top]) * 8) === 0)
+            ? ' I mesec sa samo nekoliko prijava dobija jedan pun kvadrat.'
+            : '') +
           (height.includes(0)
-            ? ' Prazan okvir je mesec bez ijedne prijave, što ne dokazuje da ptice nema.'
+            ? ' Mesec bez ijedne prijave ima samo okvir na dnu, što ne dokazuje da ptice nema.'
             : '') +
           ' Udeo raste i kad druge vrste odu na seobu ili kad su liste posmatrača kraće.'}
       </p>

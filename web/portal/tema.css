@@ -20,6 +20,8 @@
 --t-blue:#92c0ec;--t-blue-bg:#1b2d3e;
 /* Skala prijava: na tamnoj podlozi najviše prijava ima najsvetlije polje, kao u zaglavlju strane „Učestvujte“. */
 --t-k0:#14211d;--t-k1:#23443a;--t-k2:#2f6d5b;--t-k3:#5bae95;--t-k4:#c3eedd;--t-s2:#28574a;--t-s3:#296653;--t-k-ink:#0c211b;--t-k-blue:#1c4668;
+/* Mala mapa na strani vrste: ista skala, u zelenoj sa grafikona. */
+--t-m0:#1a2723;--t-m1:#28493e;--t-m2:#34705d;--t-m3:#4fa88b;--t-m4:#8ad3ba;--t-m5:#d6f7ea;
 /* 2D mapa: Srbija ostaje prigušeno svetla, da boje polja znače isto kao u svetloj temi i na Globusu. */
 --t-around:#121e1a;--t-land:#94a192;--t-halo:#e6ece2;--t-pine:#24604c}
 

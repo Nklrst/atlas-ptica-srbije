@@ -158,9 +158,13 @@
   // Jedna vrsta u poslednjih 12 meseci. Oba jezika su ovde, jer strane vrsta nemaju rečnik (docs/PREVOD.md).
   const T = en
     ? { load: 'Loading from iNaturalist…', none: 'No confirmed records in the past 12 months. This alone does not mean the bird is absent: few records from Serbia reach iNaturalist.',
+        fresh: n => `${n} new ${n === 1 ? 'record' : 'records'} on iNaturalist`, since: y => ` after ${y}. They are not yet in the annual data. A blue circle is a cell with at least one. We do not add them to the green cells.`,
+        lost: n => ` ${n} ${n === 1 ? 'has' : 'have'} no precise enough location, so ${n === 1 ? 'it is' : 'they are'} not on the map.`,
         other: 'None of the records from the past 12 months is of the kind we count here.', latest: 'Latest: ', photos: 'None of them has a photo we may show here.', all: 'All records on iNaturalist ↗', one: 'Record ↗', no: 'iNaturalist is not responding right now. The rest of the page works without it.', again: 'Try again',
         sides: { severno: 'north', severoistočno: 'northeast', istočno: 'east', jugoistočno: 'southeast', južno: 'south', jugozapadno: 'southwest', zapadno: 'west', severozapadno: 'northwest' } }
     : { load: 'Učitavamo sa iNaturalista…', none: 'Nema potvrđenih prijava u poslednjih 12 meseci. To samo po sebi ne znači da ptice nema: na iNaturalist iz Srbije stiže malo prijava.',
+        fresh: n => `${n} ${plural(n, 'nov nalaz', 'nova nalaza', 'novih nalaza')} sa iNaturalista`, since: y => ` posle ${y}. Još ih nema u godišnjim podacima. Plavi krug je polje sa bar jednim. Ne sabiramo ih sa zelenim poljima.`,
+        lost: n => ` Bez dovoljno tačnog mesta, pa zato nije na mapi: ${n}.`,
         other: 'U poslednjih 12 meseci nema prijava koje ovde brojimo.', latest: 'Najnovija: ', photos: 'Nijedna nema fotografiju koju smemo da prikažemo.', all: 'Sve prijave na iNaturalistu ↗', one: 'Prijava ↗', no: 'iNaturalist trenutno ne odgovara. Ostatak strane radi bez njega.', again: 'Pokušaj ponovo' }
   const date = text => day(text).replaceAll(' ', '\u00a0')
   const counted = n => en ? n.toLocaleString('en') + (n === 1 ? ' confirmed record' : ' confirmed records')
@@ -170,24 +174,69 @@
     return near && near[0] + (near[1] ? ', ' + (T.sides?.[near[1]] ?? near[1]) : '')
   }
 
+  // Isti nalazi na maloj mapi (alati/mala_mapa.py): samo posle poslednje godine u godišnjim podacima, i samo kao polje.
+  function onMap(open) {
+    const note = document.querySelector('.sveze')
+    const map = document.querySelector('.mala-mapa svg')
+    if (!note || !map) return
+    map.querySelector('.krugovi')?.remove()
+    const fresh = open.filter(o => o.observed_on.slice(0, 4) > note.dataset.posle)
+    if (!fresh.length) return note.replaceChildren()
+    const cells = new Set(fresh.map(fieldOf).filter(id => typeof UZIVO_POLJA !== 'undefined' && UZIVO_POLJA[id]))
+    const lost = fresh.filter(o => !cells.has(fieldOf(o))).length
+    const svg = name => document.createElementNS('http://www.w3.org/2000/svg', name)
+    const land = map.querySelector('.zemlja')
+    const group = svg('g')
+    group.setAttribute('class', 'krugovi')
+    // Isti račun kao u alati/mala_mapa.py. Uz granicu krug stoji na delu polja koji je u Srbiji.
+    const K = Math.cos(44.2 * Math.PI / 180) * 100
+    for (const id of cells) {
+      const [x, y] = id.split('-').map(Number)
+      const inside = []
+      for (let i = 1; i < 10; i++) for (let j = 1; j < 10; j++) {
+        const p = map.createSVGPoint()
+        p.x = ((x + i / 10) / 3 - 18.6) * K
+        p.y = (46.3 - (y + j / 10) / 4) * 100
+        if (land.isPointInFill(p)) inside.push(p)
+      }
+      const from = (list, x, y) => list.sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0]
+      const middle = k => inside.reduce((sum, p) => sum + p[k], 0) / inside.length
+      // Od polja kome je u Srbiji samo uzan rub ostaje najbliža tačka granice.
+      const spot = inside.length ? from(inside, middle('x'), middle('y'))
+        : from(Array.from({ length: 400 }, (_, i) => land.getPointAtLength(land.getTotalLength() * i / 400)), ((x + .5) / 3 - 18.6) * K, (46.3 - (y + .5) / 4) * 100)
+      const c = svg('circle')
+      c.setAttribute('cx', spot.x)
+      c.setAttribute('cy', spot.y)
+      c.setAttribute('r', 6)
+      group.append(c)
+    }
+    map.append(group)
+    note.replaceChildren(make('i'), make('b', T.fresh(fresh.length)), T.since(note.dataset.posle) + (lost ? T.lost(lost) : ''))
+  }
+
   async function recent(box) {
     box.replaceChildren(make('p', T.load))
     const from = new Date()
     from.setFullYear(from.getFullYear() - 1)
     const since = [from.getFullYear(), from.getMonth() + 1, from.getDate()].map(x => String(x).padStart(2, '0')).join('-')
+    // Plavi krugovi ostaju na mapi dok nalaz ne uđe u godišnje podatke, a to ume da traje duže od 12 meseci.
+    const last = document.querySelector('.sveze')?.dataset.posle
+    const start = last ? [since, Number(last) + 1 + '-01-01'].sort()[0] : since
     const taxon = Number(box.dataset.nedavno)
     try {
-      const all = await every({ taxon_id: taxon, d1: since },
+      const all = await every({ taxon_id: taxon, d1: start },
         '(id:!t,observed_on:!t,obscured:!t,license_code:!t,location:!t,positional_accuracy:!t,user:(login:!t,name:!t),photos:(url:!t,license_code:!t),annotations:(controlled_value_id:!t))')
       if (!all) throw new Error('iNaturalist: nepotpun odgovor')
-      if (!all.length) {
+      // Sakriveno mesto znači da posmatrač ili iNaturalist štite pticu, pa je ne ističemo. Broj i spisak su iz istog
+      // skupa: zbir koji daje iNaturalist ima i uginule ptice, pera i skrivena mesta.
+      const found = all.filter(o => !o.obscured && o.observed_on && live(o))
+        .sort((a, b) => b.observed_on.localeCompare(a.observed_on) || b.id - a.id)
+      onMap(found)
+      if (!all.some(o => o.observed_on >= since)) {
         box.replaceChildren(make('p', T.none))
         return steady()
       }
-      // Sakriveno mesto znači da posmatrač ili iNaturalist štite pticu, pa je ne ističemo. Broj i spisak su iz istog
-      // skupa: zbir koji daje iNaturalist ima i uginule ptice, pera i skrivena mesta.
-      const open = all.filter(o => !o.obscured && o.observed_on && live(o))
-        .sort((a, b) => b.observed_on.localeCompare(a.observed_on) || b.id - a.id)
+      const open = found.filter(o => o.observed_on >= since)
       const people = new Map()
       const list = make('ol')
       for (const o of open) {
@@ -283,14 +332,20 @@
   if (total) soFar(total)
 
   // Učitava se tek kada posetilac dođe do odeljka.
+  const started = new WeakSet()
   const watch = new IntersectionObserver(entries => {
     for (const e of entries) {
       if (!e.isIntersecting) continue
       watch.unobserve(e.target)
-      'nedavno' in e.target.dataset ? recent(e.target) : latest(e.target)
+      // Mala mapa je iznad odeljka „Nedavno viđeno“ i čita isti odgovor, pa ga pokreće ranije, ali samo jednom.
+      const box = e.target.matches('.mala-mapa') ? document.querySelector('[data-nedavno]') : e.target
+      if (started.has(box)) continue
+      started.add(box)
+      'nedavno' in box.dataset ? recent(box) : latest(box)
     }
   }, { rootMargin: '300px' })
   // Profil u bazi nastaje kasnije, pa sam prijavljuje svoj prikaz (web/src/Recent.tsx).
   window.nedavnoVidjeno = box => watch.observe(box)
+  if (document.querySelector('.sveze')) watch.observe(document.querySelector('.mala-mapa'))
   document.querySelectorAll('[data-uzivo],[data-nedavno]').forEach(box => watch.observe(box))
 }

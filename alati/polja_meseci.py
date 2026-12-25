@@ -19,15 +19,28 @@ PATH = GEO / 'polja-meseci.json.gz'
 
 
 def check(seasons, months, extra, extra_months):
-    """Meseci jedne sezone moraju dati isti ukupan broj i isti broj po vrsti."""
+    """Meseci jedne sezone moraju dati isti ukupan broj i isti broj po vrsti.
+
+    U javnom repozitorijumu vrste čija mesta ne otkrivamo nemaju svoj broj po mesecu, nego samo zajednički
+    `skriveno`: [broj vrsta, broj prijava] (alati/javni_repo.py). Tada mora da se složi njihov zbir.
+    """
     for name, record in seasons.items():
         cell = name.rsplit('-', 1)[0]
         own = [f'{cell}-{m}' for m in parse_qs(urlsplit(record['url']).query)['month']]
         species = sum((Counter(months[k]['species']) for k in own), Counter())
-        if sum(months[k]['total'] for k in own) != record['total'] or species != Counter(record['species']):
-            raise ValueError(f'Meseci i sezona se ne slažu: {name}')
         added = sum((Counter(extra_months.get(k, {})) for k in own), Counter())
-        if added != Counter(extra['cells'].get(name, {})):
+        season, season_added = Counter(record['species']), Counter(extra['cells'].get(name, {}))
+        hidden = sum(months[k].get('skriveno', (0, 0))[1] for k in own)
+        if hidden:
+            # Vidljive vrste se i dalje porede jedna po jedna, a skrivene samo zbirno.
+            rest = sum(n for k, n in season.items() if k not in species) + sum(n for k, n in season_added.items() if k not in added)
+            if rest != hidden:
+                raise ValueError(f'Skrivene vrste se ne slažu: {name}')
+            season = Counter({k: n for k, n in season.items() if k in species})
+            season_added = Counter({k: n for k, n in season_added.items() if k in added})
+        if sum(months[k]['total'] for k in own) != record['total'] or species != season:
+            raise ValueError(f'Meseci i sezona se ne slažu: {name}')
+        if added != season_added:
             raise ValueError(f'Dopuna se ne slaže: {name}')
 
 

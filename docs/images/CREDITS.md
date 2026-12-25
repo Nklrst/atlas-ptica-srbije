@@ -22,6 +22,8 @@ The screenshots show photographs by the people below, all under [CC BY 4.0](http
 | Hooded Crow, *Corvus cornix* | Matthew Blissett | [iNaturalist](https://www.inaturalist.org/photos/53919344) | identify |
 | Grey Heron, *Ardea cinerea* | Alex Press | [iNaturalist](https://www.inaturalist.org/photos/419239879) | identify |
 
+`months.png` shows eBird records via GBIF, [EOD – eBird Observation Dataset](https://doi.org/10.15468/aomfnb), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), counted by grid square.
+
 Base map on the globe: rendering © [EOX](https://maps.eox.at/), data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and others, Natural Earth.
 
 `tracks.jpg` is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), because of its satellite imagery: [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2025). We added the tracks, the outline of Serbia (Natural Earth) and the names. Tracks: Maxhuni Q, Gashi A, Hoxha L, Wolf G, Fiedler W. 2021. Data from: Study "LifeTrack White Stork Kosova", [doi.org/10.5441/001/1.s367rd3k](https://doi.org/10.5441/001/1.s367rd3k), CC0.

@@ -1,0 +1,17 @@
+{
+"Broj prijava u polju": "Records per cell",
+"Mapa Srbije: # prijava u # polju": "Map of Serbia: # records in # cells",
+"Mapa Srbije: # prijava u # polja": "Map of Serbia: # records in # cells",
+"Mapa Srbije: # prijave u # polju": "Map of Serbia: # records in # cells",
+"Mapa Srbije: # prijave u # polja": "Map of Serbia: # records in # cells",
+"Broj prijava nije broj ptica. Prazno polje ne znači da ptice nema.": "The number of records is not the number of birds. An empty cell does not mean the bird is absent.",
+"2D mapa sa slojevima →": "2D map with layers →",
+"Globus →": "Globe →",
+"Tamo broj prijava ide od žute do crvene, a zelena pokazuje udeo među pticama.": "There the number of records runs from yellow to red, and green shows the share among all birds.",
+"Nula znači da za taj mesec nema prijava iz ovog izvora. To ne dokazuje da ptice tada nema.": "Zero means this source has no records for that month. It does not prove the bird is absent then.",
+"Svi meseci": "All months",
+"Broj prijava u polju, ista skala za svaki mesec": "Records per cell, same scale for every month",
+"Izaberite mesec i mapa pokazuje samo njegove prijave.": "Pick a month and the map shows only its records.",
+"Radi zaštite ptice ne prikazujemo mesta po mesecima ni nove nalaze posle #.": "To protect the bird, we do not show places by month or new records from after #.",
+"<1>Visina stupca</1> je udeo među prijavama svih ptica, a <2>nijansa polja</2> broj prijava ove ptice.": "<1>Column height</1> is the share among records of all birds, and <2>cell shade</2> is the number of records of this bird."
+}
